@@ -5,35 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4F46E5" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-    <title>GEMBA IT — Technology That Works</title>
-    <meta name="description" content="Full-stack software development, DevOps infrastructure, payment systems, Web3 blockchain solutions. Node.js, React, PostgreSQL, Solidity. Varna, Bulgaria." />
-    <meta name="keywords" content="GEMBA IT, software development, DevOps, Node.js, React, PostgreSQL, blockchain, Solidity, payment integration, Stripe, PayPal, Web3, Bulgaria" />
+    <!-- Page-specific SEO tags. prerender.mjs replaces this block per page with the
+         output of src/seo/seo.js; main.jsx drops every data-seo tag before mount. -->
+    <!--seo-->
+    <title data-seo>GEMBA IT — Technology That Works</title>
+    <meta data-seo name="description" content="Full-stack software development, DevOps infrastructure, payment systems, Web3 blockchain solutions. Node.js, React, PostgreSQL, Solidity. Varna, Bulgaria." />
+    <meta data-seo name="robots" content="noindex, follow" />
+    <!--/seo-->
     <meta name="author" content="GEMBA IT" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://gembait.com/" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://gembait.com/" />
-    <meta property="og:title" content="GEMBA IT — Technology That Works" />
-    <meta property="og:description" content="Full-stack development, DevOps, payment systems, Web3 solutions. We build, deploy, and maintain." />
-    <meta property="og:image" content="https://gembait.com/og/default.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="GEMBA IT — Technology That Works" />
-    <meta property="og:site_name" content="GEMBA IT" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="bg_BG" />
-    <meta property="og:locale:alternate" content="es_ES" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GEMBA IT — Technology That Works" />
-    <meta name="twitter:description" content="Full-stack development, DevOps, payment systems, Web3 solutions." />
-    <meta name="twitter:image" content="https://gembait.com/og/default.png" />
+    <script>
+      // Apply the saved/system theme before first paint (prerendered HTML is light by default).
+      (function () { try { var s = localStorage.getItem('gemba-theme'); var d = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; if (d) document.documentElement.classList.add('dark'); } catch (e) {} })();
+    </script>
 
     <script type="application/ld+json">
     {
@@ -41,7 +30,7 @@
       "@type": "ProfessionalService",
       "name": "GEMBA IT",
       "url": "https://gembait.com",
-      "logo": "https://gembait.com/favicon.svg",
+      "logo": "https://gembait.com/apple-touch-icon.png",
       "description": "Full-stack software development, DevOps, payment integrations, Web3/blockchain solutions. Technology division of GEMBA.",
       "parentOrganization": {"@type": "Organization", "name": "GEMBA EOOD", "url": "https://gembateam.com"},
       "address": {"@type": "PostalAddress", "addressLocality": "Varna", "addressCountry": "BG"},

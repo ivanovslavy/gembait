@@ -1,5 +1,5 @@
 // Single source of truth for static page SEO metadata.
-// Consumed by both src/components/SEOHead.jsx (runtime) and prerender-pages.mjs (build).
+// Consumed by src/seo/seo.js (runtime SEOHead + build-time prerender.mjs).
 
 export const staticMeta = {
   en: {
@@ -61,7 +61,7 @@ export const staticMeta = {
                 desc: 'Productos de software propios para pagos, control de acceso, ticketing, hostelería y educación — creados, desplegados y mantenidos por nuestro equipo en Varna, Bulgaria. Explore el portafolio.' },
     about:    { title: 'Acerca de — GEMBA IT',
                 desc: 'No somos una empresa de software típica. Veinte años de TI combinados con diez años en refinerías europeas — tecnología por gente que entiende el trabajo.' },
-    blog:     { title: 'Blog — GEMBA IT',
+    blog:     { title: 'Blog técnico — GEMBA IT',
                 desc: 'Artículos prácticos sobre DevOps, sistemas de pago, Web3, contratos inteligentes, arquitectura de bases de datos y la intersección digital–industrial.' },
     team:     { title: 'Equipo — GEMBA IT',
                 desc: 'Las personas detrás de GEMBA IT y GEMBA EOOD — fundador, ingenieros y colaboradores de las divisiones digital e industrial.' },

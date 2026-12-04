@@ -34,12 +34,13 @@
   </g>
 
   <g font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" fill="#9ba1b4">
-    <text x="88" y="410" font-size="32" font-weight="400">AI-powered operations for professional kitchens — inventory, recipes, menu and food-cost, with an assistant…</text>
+    <text x="88" y="410" font-size="32" font-weight="400">AI-powered operations for professional kitchens —</text>
+    <text x="88" y="452" font-size="32" font-weight="400">inventory, recipes, menu and food-cost, with an…</text>
   </g>
 
   
   <g transform="translate(88, 500)">
-    <rect x="0" y="0" width="72" height="44" rx="10" ry="10"
+    <rect x="0" y="0" width="88" height="44" rx="10" ry="10"
           fill="#059669" fill-opacity="0.18"
           stroke="#059669" stroke-opacity="0.6" stroke-width="1"/>
     <text x="14" y="29" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="600"

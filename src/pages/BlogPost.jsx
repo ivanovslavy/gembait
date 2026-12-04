@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
+import { SsrDataContext } from '../ssrData';
 import { marked } from 'marked';
 import posts from '../../content/blog/posts.json';
 
@@ -15,21 +15,19 @@ marked.setOptions({
   gfm: true,
 });
 
-// Eagerly-imported JSON schema sidecars (shape: { articleSchema, faqSchema }).
-// Vite bundles them at build time; missing sidecars are a safe no-op.
-const schemaModules = import.meta.glob('/content/blog/*.schema.json', { eager: true });
 
 export default function BlogPost() {
   const { slug, lang } = useParams();
   const { i18n } = useTranslation();
-  const [content, setContent] = useState('');
-  const [loading, setLoading] = useState(true);
+  // Build-time prerender passes the markdown in through SsrDataContext; in the
+  // browser there is no provider and the content is loaded lazily below.
+  const ssrMd = useContext(SsrDataContext)?.blogMarkdown;
+  const [content, setContent] = useState(ssrMd ? stripFrontmatter(ssrMd) : '');
+  const [loading, setLoading] = useState(!ssrMd);
 
   const post = posts.find(p => p.slug === slug);
   const currentLang = lang || i18n.language || 'en';
 
-  const schemaKey = `/content/blog/${slug}.schema.json`;
-  const schemaSidecar = schemaModules[schemaKey]?.default || schemaModules[schemaKey] || null;
 
   useEffect(() => {
     if (!post) {
@@ -81,23 +79,6 @@ export default function BlogPost() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${title} — GEMBA IT Blog`}</title>
-        <meta name="description" content={post.excerpt?.[currentLang] || post.excerpt?.en || ''} />
-        <meta property="og:title" content={title} />
-        <meta property="og:type" content="article" />
-        {post.hero && <meta property="og:image" content={`https://gembait.com${post.hero}`} />}
-        {schemaSidecar?.articleSchema && (
-          <script type="application/ld+json">
-            {JSON.stringify(schemaSidecar.articleSchema)}
-          </script>
-        )}
-        {schemaSidecar?.faqSchema && (
-          <script type="application/ld+json">
-            {JSON.stringify(schemaSidecar.faqSchema)}
-          </script>
-        )}
-      </Helmet>
       <article className="max-w-3xl mx-auto px-4 py-16">
         {/* Back link */}
         <Link

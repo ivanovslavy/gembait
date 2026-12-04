@@ -35,11 +35,11 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+export default function App({ withSeo = true }) {
   return (
     <>
       <ScrollToTop />
-      <SEOHead />
+      {withSeo && <SEOHead />}
       <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-primary)' }}>
         <Navbar />
         <main className="flex-1">

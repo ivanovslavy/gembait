@@ -4,9 +4,11 @@
 > (VAT BG208656371). We build, deploy and maintain software for business clients: Linux
 > infrastructure, Node.js backends, React applications, payment integrations and monitoring.
 > Every engagement starts with a written offer; work is invoiced in EUR and payable by card
-> or bank transfer.
+> or bank transfer. All prices below are for business clients (B2B) and EXCLUDE VAT.
 
-## Services & pricing (https://gembait.com/en/pricing)
+Full reference (every service's scope, products, articles): https://gembait.com/llms-full.txt
+
+## Services & pricing, excl. VAT (https://gembait.com/en/pricing)
 
 - Linux Servers & DevOps — from €490: installation, configuration and hardening of a Linux
   server (SSH key-only, UFW, fail2ban, unattended updates). Additional services (web, FTP,
@@ -42,7 +44,8 @@ https://gembait.com/en/contact
 - GembaTicket — free online ticketing platform (test mode).
 - GembaPass — access passes and memberships SaaS (test mode).
 - Permitiv — industrial permit-to-work platform (in development).
-- EduChain — educational platform for schools (test mode; runs on a test network only).
+- EduChain — free, open-source Web3 education platform for schools (runs on GembaBlockchain
+  testnet only; 8 smart contracts; https://educhain.gembait.com).
 - GembaBlockchain — a public research testnet; no mainnet, no coin sale, the test coin has
   no monetary value.
 
