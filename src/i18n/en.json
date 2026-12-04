@@ -488,24 +488,24 @@
       }
     },
     "educhain": {
-      "tagline": "A safe Web3 sandbox where teachers learn before students do.",
-      "cardDescription": "An EU-focused educational platform with role-based access, live leaderboards, an NFT gallery and a structured 16-hour student curriculum plus a 3-day teacher training program.",
-      "heroIntro": "EduChain prepares European classrooms for Web3 without putting anyone at financial risk. Everything runs on GembaBlockchain testnet, so students can deploy tokens, mint NFTs and trade safely while teachers manage the whitelist. A dedicated training track certifies educators before they step into the classroom.",
+      "tagline": "A safe, testnet-only Web3 classroom for European schools.",
+      "cardDescription": "An open-source Web3 education platform for European schools: whitelist access, an on-chain leaderboard, an NFT gallery and marketplace, a 16-hour student curriculum and a planned teacher-training pathway.",
+      "heroIntro": "EduChain prepares European classrooms for Web3 without putting anyone at financial risk. Everything runs on GembaBlockchain testnet, so students can claim test GMB, buy GAME tokens, mint NFTs and trade them safely while teachers or programme admins manage the whitelist. A teacher-training pathway is designed but not yet running.",
       "problem": {
         "title": "Web3 curriculum without a safe playground",
         "body": "Schools that want to teach blockchain run into two walls. Mainnet is too risky — students can't experiment with real assets, and regulators won't allow minors to touch them anyway. Existing sandboxes are either too abstract, with no real wallets or real deploys, or too technical — Hardhat CLI, testnet faucets and MetaMask for eleven-year-olds — and neither form teaches teachers anything at all."
       },
       "solution": {
         "title": "A guided GembaBlockchain testnet classroom",
-        "body": "EduChain is a full-stack learning environment running on GembaBlockchain testnet, where every student has a real wallet, real gas and real transactions — just without real financial consequences. A teacher-administered whitelist gates access, a built-in faucet funds exercises, and the curriculum walks teachers through a 3-day training program before students touch anything. Structured lessons, live leaderboards and an NFT gallery give educators the instructional scaffolding that general-purpose testnets lack."
+        "body": "EduChain is a full-stack learning environment running on GembaBlockchain testnet, where every student has a real wallet, real gas and real transactions — just without real financial consequences. A whitelist managed by teachers or programme admins gates access, a built-in faucet gives every whitelisted wallet 0.05 test GMB per day, and a 16-hour, 7-module curriculum structures the lessons. An on-chain leaderboard and an NFT gallery give educators the instructional scaffolding that general-purpose testnets lack."
       },
       "whatWeAre": {
         "title": "What EduChain is",
         "items": [
-          "A classroom-grade Web3 sandbox running end-to-end on GembaBlockchain testnet, including ERC20 token deployment, ERC721 NFTs and a peer-to-peer marketplace.",
-          "A role-based platform with distinct dashboards for students, teachers and administrators, including whitelist management and progress tracking.",
-          "A 16-hour structured student curriculum paired with a 3-day teacher training track that certifies educators before they lead students.",
-          "A GDPR-aware product designed for European schools, with data minimization and a pedagogical flow reviewed against EU classroom norms."
+          "A classroom-grade Web3 sandbox running end-to-end on GembaBlockchain testnet, with an ERC-20 token (GAME), ERC-721 NFTs and a peer-to-peer marketplace.",
+          "Whitelist-based access: teachers or programme admins add learner wallets from an admin panel, and progress is tracked on-chain by the TrackingContract.",
+          "A 16-hour structured student curriculum. A teacher-training pathway (3-day intensive or 8-module online course) is planned, not yet running.",
+          "GDPR-aligned by architecture: no user-profile database and no analytics; the certificate exam is the one exception, with a stated retention period."
         ]
       },
       "whatWeAreNot": {
@@ -522,37 +522,37 @@
         "intro": "Everything a classroom needs to move through a Web3 unit in one semester, with enough structure that a teacher without a CS background can still lead confidently.",
         "items": [
           {
-            "title": "Role-based dashboards",
-            "desc": "Students, teachers and administrators each get a tailored view with the tools and data appropriate to their role."
+            "title": "Whitelist and admin panel",
+            "desc": "Only whitelisted wallets can use the platform. Teachers or programme admins add learners from the admin panel; nothing requires an e-mail or a profile."
           },
           {
             "title": "Built-in GMB faucet",
-            "desc": "Teachers fund student wallets with GembaBlockchain testnet GMB from a shared pool — no external faucet queues, no lesson interrupted by empty gas tanks."
+            "desc": "Every whitelisted wallet can claim 0.05 test GMB every 24 hours from the ETHFaucet contract — enough for gas and first mints, no external faucet queues."
           },
           {
-            "title": "ERC20 and NFT workshops",
-            "desc": "Structured exercises that walk students through deploying a token, minting an NFT collection and listing items on a marketplace."
+            "title": "Token and NFT exercises",
+            "desc": "Students buy GAME tokens (ERC-20), mint predefined and custom NFTs (ERC-721) and list them on the marketplace — every step a real transaction on GembaScan."
           },
           {
-            "title": "Live leaderboards",
-            "desc": "Classroom-wide scoreboards reward task completion and quiz performance — useful for gamified units without adding real-money incentives."
+            "title": "On-chain leaderboard",
+            "desc": "Scores are computed on-chain by the TrackingContract (1 GAME = 1 point, predefined NFT = 10, custom NFT = 30) — gamification without real-money incentives."
           },
           {
-            "title": "Teacher training track",
-            "desc": "A 3-day program certifies teachers in the platform's pedagogy, the underlying Web3 concepts and classroom-management specifics."
+            "title": "Teacher training (planned)",
+            "desc": "A 3-day intensive or an 8-module online course with a pathway to a Web3 educator certificate is designed but not yet implemented."
           },
           {
-            "title": "Moralis + Pinata",
-            "desc": "NFT metadata and images store on IPFS through Pinata; Moralis indexes student activity across the testnet for dashboards and analytics."
+            "title": "Self-hosted IPFS and certificates",
+            "desc": "NFT metadata is pinned on GEMBA IT's own IPFS node (ipfs.gembait.com). Students who pass the certificate exam receive a PDF and a soulbound token from the CertificateRegistry contract."
           }
         ]
       },
       "architecture": {
         "title": "Architecture",
         "paragraphs": [
-          "The platform runs on six GembaBlockchain testnet contracts written in Solidity 0.8.19 with OpenZeppelin primitives: a Whitelist, a GameToken ERC20, two NFT contracts (one predefined, one custom), a TokenMarketplace and an ETHFaucet. Every contract is a real, deployed artifact on a real network, so students see transaction hashes, gas fees and block confirmations exactly as they would on mainnet.",
-          "The frontend is React 18 with ethers.js v5, designed to be usable without previous blockchain exposure. Wallet onboarding is guided step by step, and most classroom actions are wrapped in UI that explains what's happening on-chain in plain language before sending the transaction.",
-          "Teachers administer the environment through a dedicated dashboard that controls whitelist entries, faucet allocations, curriculum progress and student reports. EduChain deliberately doesn't integrate with student identity systems or gradebooks — the school retains that data under its own policies, and EduChain only tracks what it needs to teach."
+          "The platform runs on eight GembaBlockchain testnet contracts written in Solidity 0.8.28 with OpenZeppelin v5: Whitelist, GameToken (ERC-20), GameNFTPredefined and GameNFTCustom (ERC-721), TokenMarketplace (v2.1), TrackingContract, ETHFaucet (v3) and CertificateRegistry (soulbound ERC-721). All are deployed and source-verified on GembaScan, so students see transaction hashes, gas fees and block confirmations exactly as they would on mainnet.",
+          "The frontend is React 19 with Vite and TypeScript, using wagmi, viem and ethers 6, in English, Bulgarian and Spanish. It is designed to be usable without previous blockchain exposure: wallet onboarding is guided step by step, and most classroom actions are wrapped in UI that explains what's happening on-chain in plain language before sending the transaction.",
+          "Access is managed through the on-chain whitelist by teachers or programme admins. EduChain deliberately doesn't integrate with student identity systems or gradebooks and keeps no user-profile database — the school retains that data under its own policies. The source code (contracts and frontend) is public under the MIT licence."
         ]
       },
       "useCases": {
@@ -568,7 +568,7 @@
           },
           {
             "title": "Teacher professional development",
-            "desc": "Continuing-education programs for educators who need to teach blockchain but haven't worked with it themselves."
+            "desc": "A planned teacher-training pathway for educators who need to teach blockchain but haven't worked with it themselves."
           },
           {
             "title": "EU-funded pilots",
@@ -1092,7 +1092,6 @@
     "partners": "Partners & integrations",
     "audits": "Audits & certifications",
     "caseStudy": "Case study",
-    "caseStudySoon": "Full case study coming soon.",
     "related": "Related products",
     "cta": {
       "title": "Want something similar built for your business?",

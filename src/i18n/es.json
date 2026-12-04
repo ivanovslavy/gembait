@@ -488,24 +488,24 @@
       }
     },
     "educhain": {
-      "tagline": "Una sandbox Web3 segura donde los profesores aprenden antes que los estudiantes.",
-      "cardDescription": "Plataforma educativa orientada a la UE con roles, clasificaciones en vivo, galería NFT y un plan de estudios estructurado de 16 horas para alumnos más un programa de formación de 3 días para docentes.",
-      "heroIntro": "EduChain prepara a las aulas europeas para Web3 sin riesgo financiero. Todo corre en GembaBlockchain testnet, permitiendo que los estudiantes desplieguen tokens, acuñen NFTs y negocien con seguridad mientras el docente gestiona la whitelist. Un itinerario dedicado certifica a los profesores antes de que lleguen al aula.",
+      "tagline": "Un aula Web3 segura, solo en testnet, para centros educativos europeos.",
+      "cardDescription": "Plataforma educativa Web3 de código abierto para centros europeos: acceso por whitelist, clasificación on-chain, galería y marketplace de NFT, un plan de 16 horas para alumnos y un itinerario de formación docente planificado.",
+      "heroIntro": "EduChain prepara a las aulas europeas para Web3 sin riesgo financiero. Todo corre en GembaBlockchain testnet, de modo que los estudiantes pueden obtener GMB de prueba, comprar tokens GAME, acuñar NFTs y negociar con ellos con seguridad mientras los docentes o administradores del programa gestionan la whitelist. El itinerario de formación docente está diseñado, pero aún no se imparte.",
       "problem": {
         "title": "Currículo Web3 sin un entorno seguro",
         "body": "Las escuelas que quieren enseñar blockchain se topan con dos muros. Mainnet es demasiado arriesgado — los estudiantes no pueden experimentar con activos reales, y los reguladores tampoco permitirían que los menores los tocasen. Las sandbox existentes son o bien demasiado abstractas (sin carteras ni despliegues reales), o bien demasiado técnicas (Hardhat CLI, faucets de testnet, MetaMask para niños de once años), y ninguna de las dos formas enseña nada a los propios profesores."
       },
       "solution": {
         "title": "Un aula guiada sobre GembaBlockchain testnet",
-        "body": "EduChain es un entorno de aprendizaje full-stack que corre en GembaBlockchain testnet, donde cada estudiante tiene una cartera real, gas real y transacciones reales — simplemente sin consecuencias financieras reales. Una whitelist gestionada por el docente controla el acceso, un faucet interno financia los ejercicios y el plan guía al profesor a través de un programa de 3 días antes de que los estudiantes toquen nada. Lecciones estructuradas, clasificaciones en vivo y una galería NFT dan al docente el andamiaje didáctico que los testnets genéricos no ofrecen."
+        "body": "EduChain es un entorno de aprendizaje full-stack que corre en GembaBlockchain testnet, donde cada estudiante tiene una cartera real, gas real y transacciones reales — simplemente sin consecuencias financieras reales. Una whitelist gestionada por docentes o administradores del programa controla el acceso, un faucet integrado da a cada cartera de la whitelist 0,05 GMB de prueba al día y un plan de 16 horas en 7 módulos estructura las lecciones. Una clasificación on-chain y una galería NFT dan al docente el andamiaje didáctico que los testnets genéricos no ofrecen."
       },
       "whatWeAre": {
         "title": "Qué es EduChain",
         "items": [
-          "Una sandbox Web3 pensada para el aula que opera de extremo a extremo en GembaBlockchain testnet, incluyendo despliegue de tokens ERC20, NFTs ERC721 y un marketplace peer-to-peer.",
-          "Una plataforma con roles y paneles diferenciados para estudiantes, docentes y administradores, incluyendo gestión de whitelist y seguimiento del progreso.",
-          "Un plan estructurado de 16 horas para estudiantes combinado con un programa de 3 días que certifica al docente antes de que lidere al alumnado.",
-          "Un producto alineado con RGPD diseñado para centros europeos, con minimización de datos y un flujo pedagógico revisado frente a las normas del aula de la UE."
+          "Una sandbox Web3 pensada para el aula que opera de extremo a extremo en GembaBlockchain testnet, con un token ERC-20 (GAME), NFTs ERC-721 y un marketplace peer-to-peer.",
+          "Acceso por whitelist: docentes o administradores del programa añaden las carteras del alumnado desde un panel de administración, y el progreso se registra on-chain en el TrackingContract.",
+          "Un plan estructurado de 16 horas para estudiantes. El itinerario de formación docente (intensivo de 3 días o curso online de 8 módulos) está planificado, aún no se imparte.",
+          "Alineado con el RGPD por arquitectura: sin base de datos de perfiles y sin analítica; el examen de certificado es la única excepción, con un plazo de conservación indicado."
         ]
       },
       "whatWeAreNot": {
@@ -522,37 +522,37 @@
         "intro": "Todo lo que un aula necesita para cubrir una unidad Web3 en un semestre, con la estructura suficiente para que un docente sin formación en informática pueda guiar con confianza.",
         "items": [
           {
-            "title": "Paneles por rol",
-            "desc": "Estudiantes, docentes y administradores disponen de una vista a medida con las herramientas y datos adecuados a su rol."
+            "title": "Whitelist y panel de administración",
+            "desc": "Solo las carteras de la whitelist pueden usar la plataforma. Docentes o administradores del programa añaden al alumnado desde el panel; no se requiere correo ni perfil."
           },
           {
             "title": "Faucet de GMB integrado",
-            "desc": "El docente financia las carteras del alumnado con GembaBlockchain testnet GMB desde un pool común — sin colas en faucets externos, sin clases interrumpidas por falta de gas."
+            "desc": "Cada cartera de la whitelist puede reclamar 0,05 GMB de prueba cada 24 horas del contrato ETHFaucet — suficiente para gas y los primeros minteos, sin colas en faucets externos."
           },
           {
-            "title": "Talleres de ERC20 y NFT",
-            "desc": "Ejercicios estructurados que llevan al estudiante por el despliegue de un token, el minteo de una colección NFT y el listado de piezas en un marketplace."
+            "title": "Ejercicios con tokens y NFT",
+            "desc": "El alumnado compra tokens GAME (ERC-20), acuña NFTs predefinidos y personalizados (ERC-721) y los publica en el marketplace — cada paso es una transacción real en GembaScan."
           },
           {
-            "title": "Clasificaciones en vivo",
-            "desc": "Tablas a nivel de aula que premian la finalización de tareas y los resultados de las pruebas — útiles para unidades gamificadas sin incentivos monetarios reales."
+            "title": "Clasificación on-chain",
+            "desc": "La puntuación la calcula on-chain el TrackingContract (1 GAME = 1 punto, NFT predefinido = 10, NFT personalizado = 30) — gamificación sin incentivos monetarios reales."
           },
           {
-            "title": "Itinerario para docentes",
-            "desc": "Un programa de 3 días certifica al profesorado en la pedagogía de la plataforma, los conceptos Web3 y la gestión específica del aula."
+            "title": "Formación docente (planificada)",
+            "desc": "Un intensivo de 3 días o un curso online de 8 módulos con un itinerario hacia un certificado de educador Web3 está diseñado, pero aún no implementado."
           },
           {
-            "title": "Moralis + Pinata",
-            "desc": "Los metadatos y las imágenes NFT se guardan en IPFS a través de Pinata; Moralis indexa la actividad del alumnado en el testnet para paneles y analítica."
+            "title": "IPFS propio y certificados",
+            "desc": "Los metadatos NFT se fijan en el nodo IPFS propio de GEMBA IT (ipfs.gembait.com). Quien aprueba el examen de certificado recibe un PDF y un token soulbound del contrato CertificateRegistry."
           }
         ]
       },
       "architecture": {
         "title": "Arquitectura",
         "paragraphs": [
-          "La plataforma funciona sobre seis contratos en GembaBlockchain testnet escritos en Solidity 0.8.19 con primitivas de OpenZeppelin: un Whitelist, un GameToken ERC20, dos contratos NFT (uno predefinido y otro personalizado), un TokenMarketplace y un ETHFaucet. Cada contrato es un artefacto real desplegado en una red real, de modo que el alumnado ve hashes de transacción, tarifas de gas y confirmaciones tal y como las vería en mainnet.",
-          "El frontend es React 18 con ethers.js v5, diseñado para ser usable sin exposición previa al blockchain. El onboarding de cartera se guía paso a paso y la mayoría de las acciones de aula se envuelven en una UI que explica en lenguaje claro lo que va a ocurrir on-chain antes de enviar la transacción.",
-          "El docente administra el entorno desde un panel propio que controla entradas de la whitelist, asignaciones del faucet, avance del plan de estudios e informes del alumnado. EduChain evita integrarse con sistemas de identidad escolar o libros de calificaciones — el centro conserva esos datos bajo sus políticas, y EduChain solo registra lo que necesita para enseñar."
+          "La plataforma funciona sobre ocho contratos en GembaBlockchain testnet escritos en Solidity 0.8.28 con OpenZeppelin v5: Whitelist, GameToken (ERC-20), GameNFTPredefined y GameNFTCustom (ERC-721), TokenMarketplace (v2.1), TrackingContract, ETHFaucet (v3) y CertificateRegistry (ERC-721 soulbound). Todos están desplegados y con código verificado en GembaScan, de modo que el alumnado ve hashes de transacción, tarifas de gas y confirmaciones tal y como las vería en mainnet.",
+          "El frontend es React 19 con Vite y TypeScript, con wagmi, viem y ethers 6, en inglés, búlgaro y español. Está diseñado para usarse sin experiencia previa en blockchain: el onboarding de cartera se guía paso a paso y la mayoría de las acciones de aula se envuelven en una UI que explica en lenguaje claro lo que va a ocurrir on-chain antes de enviar la transacción.",
+          "El acceso lo gestionan docentes o administradores del programa mediante la whitelist on-chain. EduChain evita integrarse con sistemas de identidad escolar o libros de calificaciones y no tiene base de datos de perfiles — el centro conserva esos datos bajo sus políticas. El código (contratos y frontend) es público bajo licencia MIT."
         ]
       },
       "useCases": {
@@ -568,7 +568,7 @@
           },
           {
             "title": "Desarrollo profesional docente",
-            "desc": "Programas de formación continua para docentes que necesitan enseñar blockchain sin haberlo trabajado antes."
+            "desc": "Un itinerario de formación docente planificado para profesores que necesitan enseñar blockchain sin haberlo trabajado antes."
           },
           {
             "title": "Proyectos piloto financiados por la UE",
@@ -1092,7 +1092,6 @@
     "partners": "Socios e integraciones",
     "audits": "Auditorías y certificaciones",
     "caseStudy": "Caso de estudio",
-    "caseStudySoon": "Caso de estudio completo próximamente.",
     "related": "Productos relacionados",
     "cta": {
       "title": "¿Quiere algo similar para su negocio?",

@@ -81,28 +81,29 @@ const allProducts = [
     appUrl: 'https://educhain.gembait.com',
     appLabel: 'Visit Educhain Dapp',
     githubUrl: 'https://github.com/ivanovslavy/EduChain',
-    githubNote: 'Smart contracts (frontend private)',
-    tech: ['Solidity 0.8.28', 'OpenZeppelin v5', 'Hardhat', 'React 19', 'ethers v6', 'wagmi', 'viem', 'IPFS', 'Pinata'],
+    githubNote: 'Open source (MIT) — contracts and frontend',
+    tech: ['Solidity 0.8.28', 'OpenZeppelin v5', 'Hardhat', 'Foundry', 'React 19', 'TypeScript', 'Vite', 'wagmi', 'viem', 'ethers v6', 'IPFS (self-hosted)'],
     networks: [
       { name: 'GembaBlockchain Testnet', chainId: 821207, ready: [] }
     ],
+    // Source of truth: github.com/ivanovslavy/EduChain src/contracts/addresses.json
+    // (versions = each contract's on-chain VERSION constant, checked 2026-12-05).
     contracts: [
-      { label: 'Whitelist', address: '0x1e7D76fE34584df2d2029E5304AB575D79Dc8108', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x1e7D76fE34584df2d2029E5304AB575D79Dc8108' },
-      { label: 'GameToken (ERC20)', address: '0xe778ee7559907961F24B6F3C31E9792199EC608D', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xe778ee7559907961F24B6F3C31E9792199EC608D' },
-      { label: 'GameNFTPredefined', address: '0x1113D032460A55Fb91808BD07566397502185012', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x1113D032460A55Fb91808BD07566397502185012' },
-      { label: 'GameNFTCustom', address: '0xba17A76635B4069BF8ca9E3516225a6A1a6e15a3', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xba17A76635B4069BF8ca9E3516225a6A1a6e15a3' },
-      { label: 'TokenMarketplace', address: '0xF61647866ad7be8137230Ad688092D2f3F4A1666', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xF61647866ad7be8137230Ad688092D2f3F4A1666' },
-      { label: 'TrackingContract', address: '0xc9af98AD8ae78086620821F9Ceb05842Dd7950CF', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xc9af98AD8ae78086620821F9Ceb05842Dd7950CF' },
-      { label: 'ETHFaucet', address: '0x7Ff43282d7939418a3f0A308E2d48Dd93536044e', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x7Ff43282d7939418a3f0A308E2d48Dd93536044e' }
+      { label: 'Whitelist v2.0', address: '0x76D8ddb79F91df2FB494Ef5375A67F778860AcFE', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x76D8ddb79F91df2FB494Ef5375A67F778860AcFE' },
+      { label: 'GameToken (ERC-20) v2.0', address: '0x7C9FFE16984b4fd7d006E806ce60C80d1089caA9', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x7C9FFE16984b4fd7d006E806ce60C80d1089caA9' },
+      { label: 'GameNFTPredefined v2.0', address: '0x8c05d9Ff72a1053b838BC7a945Aa203d700F0371', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x8c05d9Ff72a1053b838BC7a945Aa203d700F0371' },
+      { label: 'GameNFTCustom v2.0', address: '0x8838300d9F56d463E90356403E1E479a6DA62cFf', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x8838300d9F56d463E90356403E1E479a6DA62cFf' },
+      { label: 'TokenMarketplace v2.1', address: '0xF446BF11aB9Fb4f717155f4dc6C3F1445F5C27c1', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xF446BF11aB9Fb4f717155f4dc6C3F1445F5C27c1' },
+      { label: 'TrackingContract v2.0', address: '0x9f5349e8514726b394fDEcEf16C1E8122f909397', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x9f5349e8514726b394fDEcEf16C1E8122f909397' },
+      { label: 'ETHFaucet v3.0', address: '0xd2e6d54aa0597992fb1945f7d97EFA817AB79700', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0xd2e6d54aa0597992fb1945f7d97EFA817AB79700' },
+      { label: 'CertificateRegistry (soulbound ERC-721)', address: '0x88f09c990E75958A84c4920a6AA03587Aa2DBdF4', chain: 'GembaBlockchain', explorerUrl: 'https://testnet.gembascan.io/address/0x88f09c990E75958A84c4920a6AA03587Aa2DBdF4' }
     ],
-    metrics: [
-      { value: '4', label: 'Participants' },
-      { value: '32', label: 'NFTs created' }
-    ],
-    tags: ['Education', 'Web3', 'EU', 'Teacher training', 'Sandbox', 'GDPR', 'GembaBlockchain'],
+    // Former static "4 participants / 32 NFTs" removed: it never updated (live stats are on educhain.gembait.com).
+    metrics: [],
+    tags: ['Education', 'Web3', 'EU', 'Open source', 'Sandbox', 'GDPR', 'GembaBlockchain'],
     partners: [
       { name: 'GembaBlockchain', type: 'blockchain' },
-      { name: 'Pinata', type: 'storage' },
+      { name: 'IPFS (self-hosted)', type: 'storage' },
       { name: 'OpenZeppelin', type: 'security' }
     ],
     certifications: [],
