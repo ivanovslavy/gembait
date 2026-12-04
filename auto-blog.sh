@@ -40,22 +40,31 @@ fi
 echo "$LOG_PREFIX Done."
 
 # Auto commit+push of new blog content (owner rule 2026-07-05).
-# No-op if /gembait.com is not a git repo. Secret-scans staged diff; emails on push failure.
+# 2026-12-05: git runs as the repo owner `slavy` (this script runs from root's crontab).
+# As root the block used to stop silently: /gembait.com is not a root safe.directory,
+# and root has no GitHub key. The writer agent may commit by itself, so we push
+# whenever main is ahead of origin/main, not only when this block made the commit.
+# Push failure still emails Slavy.
 (
   cd /gembait.com || exit 0
-  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
-  git add content/blog public/images/blog public/sitemap.xml >/dev/null 2>&1 || true
-  git diff --cached --quiet && exit 0
-  if git diff --cached | grep -qiE "sk_live_|api[_-]?key *=|BEGIN (RSA |EC )?PRIVATE KEY|passwd|password *="; then
-    echo "[auto-blog] SECRET SUSPECT in staged diff - NOT committing" >&2
-    /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "auto-commit skipped: secret suspect in staged blog diff - review manually" || true
-    exit 0
-  fi
-  git commit -q -m "blog: weekly auto-post $(date -I)
+  G() { sudo -u slavy -H git -C /gembait.com "$@"; }
+  G rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
+  G add content/blog public/images/blog public/sitemap.xml >/dev/null 2>&1 || true
+  if ! G diff --cached --quiet; then
+    if G diff --cached | grep -qiE "sk_live_|api[_-]?key *=|BEGIN (RSA |EC )?PRIVATE KEY|passwd|password *="; then
+      echo "[auto-blog] SECRET SUSPECT in staged diff - NOT committing" >&2
+      /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "auto-commit skipped: secret suspect in staged blog diff - review manually" || true
+      exit 0
+    fi
+    G commit -q -m "blog: weekly auto-post $(date -I)
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>" || exit 0
-  if git push -q origin main; then
-    echo "[auto-blog] blog content committed + pushed"
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>" || true
+  fi
+  G fetch -q origin main || true
+  ahead=$(G rev-list --count origin/main..main 2>/dev/null || echo 0)
+  [ "$ahead" -gt 0 ] || { echo "[auto-blog] nothing to push"; exit 0; }
+  if G push -q origin main; then
+    echo "[auto-blog] blog content committed + pushed ($ahead commit(s))"
   else
     echo "[auto-blog] git push FAILED" >&2
     /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "weekly post published OK but git push FAILED - push manually from /gembait.com" || true

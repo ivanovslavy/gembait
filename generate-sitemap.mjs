@@ -47,7 +47,7 @@ function gitDate(paths) {
   if (!lastmodCache.has(key)) {
     let d = '';
     try {
-      d = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...paths], { cwd: __dirname, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+      d = execFileSync('git', ['-c', `safe.directory=${__dirname}`, 'log', '-1', '--format=%cs', '--', ...paths], { cwd: __dirname, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     } catch { /* not a git checkout */ }
     lastmodCache.set(key, /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : TODAY);
   }
