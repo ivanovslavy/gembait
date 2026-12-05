@@ -135,7 +135,7 @@ export default function BlogPost() {
             />
             <img
               src={post.hero}
-              alt={`Visual concept for: ${title}`}
+              alt={(post.heroAlt && (post.heroAlt[currentLang] || post.heroAlt.en)) || `Visual concept for: ${title}`}
               loading="eager"
               width={1200}
               height={630}

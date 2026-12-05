@@ -1,24 +1,52 @@
 #!/bin/bash
 # ============================================================
 # Automated blog writer for gembait.com (GEMBA IT)
-# 2026 community-problem SEO strategy: one retold developer problem per week.
+# New blog method (2026-12-05): one article every 2 weeks, driven by the
+# editorial calendar. The cron still fires every Monday; the script writes
+# ONLY when the calendar has a planned slot in the current ISO week.
 #   crontab: 0 9 * * 1  /gembait.com/auto-blog.sh >> /var/log/gembait-blog.log 2>&1
+#
+#   DRY_RUN=1 /gembait.com/auto-blog.sh   → calendar check only, no API call,
+#                                          no build, no commit, no calendar change
+#   BLOG_DAY=YYYY-MM-DD                     → check the calendar as if it were that day
 # ============================================================
 
 set -e
 
 SITE_DIR="/gembait.com"
 BLOG_DIR="$SITE_DIR/content/blog"
+CALENDAR="/opt/blog-agent/briefs/gembait-calendar.json"
 LOG_PREFIX="[AUTO-BLOG-IT $(date '+%Y-%m-%d %H:%M')]"
+DAY="${BLOG_DAY:-$(date -I)}"
 
-echo "$LOG_PREFIX Starting..."
+echo "$LOG_PREFIX Starting (day $DAY${DRY_RUN:+, DRY RUN})..."
 
-# Failure alert (owner-approved 2026-07-05): email Slavy if this run exits non-zero
-# (auth error, crash, skipped week). Sender: /home/slavy/bin/blog-alert.cjs.
+# Failure alert (owner rule, 2026-07-05; confirmed 2026-12-05): ANY non-zero exit —
+# auth error, crash, broken or missing calendar, no article written, failed build —
+# emails alerts@ through /home/slavy/bin/blog-alert.cjs.
 trap 'rc=$?; if [ "$rc" -ne 0 ]; then /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "exit=$rc; $(tail -c 900 /var/log/gembait-blog.log 2>/dev/null)" || true; fi' EXIT
 cd "$SITE_DIR"
 
-TOPIC_HINT="${1:-}"   # по желание: тема от оператора
+# ── 1. Calendar gate ────────────────────────────────────────────────────────
+# exit 0 = slot this week · 10 = nothing planned this week · 3 = calendar broken/missing
+set +e
+SLOT=$(/usr/bin/node "$SITE_DIR/scripts/blog-calendar.mjs" check "$CALENDAR" "$DAY")
+CAL_RC=$?
+set -e
+if [ "$CAL_RC" -eq 10 ]; then
+  echo "$LOG_PREFIX No calendar slot this week — nothing to write."
+  exit 0
+elif [ "$CAL_RC" -ne 0 ]; then
+  echo "$LOG_PREFIX 🔴 CALENDAR BROKEN OR MISSING ($CALENDAR, rc=$CAL_RC) — no article this week" >&2
+  exit 3
+fi
+SLOT_DATE=$(printf '%s' "$SLOT" | /usr/bin/node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).date))')
+echo "$LOG_PREFIX Calendar slot $SLOT_DATE: $SLOT"
+
+if [ -n "$DRY_RUN" ]; then
+  echo "$LOG_PREFIX DRY RUN: would run the writer for slot $SLOT_DATE, then build, mark the slot and commit. Stopping here."
+  exit 0
+fi
 
 # Load FAL_KEY (and future API keys) into env for the image helper
 if [ -f "$SITE_DIR/.env.blog" ]; then
@@ -27,35 +55,40 @@ if [ -f "$SITE_DIR/.env.blog" ]; then
   . "$SITE_DIR/.env.blog"
   set +a
 else
-  echo "$LOG_PREFIX WARNING: $SITE_DIR/.env.blog missing, hero-image generation will fail"
+  echo "$LOG_PREFIX WARNING: $SITE_DIR/.env.blog missing, image generation will fail"
 fi
 
-# shellcheck disable=SC2016
-# 🔑 От 26.10.2026 писачът върви през Claude Agent SDK, а НЕ през Claude Code.
-#    Причината: SDK се удостоверява САМО с ANTHROPIC_API_KEY (няма връщане към
-#    абонаментната OAuth сесия), затова харчи ПРОМОЦИОНАЛНИТЕ кредити, а не купените,
-#    и отпада режимът на провал „тих OAuth logout“ от 03.08.2026.
-#    Брифът живее в /opt/blog-agent/briefs/gembait.md — там се редактира, не тук.
-/usr/bin/node /opt/blog-agent/run.mjs gembait "$TOPIC_HINT"
-echo "$LOG_PREFIX Done."
+# ── 2. Writer ───────────────────────────────────────────────────────────────
+# 🔑 Since 2026-10-26 the writer runs through the Claude Agent SDK (API key only,
+#    no OAuth session). The brief is /opt/blog-agent/briefs/gembait.md; the slot
+#    JSON is handed over as the run's topic line, the brief says how to use it.
+POSTS_BEFORE=$(/usr/bin/node -e 'console.log(require(process.argv[1]).map(p=>p.slug).join(" "))' "$BLOG_DIR/posts.json")
+/usr/bin/node /opt/blog-agent/run.mjs gembait "CALENDAR_SLOT $SLOT"
+echo "$LOG_PREFIX Writer done."
 
-# 2026-12-05: build HERE too, as the repo owner, whatever the writer did. The build
-# generates the share card of every page and every article (scripts/generate-og-images.mjs,
-# og/<lang>/blog/<slug>.jpg on the article's hero photo) and then runs the OG gate
-# (scripts/check-og.mjs). A missing/shared/heavy/wrong-size card → non-zero exit →
-# set -e → the EXIT trap above emails alerts@. The writer runs as root, so give its
-# outputs back to slavy first, otherwise the owner's build cannot clean dist/.
+# The writer must have added exactly one new post to posts.json.
+NEW_SLUG=$(/usr/bin/node -e '
+  const before = new Set(process.argv[2].split(" "));
+  const fresh = require(process.argv[1]).filter(p => !before.has(p.slug));
+  if (fresh.length !== 1) { console.error("new posts in posts.json: " + fresh.length); process.exit(1); }
+  console.log(fresh[0].slug);' "$BLOG_DIR/posts.json" "$POSTS_BEFORE") || {
+  echo "$LOG_PREFIX 🔴 the writer finished but posts.json does not have exactly one new post" >&2
+  exit 4
+}
+echo "$LOG_PREFIX New post: $NEW_SLUG"
+
+# ── 3. Build as the repo owner (sitemap, share cards + OG gate, llms-full, prerender) ──
+# The build generates the share card of every page and article and runs
+# scripts/check-og.mjs. Any failure → non-zero exit → set -e → the EXIT trap emails alerts@.
 chown -R slavy:slavy "$SITE_DIR/dist" "$SITE_DIR/public" "$SITE_DIR/content/blog" 2>/dev/null || true
 sudo -u slavy -H bash -c "cd '$SITE_DIR' && npm run build"
 systemctl restart gembait
 echo "$LOG_PREFIX Build + OG check OK."
 
-# Auto commit+push of new blog content (owner rule 2026-07-05).
-# 2026-12-05: git runs as the repo owner `slavy` (this script runs from root's crontab).
-# As root the block used to stop silently: /gembait.com is not a root safe.directory,
-# and root has no GitHub key. The writer agent may commit by itself, so we push
-# whenever main is ahead of origin/main, not only when this block made the commit.
-# Push failure still emails Slavy.
+# ── 4. Mark the slot published (so it is never written twice) ─────────────────
+/usr/bin/node "$SITE_DIR/scripts/blog-calendar.mjs" mark "$CALENDAR" "$SLOT_DATE" "$NEW_SLUG"
+
+# ── 5. Auto commit+push (owner rule 2026-07-05), git as the repo owner `slavy` ──
 (
   cd /gembait.com || exit 0
   G() { sudo -u slavy -H git -C /gembait.com "$@"; }
@@ -67,7 +100,7 @@ echo "$LOG_PREFIX Build + OG check OK."
       /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "auto-commit skipped: secret suspect in staged blog diff - review manually" || true
       exit 0
     fi
-    G commit -q -m "blog: weekly auto-post $(date -I)
+    G commit -q -m "blog: $NEW_SLUG (calendar slot $SLOT_DATE)
 
 Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>" || true
   fi
@@ -78,6 +111,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>" || true
     echo "[auto-blog] blog content committed + pushed ($ahead commit(s))"
   else
     echo "[auto-blog] git push FAILED" >&2
-    /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "weekly post published OK but git push FAILED - push manually from /gembait.com" || true
+    /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "post $NEW_SLUG published OK but git push FAILED - push manually from /gembait.com" || true
   fi
 ) || true
+echo "$LOG_PREFIX Done: $NEW_SLUG (slot $SLOT_DATE)."
