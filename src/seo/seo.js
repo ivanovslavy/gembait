@@ -15,6 +15,7 @@ import { products, getProductBySlug } from '../data/products.js';
 import { pricingServices, getServiceBySlug } from '../data/pricing.js';
 import { staticMeta } from '../data/seoMeta.js';
 import posts from '../../content/blog/posts.json';
+import { ogUrl, ogType as ogMimeType } from './ogPaths.js';
 
 // FAQ sidecars written by the blog pipeline ({ articleSchema, faqSchema }). The FAQ
 // is in English, so FAQPage is emitted only on the English article. articleSchema
@@ -68,9 +69,6 @@ export function postLangs(post) {
   return ['en'];
 }
 
-export function blogOgPath(slug) {
-  return `/og/blog/${slug}.png`;
-}
 
 function pick(field, lang) {
   if (field == null) return '';
@@ -95,7 +93,9 @@ export function buildSeo(pathname, t) {
   let description;
   let robots = 'index, follow';
   let ogType = 'website';
-  let ogImage = `${BASE_URL}/og/default.png`;
+  let ogKind = 'home';
+  let ogSlug = null;
+  let ogImage = ogUrl(BASE_URL, lang, 'home', null);
   let subPath = '';
   let availableLangs = LANGS;
   let article = null;
@@ -129,7 +129,9 @@ export function buildSeo(pathname, t) {
       const cardDesc = t(`products.${product.i18nKey}.cardDescription`, { defaultValue: '' });
       title = cap(tagline ? `${product.name} — ${tagline}` : `${product.name} — ${brand}`, 70);
       description = cap(cardDesc || tagline || product.name, 160);
-      ogImage = `${BASE_URL}/og/${product.slug}.png`;
+      ogKind = 'product';
+      ogSlug = product.slug;
+      ogImage = ogUrl(BASE_URL, lang, ogKind, ogSlug);
       const canonical = `${BASE_URL}/${lang}${subPath}`;
       const schemaType = CATEGORY_TO_SCHEMA[product.category] || 'BusinessApplication';
       const app = {
@@ -164,7 +166,9 @@ export function buildSeo(pathname, t) {
       const svcPrice = t(`pricing.items.${svc.i18nKey}.price`, { defaultValue: `€${svc.basePrice}` });
       title = cap(`${svcTitle} — ${svcPrice} | ${brand}`, 70);
       description = cap(`${svcPrice} (${EXCL_VAT[lang]}). ${svcCard} ${svcSummary}`, 160);
-      ogImage = `${BASE_URL}/og/pricing-${svc.slug}.png`;
+      ogKind = 'pricing';
+      ogSlug = svc.slug;
+      ogImage = ogUrl(BASE_URL, lang, ogKind, ogSlug);
       const canonical = `${BASE_URL}/${lang}${subPath}`;
       jsonLd.push({
         '@context': 'https://schema.org',
@@ -207,7 +211,9 @@ export function buildSeo(pathname, t) {
       title = `${postTitle} | ${BLOG_SUFFIX[lang]}`;
       description = cap(postExcerpt || postTitle, 160);
       ogType = 'article';
-      ogImage = `${BASE_URL}${blogOgPath(post.slug)}`;
+      ogKind = 'blog';
+      ogSlug = post.slug;
+      ogImage = ogUrl(BASE_URL, lang, ogKind, ogSlug);
       const canonical = `${BASE_URL}/${lang}${subPath}`;
       article = {
         published: post.date || '',
@@ -249,7 +255,8 @@ export function buildSeo(pathname, t) {
       subPath = key === 'home' ? '' : `/${key}`;
       title = cap(meta[key].title, 70);
       description = cap(meta[key].desc, 160);
-      if (key !== 'home') ogImage = `${BASE_URL}/og/${key}.png`;
+      if (key !== 'home') { ogKind = 'static'; ogSlug = key; }
+      ogImage = ogUrl(BASE_URL, lang, ogKind, ogSlug);
       const canonical = `${BASE_URL}/${lang}${subPath}`;
       if (key === 'products') {
         jsonLd.push({
@@ -326,6 +333,7 @@ export function buildSeo(pathname, t) {
     alternates,
     ogType,
     ogImage,
+    ogImageType: ogMimeType(ogKind),
     ogImageAlt: title,
     locale: LOCALE[lang],
     localeAlternates: availableLangs.filter((l) => l !== lang).map((l) => LOCALE[l]),
@@ -365,7 +373,7 @@ export function seoHeadHtml(seo, extraJsonLd = []) {
   tag(`<meta property="og:locale" content="${seo.locale}" />`);
   for (const l of seo.localeAlternates) tag(`<meta property="og:locale:alternate" content="${l}" />`);
   tag(`<meta property="og:image" content="${esc(seo.ogImage)}" />`);
-  tag(`<meta property="og:image:type" content="image/png" />`);
+  tag(`<meta property="og:image:type" content="${seo.ogImageType}" />`);
   tag(`<meta property="og:image:width" content="1200" />`);
   tag(`<meta property="og:image:height" content="630" />`);
   tag(`<meta property="og:image:alt" content="${esc(seo.ogImageAlt)}" />`);

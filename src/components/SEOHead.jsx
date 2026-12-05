@@ -31,7 +31,7 @@ export default function SEOHead() {
   seo.localeAlternates.forEach((l) => tags.push(<meta key={`ogl-${l}`} property="og:locale:alternate" content={l} />));
   tags.push(
     <meta key="og:image" property="og:image" content={seo.ogImage} />,
-    <meta key="og:image:type" property="og:image:type" content="image/png" />,
+    <meta key="og:image:type" property="og:image:type" content={seo.ogImageType} />,
     <meta key="og:image:width" property="og:image:width" content="1200" />,
     <meta key="og:image:height" property="og:image:height" content="630" />,
     <meta key="og:image:alt" property="og:image:alt" content={seo.ogImageAlt} />,

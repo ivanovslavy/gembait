@@ -39,6 +39,17 @@ fi
 /usr/bin/node /opt/blog-agent/run.mjs gembait "$TOPIC_HINT"
 echo "$LOG_PREFIX Done."
 
+# 2026-12-05: build HERE too, as the repo owner, whatever the writer did. The build
+# generates the share card of every page and every article (scripts/generate-og-images.mjs,
+# og/<lang>/blog/<slug>.jpg on the article's hero photo) and then runs the OG gate
+# (scripts/check-og.mjs). A missing/shared/heavy/wrong-size card → non-zero exit →
+# set -e → the EXIT trap above emails alerts@. The writer runs as root, so give its
+# outputs back to slavy first, otherwise the owner's build cannot clean dist/.
+chown -R slavy:slavy "$SITE_DIR/dist" "$SITE_DIR/public" "$SITE_DIR/content/blog" 2>/dev/null || true
+sudo -u slavy -H bash -c "cd '$SITE_DIR' && npm run build"
+systemctl restart gembait
+echo "$LOG_PREFIX Build + OG check OK."
+
 # Auto commit+push of new blog content (owner rule 2026-07-05).
 # 2026-12-05: git runs as the repo owner `slavy` (this script runs from root's crontab).
 # As root the block used to stop silently: /gembait.com is not a root safe.directory,
