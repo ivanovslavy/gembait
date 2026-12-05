@@ -30,13 +30,13 @@ The landing page is up at [permitiv.com](https://permitiv.com), and there's a st
 
 ## The problem we kept walking into
 
-Here's what our own people see on almost every site, in 2026: the safety system that governs high-risk work still runs on **paper**.
+Here's what crews see on almost every site, in 2026: the safety system that governs high-risk work still runs on **paper**.
 
 A permit-to-work — the document that says *this crew may do this job, in this place, under these precautions* — gets filled in by hand at a shift-start window. A confined-space entry needs signatures from three different roles, so someone walks the plant collecting them. Gas test results are copied from a meter's screen onto a form. When the auditor comes, the evidence is a wall of binders — and when something goes wrong, investigators reconstruct the timeline from handwriting.
 
-The cost shows up twice. First in money: crews standing idle at the permit office while the clock runs on a shutdown where every hour is expensive. Then in safety: a permit system nobody can search, cross-check, or verify in real time is a system where the holes stay invisible until an incident finds them. Read a few public incident investigation reports — we do, weekly, for the Gemba Industrial blog — and "the paperwork said one thing, the field did another" is a recurring character.
+The cost shows up twice. First in money: crews standing idle at the permit office while the clock runs on a shutdown where every hour is expensive. Then in safety: a permit system nobody can search, cross-check, or verify in real time is a system where the holes stay invisible until an incident finds them. Read a few public incident investigation reports — we do, every week — and "the paperwork said one thing, the field did another" is a recurring character.
 
-We've built payment systems, ticketing systems, blockchain infrastructure. Our crews kept coming back from sites asking why nobody had built *this*.
+We've built payment systems, ticketing systems, blockchain infrastructure. Crews working turnarounds kept asking why nobody had built *this*.
 
 ## What Permitiv is
 
@@ -86,9 +86,9 @@ So why announce now? Three reasons. Writing it publicly holds us accountable —
 
 ## Who's building it
 
-GEMBA IT is the technology division of GEMBA Team EOOD in Varna, Bulgaria. We build [GembaPay](https://gembapay.com) (a card and PayPal payment platform), event ticketing, and the rest of the stack this blog usually dissects. Gemba Industrial brings the part most software companies fake: people who have actually stood at the permit window at 6 a.m. with a crew burning money behind them.
+GEMBA IT is the technology division of GEMBA Team EOOD in Varna, Bulgaria. We build [GembaPay](https://gembapay.com) (a card and PayPal payment platform), event ticketing, and the rest of the stack this blog usually dissects. The other half is the part most software companies fake: field experience from people who have actually stood at the permit window at 6 a.m. on a refinery turnaround, with a crew burning money behind them.
 
-That combination — one company that ships production systems, one that lives inside the problem — is the whole bet.
+That combination — a team that ships production systems, and field experience from inside the problem — is the whole bet.
 
 ## The short version
 
@@ -120,4 +120,4 @@ Because the alternative — building in silence for two years and unveiling a "f
 
 ## Credit & further reading
 
-Permitiv's landing page is at [permitiv.com](https://permitiv.com); the brief for investors and early partners, including where the company stands and what's next, is at [permitiv.com/investors](https://permitiv.com/investors/). The field experience behind it comes from Gemba Industrial, whose crews work the turnarounds and confined spaces this software is for. For the systems GEMBA IT already runs in production, see [gembait.com](https://gembait.com) and [gembapay.com](https://gembapay.com).
+Permitiv's landing page is at [permitiv.com](https://permitiv.com); the brief for investors and early partners, including where the company stands and what's next, is at [permitiv.com/investors](https://permitiv.com/investors/). The field experience behind it comes from turnaround and confined-space crews, the people this software is for. For the systems GEMBA IT already runs in production, see [gembait.com](https://gembait.com) and [gembapay.com](https://gembapay.com).

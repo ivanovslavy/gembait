@@ -8,13 +8,13 @@ La página de presentación está en [permitiv.com](https://permitiv.com), y hay
 
 ## El problema con el que no dejábamos de tropezar
 
-Esto es lo que nuestra propia gente ve en casi cualquier obra, en 2026: el sistema de seguridad que gobierna el trabajo de alto riesgo sigue funcionando sobre **papel**.
+Esto es lo que ven las cuadrillas en casi cualquier obra, en 2026: el sistema de seguridad que gobierna el trabajo de alto riesgo sigue funcionando sobre **papel**.
 
 Un permiso de trabajo —el documento que dice *esta cuadrilla puede hacer este trabajo, en este lugar, con estas precauciones*— se rellena a mano en una ventanilla al empezar el turno. Una entrada en espacio confinado necesita firmas de tres roles distintos, así que alguien recorre la planta recogiéndolas. Los resultados de las mediciones de gases se copian de la pantalla del equipo a un formulario. Cuando llega el auditor, la evidencia es una pared de archivadores; y cuando algo sale mal, los investigadores reconstruyen la cronología a partir de caligrafías.
 
-El coste aparece dos veces. Primero en dinero: cuadrillas paradas ante la oficina de permisos mientras corre el reloj de una parada en la que cada hora es cara. Después en seguridad: un sistema de permisos que nadie puede buscar, cruzar ni verificar en tiempo real es un sistema donde los huecos permanecen invisibles hasta que un incidente los encuentra. Lea unos cuantos informes públicos de investigación de accidentes —nosotros lo hacemos cada semana para el blog de Gemba Industrial— y «el papel decía una cosa y el campo hacía otra» es un personaje recurrente.
+El coste aparece dos veces. Primero en dinero: cuadrillas paradas ante la oficina de permisos mientras corre el reloj de una parada en la que cada hora es cara. Después en seguridad: un sistema de permisos que nadie puede buscar, cruzar ni verificar en tiempo real es un sistema donde los huecos permanecen invisibles hasta que un incidente los encuentra. Lea unos cuantos informes públicos de investigación de accidentes —nosotros lo hacemos cada semana— y «el papel decía una cosa y el campo hacía otra» es un personaje recurrente.
 
-Hemos construido sistemas de pago, ticketing, infraestructura blockchain. Nuestras cuadrillas volvían de las obras preguntando por qué nadie había construido *esto*.
+Hemos construido sistemas de pago, ticketing, infraestructura blockchain. Las cuadrillas de paradas de planta preguntaban por qué nadie había construido *esto*.
 
 ## Qué es Permitiv
 
@@ -64,9 +64,9 @@ Lo que aún no existe: el producto por el que hacer clic. El primer módulo func
 
 ## Quién lo construye
 
-GEMBA IT es la división tecnológica de GEMBA Team EOOD, en Varna, Bulgaria. Operamos [GembaPay](https://gembapay.com) (plataforma de pagos con tarjeta y PayPal), ticketing de eventos y el resto del stack que este blog suele diseccionar. Gemba Industrial aporta la parte que la mayoría de las empresas de software finge: gente que de verdad ha estado en la ventanilla de permisos a las 6 de la mañana con una cuadrilla quemando dinero a su espalda.
+GEMBA IT es la división tecnológica de GEMBA Team EOOD, en Varna, Bulgaria. Operamos [GembaPay](https://gembapay.com) (plataforma de pagos con tarjeta y PayPal), ticketing de eventos y el resto del stack que este blog suele diseccionar. La otra mitad es la parte que la mayoría de las empresas de software finge: experiencia de campo de gente que de verdad ha estado en la ventanilla de permisos a las 6 de la mañana en una parada de refinería, con una cuadrilla quemando dinero a su espalda.
 
-Esa combinación —una empresa que entrega sistemas en producción y otra que vive dentro del problema— es toda la apuesta.
+Esa combinación —un equipo que entrega sistemas en producción y experiencia de campo desde dentro del problema— es toda la apuesta.
 
 ## La versión corta
 
@@ -98,4 +98,4 @@ Porque la alternativa —construir en silencio durante dos años y desvelar un p
 
 ## Créditos y lecturas adicionales
 
-La página de Permitiv está en [permitiv.com](https://permitiv.com); el resumen para inversores y socios tempranos —incluido dónde está la empresa y qué viene después— está en [permitiv.com/investors](https://permitiv.com/investors/). La experiencia de campo detrás del proyecto viene de Gemba Industrial, cuyas cuadrillas trabajan las paradas de planta y los espacios confinados para los que existe este software. Para los sistemas que GEMBA IT ya opera en producción, vea [gembait.com](https://gembait.com) y [gembapay.com](https://gembapay.com).
+La página de Permitiv está en [permitiv.com](https://permitiv.com); el resumen para inversores y socios tempranos —incluido dónde está la empresa y qué viene después— está en [permitiv.com/investors](https://permitiv.com/investors/). La experiencia de campo detrás del proyecto viene de cuadrillas de paradas de planta y espacios confinados, la gente para la que existe este software. Para los sistemas que GEMBA IT ya opera en producción, vea [gembait.com](https://gembait.com) y [gembapay.com](https://gembapay.com).
