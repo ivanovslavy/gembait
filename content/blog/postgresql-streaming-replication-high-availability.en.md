@@ -1,147 +1,108 @@
-# PostgreSQL Streaming Replication for High Availability
+A PostgreSQL streaming replication setup gives you a standby server that is seconds behind the primary, so a dead machine means a switchover instead of a restore from last night's backup. The setup itself takes under an hour. The decisions around it (synchronous or not, who promotes the standby, how the application finds the new primary) are what decide whether it actually saves you on the bad day. This guide covers both.
 
-Your database is down. Not slow — down. Every second counts. And if you don't have a standby ready to take over, you're restoring from a backup instead of switching over in seconds. That's the difference between a two-minute hiccup and a two-hour outage that everyone remembers.
+## How streaming replication works
 
-**PostgreSQL streaming replication** is the backbone of any serious high-availability PostgreSQL setup. (High availability just means the system keeps serving users even when one machine dies.) We use it across our infrastructure at GEMBA IT, including for GembaPay, where payment processing can't be allowed to stop. Here's how it works and how to set it up.
+PostgreSQL writes every change to the Write-Ahead Log (WAL) before it touches the data files. Streaming replication ships those WAL records continuously from the **primary** (the server that accepts writes) to one or more **standbys**, which replay them against their own copy of the data. When the primary fails, you **promote** a standby: it stops replaying and starts accepting writes.
 
-## How Streaming Replication Works
+The first decision is how much data you can afford to lose.
 
-PostgreSQL keeps a running diary of every change before it touches the actual data files. That diary is the **Write-Ahead Log (WAL)**. Streaming replication works by continuously shipping those WAL records from the **primary** server (the one taking writes) to one or more **standby** servers in near real-time.
+| Mode | What the primary waits for | Data loss on primary crash | Cost |
+|---|---|---|---|
+| Asynchronous (default) | nothing | the last few transactions not yet shipped | none |
+| Synchronous (`remote_write`) | standby received the WAL | none in practice | small latency per commit |
+| Synchronous (`on`) | standby flushed the WAL to disk | none | more latency per commit |
+| Synchronous (`remote_apply`) | standby applied the change | none, and reads on the standby are current | the most latency |
 
-Each standby replays those WAL records against its own copy of the data, staying in step with the primary. When the primary fails, a standby can be **promoted** — it stops replaying and starts accepting writes, becoming the new primary.
+A useful rule: asynchronous for most applications, synchronous for data where a lost transaction means a lost payment or order. Note the trap of synchronous mode with a single standby: if that standby goes down, commits on the primary block. Use two standbys, or be ready to switch to asynchronous during maintenance.
 
-Think of it like a scribe reading the original's every edit out loud, and a second scribe copying each one down as it's spoken. If the first scribe collapses, the second already has an up-to-date copy and can pick up the pen.
+## PostgreSQL streaming replication setup, step by step
 
-### Synchronous vs. Asynchronous
-
-In **asynchronous** mode (the default), the primary doesn't wait for the standby to confirm it got the change before telling the client "done". This is fast, but it means you can lose a small amount of data if the primary crashes before the standby has caught up.
-
-In **synchronous** mode, the primary waits for at least one standby to confirm it has the WAL before finalising the transaction. Zero data loss, but you pay for it in a little latency on every write. For payment-critical data, synchronous is the right call.
-
-## Setting Up the Primary
-
-Start by turning on WAL archiving and replication on the primary. Edit `postgresql.conf`:
+**On the primary**, in `postgresql.conf`:
 
 ```conf
-# postgresql.conf (primary)
 wal_level = replica
-max_wal_senders = 3
-wal_keep_size = 512MB
+max_wal_senders = 5
+wal_keep_size = 1GB
 listen_addresses = '*'
-
-# For synchronous replication (optional but recommended for critical data)
-synchronous_commit = on
-synchronous_standby_names = 'standby01'
+# optional, for synchronous mode:
+# synchronous_standby_names = 'standby01'
 ```
 
-Then let the standby connect for replication in `pg_hba.conf` (the file that controls who's allowed to connect):
+Allow the standby to connect for replication in `pg_hba.conf`, from its address only:
 
 ```conf
-# pg_hba.conf (primary)
 host  replication  replicator  10.0.0.2/32  scram-sha-256
 ```
 
-Create a dedicated user just for replication:
+Create a dedicated role that can do nothing but replicate, then reload:
 
 ```sql
-CREATE USER replicator WITH REPLICATION LOGIN PASSWORD 'strong_password_here';
+CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD '...';
 ```
 
-Reload PostgreSQL to apply the changes:
+**On the standby**, clone the primary with `pg_basebackup`. The `-R` flag writes `standby.signal` and the connection settings for you; `-C -S` creates a replication slot so the primary keeps WAL until the standby has it:
 
 ```bash
-sudo systemctl reload postgresql
+sudo -u postgres pg_basebackup -h 10.0.0.1 -U replicator \
+  -D /var/lib/postgresql/16/main -P -Xs -R -C -S standby01
 ```
 
-## Setting Up the Standby
+Start PostgreSQL on the standby. `hot_standby = on` (the default) lets it serve read-only queries.
 
-On the standby server, grab a full copy of the primary using `pg_basebackup` (the tool that clones a running database):
+![Abstract isometric illustration of two database servers linked by a stream of log segments with a gauge measuring replication lag](/images/blog/postgresql-streaming-replication-high-availability/mid.webp)
 
-```bash
-sudo -u postgres pg_basebackup \
-  -h 10.0.0.1 \
-  -U replicator \
-  -D /var/lib/postgresql/16/main \
-  -P -Xs -R
-```
+## Verify it, then watch the lag
 
-The `-R` flag is the one to remember — it automatically writes a `standby.signal` file and a `postgresql.auto.conf` with the connection details for replication, so you don't have to.
-
-Add any standby-specific settings to `postgresql.conf` on the standby:
-
-```conf
-# postgresql.conf (standby)
-hot_standby = on
-hot_standby_feedback = on
-```
-
-Start PostgreSQL on the standby and check that replication is running:
-
-```bash
-sudo systemctl start postgresql
-```
-
-## Verifying Replication
-
-On the primary, query the `pg_stat_replication` view to confirm the standby is connected and streaming:
+On the primary:
 
 ```sql
-SELECT
-  client_addr,
-  state,
-  sent_lsn,
-  write_lsn,
-  flush_lsn,
-  replay_lsn,
-  (sent_lsn - replay_lsn) AS replication_lag_bytes
+SELECT client_addr, state, sync_state, replay_lag,
+       pg_wal_lsn_diff(sent_lsn, replay_lsn) AS lag_bytes
 FROM pg_stat_replication;
 ```
 
-A `state` of `streaming` means everything is working. The `replication_lag_bytes` column is your most immediate health check — it tells you how far behind the standby is, and it should stay close to zero under normal load.
+`state = streaming` means it works. On the standby, `SELECT pg_is_in_recovery();` must return `true`.
 
-On the standby, confirm it's in recovery mode (replaying, not yet a primary):
+Replication lag is the number that matters afterwards. A standby that is an hour behind is not a failover target. Alert on three things: `replay_lag` above your tolerance, a missing row in `pg_stat_replication`, and disk usage of the WAL directory on the primary. The last one matters because a replication slot keeps WAL for a disconnected standby forever. Set `max_slot_wal_keep_size` so that a dead standby cannot fill the primary's disk.
 
-```sql
-SELECT pg_is_in_recovery();
--- Returns: true
-```
+## Failover: the part to rehearse
 
-## Failover and Promotion
-
-If the primary goes away, promote the standby:
+Promote a standby with either of these:
 
 ```bash
 sudo -u postgres pg_ctl promote -D /var/lib/postgresql/16/main
 ```
 
-Or create a `trigger` file that the standby watches for (you configure the path in `recovery.conf` or `postgresql.auto.conf`). As of PostgreSQL 12+, both `pg_ctl promote` and a trigger file work cleanly.
+```sql
+SELECT pg_promote();
+```
 
-After promotion, point your application's database connection string at the new primary. If you use **PgBouncer** (a connection pooler that sits in front of the database) or a virtual IP — we use both — this switch can happen without the application even noticing.
+Older guides mention a trigger file; `promote_trigger_file` was removed in PostgreSQL 16, so use the commands above.
 
-### Automating Failover with Patroni
+Promotion is the easy half. The application must then reach the new primary: through a connection pooler such as PgBouncer, a floating IP, or a DNS name with a short TTL. And the old primary must never come back as a second primary. Before reattaching it, rebuild it as a standby (`pg_rewind` or a fresh `pg_basebackup`).
 
-For production systems where doing failover by hand isn't acceptable, **Patroni** is the standard tool. It runs as a background process on each PostgreSQL node, uses a shared agreement store (etcd, Consul, or ZooKeeper) so the nodes can agree on who's leader, and handles automatic failover and re-registering an old primary as a standby once it comes back.
+Manual failover is fine when someone is on call and minutes of downtime are acceptable. When they are not, use a tool such as Patroni, which keeps leader state in etcd or Consul and handles promotion and fencing. Automate only after the manual procedure works.
 
-Setting up Patroni deserves its own post, but if you're running PostgreSQL at any meaningful scale, it's worth the investment.
+## What to do tomorrow
 
-## Monitoring Replication Lag
+1. Write down how many seconds of lost writes you can accept. That decides synchronous or asynchronous.
+2. Build one standby with `pg_basebackup -R -C -S` and check `pg_stat_replication`.
+3. Set `max_slot_wal_keep_size` and add alerts for lag and WAL disk usage.
+4. Rehearse a promotion on a copy and time it, including the application switch.
+5. Keep backups anyway: replication copies a `DROP TABLE` to the standby within seconds.
 
-Replication lag — how far behind the standby is — is the metric to watch. A standby that's hours behind isn't a useful thing to fail over to. Set up alerts on:
+For the bigger picture, see [failover on a small budget](/en/blog/building-failover-infrastructure-on-a-budget) and the [logical replication security fix in REFRESH PUBLICATION](/en/blog/postgresql-refresh-publication-sql-injection). If you want the setup designed and tested for you, that is part of our [PostgreSQL database architecture service](/en/pricing/databases). Reference: the official [PostgreSQL documentation on log-shipping standby servers](https://www.postgresql.org/docs/current/warm-standby.html).
 
-- `pg_stat_replication.replay_lag` (seconds) — built-in since PostgreSQL 10
-- WAL receiver status on the standby via `pg_stat_wal_receiver`
-- Disk usage on the primary's WAL directory — if the standby falls too far behind, WAL segments pile up and eat the disk
+## FAQ
 
-A simple Prometheus query via `postgres_exporter` covers all of this. We run it on every PostgreSQL node we manage.
+### Is streaming replication a backup?
 
-## Key Takeaways
+No. It copies every change, including mistakes and deletions, to the standby almost immediately. You still need backups with point-in-time recovery.
 
-Streaming replication isn't hard to set up, but it does ask you to make a few deliberate choices: synchronous vs. asynchronous, manual vs. automated failover, and how your application copes when the primary switches under it.
+### Can I read from the standby?
 
-At GEMBA IT, we run PostgreSQL streaming replication with synchronous commit for transactional data, hot standby queries routed through PgBouncer, and Patroni handling automated promotion. The result is a setup where a primary failure means a failover measured in seconds, not minutes.
+Yes, with `hot_standby = on`. Long queries on the standby can conflict with replay; `hot_standby_feedback = on` reduces cancellations at the cost of some bloat on the primary.
 
-If you're building on PostgreSQL and availability matters, start here.
+### Synchronous or asynchronous?
 
----
-
-*Need help designing or auditing your PostgreSQL replication setup? [Get in touch with GEMBA IT](https://gembait.com/contact) — database architecture is one of the things we do every day.*
+Asynchronous unless losing the last committed transactions is unacceptable. If you choose synchronous, run at least two standbys so one failure does not stop writes.

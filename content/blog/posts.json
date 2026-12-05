@@ -76,7 +76,7 @@
   {
     "slug": "postgres-rls-leaks-between-tenants-pool",
     "date": "2026-10-26",
-    "lastUpdated": "2026-10-26",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
@@ -94,26 +94,38 @@
     "midImageRetina": "/images/blog/postgres-rls-leaks-between-tenants-pool/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why Postgres RLS Leaks Between Tenants",
-      "bg": "Защо Postgres RLS изтича между клиенти",
-      "es": "Por qué el RLS de Postgres filtra datos entre tenants"
+      "en": "PostgreSQL Row Level Security Multi-Tenant Leaks: The Fix",
+      "bg": "Row level security в PostgreSQL изтича между клиенти: решението",
+      "es": "Row level security PostgreSQL multi-tenant: cómo evitar fugas"
     },
     "excerpt": {
-      "en": "Postgres row-level security showed one tenant another tenant's rows under load. The policy was fine — the connection pool was handing out sessions with memory.",
-      "bg": "Postgres row-level security показа на един клиент редовете на друг под натоварване. Политиката беше наред — пулът раздаваше сесии с памет.",
-      "es": "El row-level security de Postgres mostró a un tenant las filas de otro bajo carga. La política estaba bien — el pool repartía sesiones con memoria."
+      "en": "PostgreSQL row level security in a multi-tenant app can leak through the connection pool. Scope the tenant to a transaction, reset, fail closed.",
+      "bg": "Row level security в PostgreSQL може да изтече между клиенти през pool-а. Tenant само за транзакцията, чистене на връзката и затворено по подразбиране.",
+      "es": "Row level security PostgreSQL multi-tenant puede filtrar datos por el pool. Limita el tenant a la transacción, limpia la conexión y cierra por defecto."
     },
-    "word_count": 1298,
+    "word_count": 890,
     "source_url": "https://stackoverflow.com/questions/80003232/postgres-row-level-security-leaks-across-tenants-when-using-a-pooled-connection",
     "source_type": "stackoverflow",
     "source_date": "2026-09-15",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of PostgreSQL row level security separating multi-tenant data inside a shared connection pool",
+      "bg": "Абстрактна изометрична илюстрация на row level security в PostgreSQL, която разделя данните на клиентите в споделен pool",
+      "es": "Ilustración isométrica abstracta de row level security PostgreSQL multi-tenant separando datos de clientes en un pool compartido"
+    },
+    "kw": {
+      "en": "postgresql row level security multi-tenant",
+      "bg": "row level security в PostgreSQL",
+      "es": "row level security PostgreSQL multi-tenant"
+    },
+    "page": "/pricing/databases",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "prisma-timestamptz-timezone-offset-bug",
     "date": "2026-08-04",
-    "lastUpdated": "2026-08-04",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
@@ -131,21 +143,33 @@
     "midImageRetina": "/images/blog/prisma-timestamptz-timezone-offset-bug/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Prisma Silently Drops Timezone Offsets",
-      "bg": "Prisma тихо изпуска timezone offset-ите",
-      "es": "Prisma pierde los offsets de zona horaria en silencio"
+      "en": "Prisma timestamptz Timezone Bug: Check, Fix and Repair",
+      "bg": "Prisma timestamptz и часовата зона: проверка и поправка",
+      "es": "Prisma timestamptz y la zona horaria: comprobar y corregir"
     },
     "excerpt": {
-      "en": "Prisma's Postgres driver adapter drops the timezone offset when writing to a timestamptz column — and rewrites it on reads. Here's the bug and the fix.",
-      "bg": "Postgres driver adapter-ът на Prisma маха timezone offset-а при запис в timestamptz колона — и го пренаписва при четене. Ето бъга и поправката.",
-      "es": "El driver adapter de Postgres de Prisma elimina el offset de zona horaria al escribir en una columna timestamptz — y lo reescribe al leer. Aquí el bug y la corrección."
+      "en": "A Prisma timestamptz timezone bug in adapter-pg shifted stored instants while tests stayed green. Who is affected, the UTC fix and how to repair data.",
+      "bg": "Бъг с Prisma timestamptz и часовата зона в adapter-pg изместваше записаните моменти при зелени тестове. Кой е засегнат, UTC решението и поправката.",
+      "es": "Un fallo de Prisma timestamptz y la zona horaria en adapter-pg desplazaba instantes con los tests en verde. A quién afecta, la solución UTC y la reparación."
     },
-    "word_count": 2332,
+    "word_count": 887,
     "source_url": "https://github.com/prisma/prisma/issues/29662",
     "source_type": "github_issue",
     "source_date": "2026-06-26",
-    "emotional_hook": "assumed_vs_reality",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of the Prisma timestamptz timezone bug: clock rings drifting between an app and a database",
+      "bg": "Абстрактна изометрична илюстрация на бъга с Prisma timestamptz и часовата зона: часовници, разминаващи се между приложение и база",
+      "es": "Ilustración isométrica abstracta del fallo de Prisma timestamptz y la zona horaria: relojes desalineados entre la aplicación y la base"
+    },
+    "kw": {
+      "en": "prisma timestamptz timezone",
+      "bg": "Prisma timestamptz часова зона",
+      "es": "Prisma timestamptz zona horaria"
+    },
+    "page": "/pricing/databases",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "solidity-stack-too-deep-spill-bug",
@@ -452,7 +476,7 @@
   {
     "slug": "postgresql-refresh-publication-sql-injection",
     "date": "2026-05-18",
-    "lastUpdated": "2026-05-18",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
@@ -468,17 +492,35 @@
     "heroRetina": "/images/blog/postgresql-refresh-publication-sql-injection/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "PostgreSQL REFRESH PUBLICATION SQL Injection"
+      "en": "PostgreSQL REFRESH PUBLICATION Injection: Patch + 3 Checks",
+      "bg": "PostgreSQL REFRESH PUBLICATION уязвимост: обновяване и 3 проверки",
+      "es": "Vulnerabilidad REFRESH PUBLICATION PostgreSQL: parche y 3 comprobaciones"
     },
     "excerpt": {
-      "en": "CVE-2026-6638: until PostgreSQL 18.4, REFRESH PUBLICATION built SQL from subscriber table names without quoting them. Here is how the trust boundary slipped, and what to do."
+      "en": "PostgreSQL REFRESH PUBLICATION allowed SQL injection (CVE-2026-6638). Upgrade to 18.4/17.10/16.14 and run three checks on roles and table names.",
+      "bg": "PostgreSQL REFRESH PUBLICATION уязвимост (CVE-2026-6638): обновете до 18.4/17.10/16.14 и направете три проверки на ролите и имената на таблиците.",
+      "es": "Vulnerabilidad REFRESH PUBLICATION PostgreSQL (CVE-2026-6638): actualiza a 18.4/17.10/16.14 y haz tres comprobaciones de roles y nombres de tabla."
     },
-    "word_count": 2073,
+    "word_count": 952,
     "source_url": "https://www.postgresql.org/support/security/CVE-2026-6638/",
     "source_type": "industry_publication",
     "source_date": "2026-05-14",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a PostgreSQL REFRESH PUBLICATION query crossing from subscriber to publisher",
+      "bg": "Абстрактна изометрична илюстрация на заявка при PostgreSQL REFRESH PUBLICATION уязвимост, която минава от subscriber към publisher",
+      "es": "Ilustración isométrica abstracta de la vulnerabilidad REFRESH PUBLICATION PostgreSQL: una consulta que cruza del suscriptor al publicador"
+    },
+    "kw": {
+      "en": "postgresql refresh publication",
+      "bg": "PostgreSQL REFRESH PUBLICATION уязвимост",
+      "es": "vulnerabilidad REFRESH PUBLICATION PostgreSQL"
+    },
+    "page": "/pricing/databases",
+    "method": "2026-12",
+    "rewritten": "2026-12-05",
+    "midImage": "/images/blog/postgresql-refresh-publication-sql-injection/mid.webp",
+    "midImageRetina": "/images/blog/postgresql-refresh-publication-sql-injection/mid@2x.webp"
   },
   {
     "slug": "why-iscontract-now-lies-about-eoas",
@@ -707,27 +749,45 @@
   {
     "slug": "postgresql-streaming-replication-high-availability",
     "date": "2026-04-15",
-    "author": "Slavcho Ivanov",
+    "author": "GEMBA IT team",
     "tags": [
-      "database",
       "postgresql",
-      "devops",
-      "infrastructure",
-      "tutorial"
+      "streaming-replication",
+      "high-availability",
+      "failover",
+      "devops"
     ],
     "image": null,
     "title": {
-      "en": "PostgreSQL Streaming Replication for High Availability",
-      "bg": "PostgreSQL стрийминг репликация за висока наличност",
-      "es": "Replicación Streaming de PostgreSQL para Alta Disponibilidad"
+      "en": "PostgreSQL Streaming Replication Setup and Failover Guide",
+      "bg": "PostgreSQL репликация: настройка на standby и превключване",
+      "es": "Replicación PostgreSQL: configurar el standby y la conmutación"
     },
     "excerpt": {
-      "en": "How PostgreSQL streaming replication works, how to configure a primary and standby, and how to handle failover when it matters most.",
-      "bg": "Как работи PostgreSQL стрийминг репликацията, как се конфигурира primary и standby и как да управлявате failover при нужда.",
-      "es": "Cómo funciona la replicación streaming de PostgreSQL, cómo configurar primary y standby, y cómo gestionar el failover cuando más importa."
+      "en": "PostgreSQL streaming replication setup in steps: sync vs async, pg_basebackup with a slot, lag alerts and a failover you can rehearse.",
+      "bg": "PostgreSQL репликация стъпка по стъпка: синхронна или асинхронна, pg_basebackup със slot, аларми за забавяне и превключване, което се репетира.",
+      "es": "Replicación PostgreSQL paso a paso: síncrona o asíncrona, pg_basebackup con slot, alertas de retraso y una conmutación que puedes ensayar."
     },
     "hero": "/images/blog/postgresql-streaming-replication-high-availability/hero.webp",
     "heroRetina": "/images/blog/postgresql-streaming-replication-high-availability/hero@2x.webp",
-    "hero_status": "generated"
+    "hero_status": "generated",
+    "lastUpdated": "2026-12-05",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a PostgreSQL streaming replication setup with a primary and a standby server",
+      "bg": "Абстрактна изометрична илюстрация на PostgreSQL репликация между основен и резервен сървър",
+      "es": "Ilustración isométrica abstracta de la replicación PostgreSQL entre un servidor principal y un standby"
+    },
+    "kw": {
+      "en": "postgresql streaming replication setup",
+      "bg": "PostgreSQL репликация",
+      "es": "replicación PostgreSQL"
+    },
+    "page": "/pricing/databases",
+    "method": "2026-12",
+    "rewritten": "2026-12-05",
+    "midImage": "/images/blog/postgresql-streaming-replication-high-availability/mid.webp",
+    "midImageRetina": "/images/blog/postgresql-streaming-replication-high-availability/mid@2x.webp",
+    "word_count": 925,
+    "first_hand_story_used": false
   }
 ]

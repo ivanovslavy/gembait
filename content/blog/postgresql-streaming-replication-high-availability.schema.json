@@ -1,0 +1,58 @@
+{
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "PostgreSQL Streaming Replication Setup and Failover Guide",
+    "description": "PostgreSQL streaming replication setup in steps: sync vs async, pg_basebackup with a slot, lag alerts and a failover you can rehearse.",
+    "image": "https://gembait.com/images/blog/postgresql-streaming-replication-high-availability/hero.webp",
+    "datePublished": "2026-04-15",
+    "dateModified": "2026-12-05",
+    "author": {
+      "@type": "Organization",
+      "name": "GEMBA IT team",
+      "url": "https://gembait.com/en/about"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://gembait.com/#organization",
+      "name": "GEMBA IT",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gembait.com/apple-touch-icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://gembait.com/en/blog/postgresql-streaming-replication-high-availability",
+    "keywords": "postgresql streaming replication setup, replication lag, postgresql failover, postgresql high availability",
+    "inLanguage": "en"
+  },
+  "faqSchema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is streaming replication a backup?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It copies every change, including mistakes and deletions, to the standby almost immediately. You still need backups with point-in-time recovery."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I read from the standby?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, with hot_standby = on. Long queries on the standby can conflict with replay; hot_standby_feedback = on reduces cancellations at the cost of some bloat on the primary."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Synchronous or asynchronous?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Asynchronous unless losing the last committed transactions is unacceptable. If you choose synchronous, run at least two standbys so one failure does not stop writes."
+        }
+      }
+    ]
+  }
+}

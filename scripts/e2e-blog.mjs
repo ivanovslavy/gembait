@@ -106,7 +106,10 @@ async function checkPost(post, lang, sitemap) {
   }
   if (post.method && post.kw && post.kw[lang]) {
     const heroAlt = decode(attr(imgs[0] || '', 'alt') || '').toLowerCase();
-    ok(heroAlt.includes(post.kw[lang].toLowerCase()), where, `hero alt does not contain the keyword "${post.kw[lang]}"`);
+    // Every word of the keyword (its first 5 letters, so natural inflection passes) must be in the alt.
+    const stems = post.kw[lang].toLowerCase().split(/[\s,]+/).filter((w) => w.length > 2).map((w) => w.slice(0, 5));
+    const missing = stems.filter((s) => !heroAlt.includes(s));
+    ok(!missing.length, where, `hero alt lacks keyword part(s) ${missing.join(", ")} of "${post.kw[lang]}"`);
   }
 
   ok(sitemap.includes(`<loc>${url}</loc>`), where, 'not in sitemap.xml');
