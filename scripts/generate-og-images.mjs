@@ -110,11 +110,12 @@ function fitDesc(str, size, maxW, maxLines) {
   if (!s) return [];
   const full = wrapPx(s, size, false, maxW, maxLines);
   if (full) return full;
-  const sentences = s.match(/[^.!?]+[.!?]+(\s|$)/g) || [];
+  // split only where a sentence really ends (punctuation + space), so 'gembait.com' stays whole
+  const sentences = s.split(/(?<=[.!?])\s+/);
   let acc = '';
   let best = null;
   for (const sen of sentences) {
-    const cand = (acc + sen).trim();
+    const cand = `${acc}${sen}`.trim();
     const lines = wrapPx(cand, size, false, maxW, maxLines);
     if (!lines) break;
     best = lines;
@@ -140,7 +141,10 @@ function cardSvg({ label, title, desc, badge, url, date, photo = false }) {
   const lineH = Math.round(t.size * 1.14);
   const titleTop = photo ? 250 : 270;
   const descTop = titleTop + (t.lines.length - 1) * lineH + 62;
-  const descLines = desc ? fitDesc(desc, 29, W, t.lines.length >= 3 ? 1 : 2) : [];
+  // as many description lines as the space under the title allows (badge/date stay clear)
+  const nT = t.lines.length;
+  const maxDesc = nT === 1 ? 3 : nT === 2 ? (photo ? 3 : 2) : (photo ? 2 : 1);
+  const descLines = desc ? fitDesc(desc, 29, W, maxDesc) : [];
   const badgeW = badge ? Math.ceil(textWidth(badge.label, 20, true) * 1.08) + 32 : 0;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
