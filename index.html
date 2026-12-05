@@ -27,8 +27,10 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://gembait.com/#organization",
       "name": "GEMBA IT",
+      "legalName": "GEMBA EOOD",
       "url": "https://gembait.com",
       "logo": "https://gembait.com/apple-touch-icon.png",
       "description": "Full-stack software development, DevOps, payment integrations, Web3/blockchain solutions. Technology division of GEMBA.",
@@ -51,6 +53,17 @@
           {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "MVP Development"}}
         ]
       },
+      "brand": [
+        {"@type": "Brand", "name": "GembaPay", "alternateName": "Gemba Pay", "url": "https://gembapay.com"},
+        {"@type": "Brand", "name": "GembaTicket", "alternateName": "Gemba Ticket", "url": "https://gembaticket.com", "sameAs": ["https://docs.gembaticket.com"]},
+        {"@type": "Brand", "name": "GembaKitchen", "alternateName": "Gemba Kitchen", "url": "https://gembakitchen.com"},
+        {"@type": "Brand", "name": "GembaPass", "alternateName": "Gemba Pass", "url": "https://gembapass.com"},
+        {"@type": "Brand", "name": "Permitiv", "url": "https://permitiv.com", "sameAs": ["https://docs.permitiv.com"]},
+        {"@type": "Brand", "name": "GembaSites", "alternateName": "Gemba Sites", "url": "https://gembasites.com"},
+        {"@type": "Brand", "name": "EduChain", "alternateName": "Edu Chain", "url": "https://educhain.gembait.com"},
+        {"@type": "Brand", "name": "GembaBlockchain", "alternateName": ["Gemba Blockchain", "Gemba Chain"], "url": "https://gembachain.io"},
+        {"@type": "Brand", "name": "NFTViewer", "alternateName": "NFT Viewer", "url": "https://nftviewer.gembait.com"}
+      ],
       "knowsAbout": ["Node.js", "React", "PostgreSQL", "MongoDB", "MariaDB", "Solidity", "Ethereum", "Docker", "Linux", "DevOps", "Stripe", "PayPal", "Cloudflare"]
     }
     </script>
@@ -60,6 +73,7 @@
       "@type": "WebSite",
       "name": "GEMBA IT",
       "url": "https://gembait.com",
+      "publisher": {"@id": "https://gembait.com/#organization"},
       "inLanguage": ["en", "bg", "es"]
     }
     </script>

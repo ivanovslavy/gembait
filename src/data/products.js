@@ -290,6 +290,60 @@ const allProducts = [
     caseStudy: { hasWhatWeAre: true, hasSecurity: true, hasArchitecture: true, hasUseCases: true, hasFeatures: true, hasProblem: true, hasSolution: true },
     screenshots: [],
     i18nKey: 'gembakitchen'
+  },
+  {
+    // Added 2026-12-05 (brand brief: GEMBA IT product list). Facts from gembasites.com/llms.txt.
+    slug: 'gembasites',
+    name: 'GembaSites',
+    status: 'live',
+    statusNote: 'in production',
+    featured: false,
+    order: 8,
+    category: 'saas',
+    audience: ['small businesses', 'local businesses', 'restaurants', 'clinics', 'service companies'],
+    appUrl: 'https://gembasites.com',
+    appLabel: 'Visit gembasites.com',
+    githubUrl: null,
+    githubNote: null,
+    tech: ['React', 'Next.js', 'Node.js', 'Cloudflare Turnstile'],
+    networks: [],
+    contracts: [],
+    metrics: [],
+    tags: ['Websites', 'Small business', 'Bulgaria', 'Fixed price', 'Hosting', 'Support'],
+    partners: [],
+    certifications: [],
+    caseStudy: { hasWhatWeAre: false, hasSecurity: false, hasArchitecture: false, hasUseCases: true, hasFeatures: true, hasProblem: true, hasSolution: true },
+    screenshots: [],
+    i18nKey: 'gembasites'
+  },
+  {
+    // Re-listed 2026-12-05 (brand brief). Facts from nftviewer.gembait.com/llms.txt
+    // (Alchemy NFT API since 2026-11-10; the pre-August Moralis copy is NOT reused).
+    slug: 'nftviewer',
+    name: 'NFTViewer',
+    status: 'live',
+    statusNote: 'in production',
+    featured: false,
+    order: 9,
+    category: 'web3',
+    audience: ['NFT collectors', 'developers', 'support teams'],
+    appUrl: 'https://nftviewer.gembait.com',
+    appLabel: 'Open NFTViewer',
+    githubUrl: null,
+    githubNote: null,
+    tech: ['React', 'Vite', 'Node.js', 'Express', 'ethers.js v6', 'Alchemy NFT API', 'Blockscout'],
+    networks: [],
+    contracts: [],
+    metrics: [],
+    tags: ['NFT', 'Gallery', 'Multi-chain', 'Read-only', 'No wallet connect'],
+    partners: [
+      { name: 'Alchemy', type: 'indexer' },
+      { name: 'Blockscout', type: 'explorer' }
+    ],
+    certifications: [],
+    caseStudy: { hasWhatWeAre: false, hasSecurity: false, hasArchitecture: false, hasUseCases: true, hasFeatures: true, hasProblem: true, hasSolution: true },
+    screenshots: [],
+    i18nKey: 'nftviewer'
   }
 ];
 

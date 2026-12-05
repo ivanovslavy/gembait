@@ -1079,6 +1079,130 @@
           }
         ]
       }
+    },
+    "gembasites": {
+      "tagline": "Webs rápidas para pequeñas empresas y negocios locales en toda Bulgaria: hechas, alojadas y mantenidas.",
+      "cardDescription": "Una web tarjeta de visita por 300 € en un solo pago y alojamiento con soporte por 10 € al mes (IVA no incluido), además de webs corporativas, pagos en línea y aplicaciones web para quien necesita más.",
+      "heroIntro": "GembaSites crea webs para pequeñas empresas y negocios locales en toda Bulgaria. Una web tarjeta de visita de hasta cinco páginas — a qué se dedica, precios, horario, mapa y formulario de contacto — sale en línea en cinco a siete días laborables. Por 10 € al mes sigue alojada, con copias de seguridad y actualizaciones, y con hasta 30 minutos de cambios al mes. Cuando el negocio necesita más, el mismo equipo añade una web corporativa, pagos con tarjeta, acceso para clientes y bases de datos en su propio servidor.",
+      "problem": {
+        "title": "Muchos negocios locales aún no tienen web propia",
+        "body": "Una autoescuela, una clínica dental o un taller a menudo solo se encuentran por un perfil en redes sociales o una ficha en un directorio. Los precios, el horario y la forma de reservar están en llamadas y mensajes. Tener web suele significar un constructor «hágalo usted mismo» para el que nadie tiene tiempo, o un presupuesto de agencia que no encaja con un negocio local."
+      },
+      "solution": {
+        "title": "Precio fijo y una web que alguien cuida",
+        "body": "GembaSites empieza con una web tarjeta de visita a precio fijo: nos cuenta a qué se dedica y nos envía unas fotos, nosotros escribimos el texto y usted lo aprueba. Cada página está pensada primero para el móvil, con tema claro y oscuro y en dos idiomas a su elección. El alojamiento, el certificado SSL, el correo en su dominio, las copias de seguridad y los cambios pequeños van en una cuota mensual, y el dominio se registra a nombre de su empresa, así que sigue siendo suyo."
+      },
+      "features": {
+        "title": "Funciones principales",
+        "intro": "Lo que necesita un negocio local para que lo encuentren y le escriban, a un precio fijado de antemano. Todos los precios sin IVA.",
+        "items": [
+          {
+            "title": "Web tarjeta de visita — 300 €",
+            "desc": "Hasta 5 páginas, dos idiomas, tema claro y oscuro, formulario de contacto con protección contra bots, mapa, horario y llamada con un toque. Lista en 5–7 días laborables."
+          },
+          {
+            "title": "Alojamiento y soporte — 10 € al mes",
+            "desc": "Alojamiento y certificado SSL, buzones en su dominio, copias de seguridad periódicas, actualizaciones y seguridad, y hasta 30 minutos de cambios al mes."
+          },
+          {
+            "title": "Su dominio, su contenido",
+            "desc": "El dominio se registra a nombre de su empresa. Si algún día cambia de proveedor, el dominio y el contenido se quedan con usted."
+          },
+          {
+            "title": "SEO básico y perfil de Google",
+            "desc": "Cada web incluye lo básico para buscadores y un perfil de empresa en Google, para que le encuentren por nombre y por lo que hace."
+          },
+          {
+            "title": "Margen para crecer",
+            "desc": "Webs corporativas desde 900 €, pagos con tarjeta en línea desde 700 € y aplicaciones web con acceso y base de datos desde 1.900 €."
+          },
+          {
+            "title": "Ejemplos para ver",
+            "desc": "Seis webs de ejemplo muestran el resultado: autoescuela, restaurante, estudio de proyectos, salón de belleza, clínica dental y taller mecánico."
+          }
+        ]
+      },
+      "useCases": {
+        "title": "Quiénes lo usan",
+        "items": [
+          {
+            "title": "Negocios locales de servicios",
+            "desc": "Autoescuelas, talleres y salones de belleza: precios, horario y solicitudes de cita en un solo lugar."
+          },
+          {
+            "title": "Restaurantes y cafeterías",
+            "desc": "Carta con precios, menú del día y reserva de mesa, fáciles de mantener al día."
+          },
+          {
+            "title": "Clínicas y estudios",
+            "desc": "Clínicas dentales y estudios de proyectos: equipo, servicios, horas libres y consultas."
+          },
+          {
+            "title": "Negocios en crecimiento",
+            "desc": "Cuando la web ya no basta: pagos con tarjeta, cuentas de cliente, reservas y pedidos en su propio servidor."
+          }
+        ]
+      }
+    },
+    "nftviewer": {
+      "tagline": "Galería NFT multicadena: explore cualquier cartera o contrato sin conectar una cartera.",
+      "cardDescription": "Un visor de solo lectura para NFT en 20 redes EVM — 13 redes principales y 7 de prueba, incluida GembaBlockchain. Sin registro, sin conectar cartera, sin rastreo.",
+      "heroIntro": "NFTViewer muestra qué hay en una cartera o en un contrato: pegue una dirección, elija una red y la galería se carga con imágenes, metadatos y vista a pantalla completa. Un backend en el servidor consulta la Alchemy NFT API, o Gembascan para las redes Gemba, y lee el tokenURI directamente del contrato cuando al indexador le faltan datos, así que también aparecen las colecciones recién emitidas.",
+      "problem": {
+        "title": "Los NFT son difíciles de simplemente mirar",
+        "body": "Muchas galerías NFT piden conectar una cartera o crear una cuenta antes de mostrar nada, cubren solo unas pocas redes y no muestran nada de las colecciones que el indexador aún no ha recogido. Para ver qué tiene realmente una dirección, la gente acaba saltando entre exploradores, mercados y metadatos en bruto."
+      },
+      "solution": {
+        "title": "Un solo buscador, solo lectura",
+        "body": "NFTViewer acepta cualquier dirección de cartera o de contrato y una de 20 redes, y devuelve una galería paginada. No se firma nada ni se conecta nada: el backend hace de proxy hacia la NFT API, así que el usuario no necesita su propia clave de API. Donde ningún indexador cubre una red, el backend lee los contratos directamente por RPC."
+      },
+      "features": {
+        "title": "Funciones principales",
+        "intro": "Una herramienta pequeña y rápida que sigue funcionando cuando el camino obvio a los datos falla.",
+        "items": [
+          {
+            "title": "20 redes EVM",
+            "desc": "Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Gnosis, Gemba y más: 13 redes principales y 7 de prueba en un menú."
+          },
+          {
+            "title": "Cartera o contrato",
+            "desc": "Busque por dirección de cartera para ver lo que contiene, o por dirección de contrato para ver la colección."
+          },
+          {
+            "title": "Respaldo del indexador",
+            "desc": "Cuando el indexador no tiene datos, el backend lee el tokenURI del contrato con ethers.js y completa los metadatos al vuelo."
+          },
+          {
+            "title": "Pantalla completa y filtros",
+            "desc": "Muestre solo los NFT con imagen, pase páginas en colecciones grandes y abra cualquier elemento a pantalla completa con sus metadatos."
+          },
+          {
+            "title": "NFT animados antiguos",
+            "desc": "Un proxy HTML dedicado muestra las colecciones animadas más antiguas dentro de la galería."
+          },
+          {
+            "title": "Privado por diseño",
+            "desc": "Sin conexión de cartera, sin cuenta y sin rastreo."
+          }
+        ]
+      },
+      "useCases": {
+        "title": "Quiénes lo usan",
+        "items": [
+          {
+            "title": "Coleccionistas",
+            "desc": "Comprueban qué contiene una cartera en muchas redes desde una sola página."
+          },
+          {
+            "title": "Desarrolladores",
+            "desc": "Confirman que los metadatos y las imágenes de una colección recién desplegada se cargan, en redes principales y de prueba."
+          },
+          {
+            "title": "Soporte e investigación",
+            "desc": "Consultan qué hay en una dirección sin pedir a nadie que conecte una cartera."
+          }
+        ]
+      }
     }
   },
   "productDetail": {

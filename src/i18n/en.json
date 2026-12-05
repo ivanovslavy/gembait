@@ -1079,6 +1079,130 @@
           }
         ]
       }
+    },
+    "gembasites": {
+      "tagline": "Fast websites for small and local businesses across Bulgaria — built, hosted and looked after.",
+      "cardDescription": "A business-card website for €300 one-off and hosting with support for €10 a month (excl. VAT), plus company websites, online payments and web apps for businesses that need more.",
+      "heroIntro": "GembaSites builds websites for small and local businesses across Bulgaria. A business-card site of up to five pages — what you do, prices, hours, a map and a contact form — goes live in five to seven business days. For €10 a month it stays hosted, backed up and updated, with up to 30 minutes of changes every month. When a business needs more, the same team adds company websites, card payments, customer logins and databases on its own server.",
+      "problem": {
+        "title": "Many local businesses still have no website of their own",
+        "body": "A driving school, a dental centre or a car service is often findable only through a social profile or a directory listing. Prices, hours and the way to book live in phone calls and messages. Getting a site usually means either a do-it-yourself builder nobody has time for, or an agency quote that does not fit a local business."
+      },
+      "solution": {
+        "title": "A fixed price and a site that stays looked after",
+        "body": "GembaSites starts with a fixed-price business-card site: you tell us what you do and send a few photos, we write the text and you approve it. Every page is designed for phones first, in light and dark theme and in two languages of your choice. Hosting, the SSL certificate, e-mail on your domain, backups and small changes are covered by one monthly fee, and the domain is registered in your company's name, so it stays yours."
+      },
+      "features": {
+        "title": "Key features",
+        "intro": "What a local business needs to be found and contacted, at a price fixed up front. All prices exclude VAT.",
+        "items": [
+          {
+            "title": "Business-card site — €300",
+            "desc": "Up to 5 pages, two languages, light and dark theme, a contact form with bot protection, map, hours and tap-to-call. Ready in 5–7 business days."
+          },
+          {
+            "title": "Hosting and support — €10 a month",
+            "desc": "Hosting and SSL certificate, mailboxes on your domain, regular backups, updates and security, and up to 30 minutes of changes a month."
+          },
+          {
+            "title": "Your domain, your content",
+            "desc": "The domain is registered in your company's name. If you ever change provider, the domain and the content stay with you."
+          },
+          {
+            "title": "Basic SEO and Google profile",
+            "desc": "Every site ships with the search basics and a Google business profile, so customers can find you by name and by what you do."
+          },
+          {
+            "title": "Room to grow",
+            "desc": "Company websites from €900, online card payments from €700 and web apps with login and database from €1,900."
+          },
+          {
+            "title": "Examples to look at",
+            "desc": "Six example sites show the result: a driving school, a restaurant, a design office, a beauty salon, a dental centre and a car service."
+          }
+        ]
+      },
+      "useCases": {
+        "title": "Who uses it",
+        "items": [
+          {
+            "title": "Local service businesses",
+            "desc": "Driving schools, car services and beauty salons: prices, hours and booking requests in one place."
+          },
+          {
+            "title": "Restaurants and cafés",
+            "desc": "A menu with prices, the lunch menu and table booking that is easy to keep up to date."
+          },
+          {
+            "title": "Clinics and offices",
+            "desc": "Dental centres and design offices: team, services, free slots and enquiries."
+          },
+          {
+            "title": "Growing businesses",
+            "desc": "When a site is no longer enough: card payments, customer accounts, bookings and orders on your own server."
+          }
+        ]
+      }
+    },
+    "nftviewer": {
+      "tagline": "A multi-chain NFT gallery: browse any wallet or contract, no wallet connection needed.",
+      "cardDescription": "A read-only viewer for NFTs across 20 EVM networks — 13 mainnets and 7 testnets, including GembaBlockchain. No signup, no wallet connect, no tracking.",
+      "heroIntro": "NFTViewer shows what is in a wallet or a contract: paste an address, pick a network and the gallery loads with images, metadata and a full-screen lightbox. A server-side backend queries the Alchemy NFT API, or Gembascan for the Gemba networks, and reads tokenURI straight from the contract when an indexer is missing data, so freshly minted collections still show up.",
+      "problem": {
+        "title": "NFTs are hard to simply look at",
+        "body": "Many NFT galleries want a wallet connection or an account before they show anything, cover only a few chains and come up empty for collections an indexer has not picked up yet. To see what an address actually holds, people end up switching between explorers, marketplaces and raw metadata."
+      },
+      "solution": {
+        "title": "One search box, read-only",
+        "body": "NFTViewer takes any wallet or contract address and one of 20 networks and returns a paginated gallery. Nothing is signed and nothing is connected: the backend proxies the NFT API, so no user API key is needed. Where no indexer covers a network, the backend reads the contracts directly over RPC."
+      },
+      "features": {
+        "title": "Key features",
+        "intro": "A small, fast tool that keeps working when the obvious data path does not.",
+        "items": [
+          {
+            "title": "20 EVM networks",
+            "desc": "Ethereum, Polygon, BNB Chain, Arbitrum, Base, Avalanche, Optimism, Gnosis, Gemba and more: 13 mainnets and 7 testnets in one menu."
+          },
+          {
+            "title": "Wallet or contract",
+            "desc": "Search by a wallet address to see what it holds, or by a contract address to see the collection."
+          },
+          {
+            "title": "Indexer fallback",
+            "desc": "When the indexer lacks data, the backend reads tokenURI from the contract with ethers.js and fills in the metadata on the fly."
+          },
+          {
+            "title": "Lightbox and filters",
+            "desc": "Show only NFTs with images, page through large collections and open any item full-screen with its metadata."
+          },
+          {
+            "title": "Legacy animated NFTs",
+            "desc": "A dedicated HTML proxy renders older animated collections inside the gallery."
+          },
+          {
+            "title": "Private by design",
+            "desc": "No wallet connection, no account and no tracking."
+          }
+        ]
+      },
+      "useCases": {
+        "title": "Who uses it",
+        "items": [
+          {
+            "title": "Collectors",
+            "desc": "Check what a wallet holds across many networks from one page."
+          },
+          {
+            "title": "Developers",
+            "desc": "Confirm that a freshly deployed collection's metadata and images resolve, on mainnets and testnets."
+          },
+          {
+            "title": "Support and research",
+            "desc": "Look up what an address holds without asking anyone to connect a wallet."
+          }
+        ]
+      }
     }
   },
   "productDetail": {

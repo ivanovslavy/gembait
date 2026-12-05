@@ -34,6 +34,22 @@ const BRAND = { en: 'GEMBA IT', bg: 'ГЕМБА IT', es: 'GEMBA IT' };
 const EXCL_VAT = { en: 'excl. VAT', bg: 'без ДДС', es: 'IVA no incluido' };
 const BLOG_SUFFIX = { en: 'GEMBA IT Blog', bg: 'Блог на ГЕМБА IT', es: 'Blog de GEMBA IT' };
 
+// The one canonical company record (brand brief 2026-12-05). The full Organization
+// with this @id lives in index.html; every product site references the same object.
+export const ORG = { '@type': 'Organization', '@id': 'https://gembait.com/#organization', name: 'GEMBA IT', legalName: 'GEMBA EOOD', url: 'https://gembait.com' };
+
+// Spaced spellings of the product names — JSON-LD only, the visible names stay as they are.
+const PRODUCT_ALT_NAMES = {
+  gembapay: 'Gemba Pay',
+  gembaticket: 'Gemba Ticket',
+  gembakitchen: 'Gemba Kitchen',
+  gembapass: 'Gemba Pass',
+  gembasites: 'Gemba Sites',
+  gembablockchain: ['Gemba Blockchain', 'Gemba Chain'],
+  educhain: 'Edu Chain',
+  nftviewer: 'NFT Viewer',
+};
+
 // Static sections that have their own page + per-page OG image (og/<key>.png).
 export const STATIC_KEYS = ['services', 'pricing', 'products', 'blog', 'about', 'team', 'careers', 'contact', 'privacy', 'terms'];
 
@@ -143,9 +159,11 @@ export function buildSeo(pathname, t) {
         applicationCategory: schemaType,
         operatingSystem: 'Web',
         inLanguage: lang,
-        creator: { '@type': 'Organization', name: 'GEMBA IT', url: BASE_URL },
+        creator: ORG,
+        publisher: ORG,
         image: ogImage,
       };
+      if (PRODUCT_ALT_NAMES[product.slug]) app.alternateName = PRODUCT_ALT_NAMES[product.slug];
       if (PRODUCT_OFFERS[product.slug]) app.offers = { '@type': 'Offer', ...PRODUCT_OFFERS[product.slug] };
       jsonLd.push(app);
       jsonLd.push(crumbs([
@@ -177,7 +195,7 @@ export function buildSeo(pathname, t) {
         url: canonical,
         description: cap(`${svcCard} ${svcSummary}`, 300),
         inLanguage: lang,
-        provider: { '@type': 'Organization', name: 'GEMBA IT', url: BASE_URL },
+        provider: ORG,
         areaServed: 'EU',
         audience: { '@type': 'BusinessAudience' },
         offers: {
@@ -232,8 +250,7 @@ export function buildSeo(pathname, t) {
         inLanguage: lang,
         image: ogImage,
         publisher: {
-          '@type': 'Organization',
-          name: 'GEMBA IT',
+          ...ORG,
           logo: { '@type': 'ImageObject', url: `${BASE_URL}/apple-touch-icon.png` },
         },
         mainEntityOfPage: canonical,
@@ -299,7 +316,7 @@ export function buildSeo(pathname, t) {
           url: canonical,
           description: meta.blog.desc,
           inLanguage: lang,
-          publisher: { '@type': 'Organization', name: 'GEMBA IT', url: BASE_URL },
+          publisher: ORG,
           blogPost: [...langPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10).map((p) => ({
             '@type': 'BlogPosting',
             headline: pick(p.title, lang),

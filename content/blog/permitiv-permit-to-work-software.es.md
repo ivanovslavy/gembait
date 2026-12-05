@@ -8,13 +8,13 @@ La página de presentación está en [permitiv.com](https://permitiv.com), y hay
 
 ## El problema con el que no dejábamos de tropezar
 
-GEMBA IT tiene una empresa hermana, [Gemba Industrial](https://gembaindustrial.com), que envía cuadrillas especializadas a refinerías y plantas petroquímicas: cambios de catalizador, paradas de planta, trabajo en espacios confinados. El tipo de trabajo en el que un error no es un ticket de soporte.
+GEMBA IT tiene una empresa hermana, Gemba Industrial, que envía cuadrillas especializadas a refinerías y plantas petroquímicas: cambios de catalizador, paradas de planta, trabajo en espacios confinados. El tipo de trabajo en el que un error no es un ticket de soporte.
 
 Y esto es lo que nuestra propia gente ve en casi cualquier obra, en 2026: el sistema de seguridad que gobierna ese trabajo sigue funcionando sobre **papel**.
 
 Un permiso de trabajo —el documento que dice *esta cuadrilla puede hacer este trabajo, en este lugar, con estas precauciones*— se rellena a mano en una ventanilla al empezar el turno. Una entrada en espacio confinado necesita firmas de tres roles distintos, así que alguien recorre la planta recogiéndolas. Los resultados de las mediciones de gases se copian de la pantalla del equipo a un formulario. Cuando llega el auditor, la evidencia es una pared de archivadores; y cuando algo sale mal, los investigadores reconstruyen la cronología a partir de caligrafías.
 
-El coste aparece dos veces. Primero en dinero: cuadrillas paradas ante la oficina de permisos mientras corre el reloj de una parada en la que cada hora es cara. Después en seguridad: un sistema de permisos que nadie puede buscar, cruzar ni verificar en tiempo real es un sistema donde los huecos permanecen invisibles hasta que un incidente los encuentra. Lea unos cuantos informes públicos de investigación de accidentes —nosotros lo hacemos cada semana para el [blog de Gemba Industrial](https://gembaindustrial.com/es/blog)— y «el papel decía una cosa y el campo hacía otra» es un personaje recurrente.
+El coste aparece dos veces. Primero en dinero: cuadrillas paradas ante la oficina de permisos mientras corre el reloj de una parada en la que cada hora es cara. Después en seguridad: un sistema de permisos que nadie puede buscar, cruzar ni verificar en tiempo real es un sistema donde los huecos permanecen invisibles hasta que un incidente los encuentra. Lea unos cuantos informes públicos de investigación de accidentes —nosotros lo hacemos cada semana para el blog de Gemba Industrial— y «el papel decía una cosa y el campo hacía otra» es un personaje recurrente.
 
 Hemos construido sistemas de pago, ticketing, infraestructura blockchain. Nuestras cuadrillas volvían de las obras preguntando por qué nadie había construido *esto*.
 
@@ -100,4 +100,4 @@ Porque la alternativa —construir en silencio durante dos años y desvelar un p
 
 ## Créditos y lecturas adicionales
 
-La página de Permitiv está en [permitiv.com](https://permitiv.com); el resumen para inversores y socios tempranos —incluido dónde está la empresa y qué viene después— está en [permitiv.com/investors](https://permitiv.com/investors/). La experiencia de campo detrás del proyecto viene de [Gemba Industrial](https://gembaindustrial.com), cuyas cuadrillas trabajan las paradas de planta y los espacios confinados para los que existe este software. Para los sistemas que GEMBA IT ya opera en producción, vea [gembait.com](https://gembait.com) y [gembapay.com](https://gembapay.com).
+La página de Permitiv está en [permitiv.com](https://permitiv.com); el resumen para inversores y socios tempranos —incluido dónde está la empresa y qué viene después— está en [permitiv.com/investors](https://permitiv.com/investors/). La experiencia de campo detrás del proyecto viene de Gemba Industrial, cuyas cuadrillas trabajan las paradas de planta y los espacios confinados para los que existe este software. Para los sistemas que GEMBA IT ya opera en producción, vea [gembait.com](https://gembait.com) y [gembapay.com](https://gembapay.com).

@@ -70,6 +70,8 @@ for (const s of en.services.items || []) {
 
 p(`## Products (${BASE}/en/products)`);
 p();
+p('Every product below is by GEMBA IT (gembait.com).');
+p();
 for (const prod of [...products].sort((a, b) => a.order - b.order)) {
   const t = en.products[prod.i18nKey] || {};
   p(`### ${prod.name}`);
@@ -102,7 +104,6 @@ p();
 p('## Company');
 p();
 p('- Corporate site: https://gembateam.com (two divisions: technology and industrial services)');
-p('- Industrial division: https://gembaindustrial.com (invoiced separately, bank transfer only)');
 p(`- Contact: contacts@gembait.com · ${BASE}/en/contact`);
 p();
 

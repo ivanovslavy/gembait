@@ -75,6 +75,22 @@ New page, product, pricing item, language or blog post → its card appears on t
 The weekly blog run (`auto-blog.sh`, root cron Mon 09:00) builds as `slavy` after the writer,
 so a new article ships with its card; any failure there emails alerts@ through the EXIT trap.
 
+## Brand: GEMBA IT and its products (2026-12-05)
+
+- **One company record.** `index.html` holds the full Organization (`@type` Organization +
+  ProfessionalService) with `@id` `https://gembait.com/#organization`, `name` "GEMBA IT",
+  `legalName` "GEMBA EOOD" and a `brand` list of the products (GembaPay, GembaTicket,
+  GembaKitchen, GembaPass, Permitiv, GembaSites, EduChain, GembaBlockchain, NFTViewer) with
+  their spaced spellings in `alternateName`. Product sites reference the same object
+  (`ORG` in `src/seo/seo.js`); on this site it is the `creator`/`publisher`/`provider` of
+  the product, pricing and blog JSON-LD.
+- **Industrial services are separate.** gembait.com does not link to gembaindustrial.com
+  (footer, contact page, llms.txt, llms-full.txt). The shared page for both is gembateam.com.
+- **/products** lists every product, including GembaSites and NFTViewer (added 2026-12-05,
+  `src/data/products.js` + `products.<key>` in the three i18n files). Product pages,
+  share cards, sitemap entries and llms-full.txt follow from the data automatically.
+- GEMBA RECORDS Radio is still listed under products; whether it stays is Slavy's call.
+
 ## License
 
 Released under the [MIT License](./LICENSE).
