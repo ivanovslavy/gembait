@@ -1,115 +1,82 @@
-# Por qué stripe-node se cuelga tras un reintento
+El timeout en stripe-node sirve para cortar una petición que tarda demasiado. Entre las versiones 22.6.0 y 23.0.0, con el cliente HTTP basado en fetch, hacía otra cosa: tras un reintento exitoso, el temporizador del intento fallido seguía armado y los procesos Node de vida corta esperaban 80 segundos completos antes de salir. El trabajo estaba hecho; el proceso simplemente no terminaba.
 
-Tu script hace una sola cosa: obtener un cliente de Stripe, imprimirlo, salir. Imprime el cliente. Y luego… se queda ahí. Sin error. Sin promesa pendiente. El cursor parpadea 80 segundos y solo entonces recuperas el prompt.
+El arreglo es actualizar. La lección es más amplia y merece cinco minutos si ejecutas llamadas a Stripe en scripts, tareas cron, tests o funciones serverless.
 
-Lo ejecutas de nuevo y sale al instante. Una tercera vez: 80 segundos. No has cambiado ni una línea.
+## El síntoma y a quién afecta
 
-Ese es el bug reportado en el repositorio de stripe-node el 15 de octubre de 2026, y de nuevo por una segunda persona seis días después. El trabajo está hecho. Algo en el SDK se niega a dejar morir el proceso de Node, y el detonante es lo último que sospecharías: un reintento que *tuvo éxito*.
+El informe es el [issue #2897 de stripe-node](https://github.com/stripe/stripe-node/issues/2897), del 15 de octubre de 2026: un script obtiene un cliente, lo imprime y se queda colgado 80 segundos, pero solo cuando el primer intento recibió un 5xx y el SDK reintentó. Un segundo informe independiente, [#2908](https://github.com/stripe/stripe-node/issues/2908), vio la misma cola de 80 segundos tras una ejecución de tests.
 
-Aquí está la cuestión: este bug nació de una corrección. En agosto, Stripe cerró un problema más feo en el que ese mismo timeout no funcionaba en absoluto.
+Lo que necesitas saber:
 
-## El problema
+- stripe-node reintenta automáticamente las peticiones fallidas; `maxNetworkRetries` vale 1 por defecto.
+- Cada petición tiene un `timeout`, de 80 000 ms por defecto, controlado por un temporizador.
+- Ambos informes usan `Stripe.createFetchHttpClient()`. El `NodeHttpClient` por defecto ata su timeout al socket y no está afectado.
 
-El autor del reporte, `KevinDeLaTorre`, lo dijo claro en el [issue #2897 de stripe-node](https://github.com/stripe/stripe-node/issues/2897): *"Desde 22.6.0, una petición reintentada deja armado el temporizador de `timeout` del intento fallido. La llamada tiene éxito, pero con el timeout por defecto de 80 s, un proceso de vida corta sigue vivo 80 segundos después de terminar su trabajo."*
+Estás expuesto en Deno, Bun o Cloudflare Workers, donde el cliente fetch es lo habitual, o en Node si lo elegiste expresamente.
 
-Algo de contexto. stripe-node es la librería oficial de Stripe para Node.js. Cuando una llamada falla con un 5xx o un 409, el SDK la reintenta automáticamente (`maxNetworkRetries` vale 1 por defecto). Cada llamada tiene además un `timeout` — 80 000 ms por defecto — aplicado mediante un `setTimeout` que aborta la petición si tarda demasiado.
+## Por qué el timeout en stripe-node seguía armado
 
-La matriz de pruebas del autor es lo que convence: el mismo script en ocho versiones del SDK. De 18.5.0 a 22.5.0 salen en milisegundos. De 22.6.0 a 23.1.0-beta.1 dejan un temporizador y esperan el timeout completo. Una ejecución de control sin el 500 sale limpia en todas.
+La regresión vino de un buen arreglo. Antes de 22.6.0 el temporizador se limpiaba al llegar las cabeceras, de modo que una conexión que se atascaba al enviar el cuerpo podía colgarse para siempre ([#2814](https://github.com/stripe/stripe-node/issues/2814)). El [PR #2815](https://github.com/stripe/stripe-node/pull/2815) mantuvo el temporizador armado hasta leer el cuerpo y lo liberaba en el código que lo lee.
 
-Seis días después, `hnoble5` abrió [#2908](https://github.com/stripe/stripe-node/issues/2908) desde otro stack (código para Cloudflare Workers bajo pruebas) con el mismo síntoma: *"el proceso de Node se quedó abierto unos 80 segundos después de que terminaran los tests."*
+La ruta de reintento nunca lee el cuerpo de la respuesta fallida. La descarta y envía una petición nueva. Nadie liberaba el temporizador anterior, así que el event loop de Node veía un timeout vivo y mantenía el proceso hasta que saltaba.
 
-Ambos reportes usan `Stripe.createFetchHttpClient()`, el transporte del SDK basado en fetch. Guarda ese dato.
+![Ilustración isométrica abstracta de un sobre descartado aún unido por un hilo luminoso a un temporizador: un reintento de stripe-node que deja su temporizador atrás](/images/blog/stripe-node-hangs-after-retry-timeout/mid.webp)
 
-## El baile de la depuración
+## El arreglo
 
-Primer instinto: un handle abierto, algo que sigue escuchando. Añades `process._getActiveHandles()`. Un `Timeout`. ¿De quién? Node no lo dice.
-
-Segunda apuesta: tu propio código. Buscas `setTimeout`. Nada que no limpies. Reduces el script a la única llamada a Stripe. Siguen siendo 80 segundos.
-
-Ahora el número empieza a molestar. 80 segundos es extrañamente específico. Pones `timeout: 5000` en el cliente de Stripe y el cuelgue baja a 5 segundos. Así que el temporizador es el timeout de petición del SDK — pero la petición *terminó*. ¿Por qué una petición terminada seguiría teniendo un temporizador?
-
-El desvío equivocado que tiene sentido: bajar una versión menor cada vez hasta que el cuelgue desaparezca. Eso hizo el autor del reporte. Funciona; solo cuesta una tarde. La respuesta es 22.6.0, publicada el 26 de agosto.
-
-Su changelog tiene una línea que parece no tener relación: *"correctly throw connection errors if the server drops while sending the HTTP response body"* ([PR #2815](https://github.com/stripe/stripe-node/pull/2815)). Corrigió el [issue #2814](https://github.com/stripe/stripe-node/issues/2814): una conexión estancada podía colgar stripe-node para siempre, porque el timeout se limpiaba en cuanto llegaban las *cabeceras* de la respuesta y nunca cubría el *cuerpo*.
-
-El momento "ajá" es leer esa corrección. Ahora el temporizador sigue armado después de llegar las cabeceras, y quien lea el cuerpo debe liberarlo:
+El [PR #2895](https://github.com/stripe/stripe-node/pull/2895) llegó en **stripe-node 23.0.1 el 22 de octubre de 2026**. Las respuestas ganaron un método `dispose()` y la ruta de reintento lo llama antes de descartar una respuesta:
 
 ```ts
-// src/net/FetchHttpClient.ts (22.6.0+)
-async toJSON(): Promise<any> {
-  try {
-    text = await this._requestTimeout.guard(this._res.text());
-  } finally {
-    this._requestTimeout.release();   // el único sitio donde muere el temporizador
-  }
-  return this._parseResponseBody(text);
-}
-```
-
-Ahora piensa en lo que hace la ruta de reintento de `RequestSender` con un 500: llama a `retryRequest(...)` y descarta la respuesta *sin leer el cuerpo*. Nadie llama a `release()`. El `setTimeout` sigue vivo, el event loop de Node ve un temporizador activo, y el proceso espera 80 segundos a un temporizador que, cuando por fin se dispara, aborta una petición que terminó hace una eternidad.
-
-![Ilustración isométrica abstracta de un interruptor que corta un hilo luminoso entre un sobre descartado y un temporizador en marcha](/images/blog/stripe-node-hangs-after-retry-timeout/mid.webp)
-
-## La solución
-
-La corrección, [PR #2895](https://github.com/stripe/stripe-node/pull/2895) de `jar-stripe`, salió en **stripe-node 23.0.1 el 22 de octubre de 2026**. Si estás en 22.6.0 o posterior con el cliente fetch, actualiza:
-
-```bash
-npm install stripe@latest   # ≥ 23.0.1
-```
-
-El cambio es pequeño. Las respuestas ganaron un método opcional `dispose()`, y la ruta de reintento lo llama antes de descartar una respuesta:
-
-```ts
-// src/RequestSender.ts (23.0.1)
 if (RequestSender._shouldRetry(res, requestRetries, maxRetries)) {
   res.dispose?.();
   return retryRequest(makeRequest, apiVersion, headers, requestRetries + 1);
 }
 ```
 
-```ts
-// src/net/FetchHttpClient.ts (23.0.1)
-dispose(): void {
-  this._requestTimeout.release();
-  this._requestTimeout.abort?.();
-  const body = this._res.body;
-  if (body && typeof body.cancel === 'function' && !body.locked) {
-    body.cancel().catch(() => {});
-  } else if (body && typeof body.destroy === 'function') {
-    body.destroy();
-  }
-}
+`dispose()` limpia el temporizador, aborta el controlador de la petición y cancela el cuerpo no leído para que el socket vuelva al pool. Actualizar es todo el arreglo:
+
+```bash
+npm install stripe@latest   # 23.0.1 o posterior
 ```
 
-¿Por qué tres pasos? Limpiar el temporizador hace que el proceso deje de esperar. Abortar el controlador le dice a fetch que la respuesta está muerta. Cancelar el cuerpo cierra el stream sin leer para que el socket vuelva al pool. El autor lo confirmó en la rama de la corrección: cero temporizadores filtrados, salida en 506 ms.
+Si hoy no puedes actualizar, baja el `timeout` a un valor acorde con tu carga; así limitas cuánto vive el temporizador huérfano. No pongas `maxNetworkRetries: 0` para esquivarlo. Cambiarías una salida lenta por pagos realmente fallidos.
 
-Lo que se les escapa a los novatos: **esto es solo para el cliente fetch.** El `NodeHttpClient` por defecto usa `req.setTimeout()` sobre el propio socket, así que su timeout muere con la petición. Te encuentras con este bug cuando optas por `createFetchHttpClient()`.
+## Tabla de versiones
 
-Si aún no puedes actualizar, baja `timeout` a algo razonable para tu carga; eso limita cuánto vive el temporizador fantasma. No pongas `maxNetworkRetries: 0` para esquivarlo — cambiarías un cuelgue cosmético por pagos fallidos de verdad.
+| Versión de stripe-node | Cliente fetch | Cliente Node por defecto |
+|---|---|---|
+| hasta 22.5.0 | Sale bien, pero existe el cuelgue antiguo con el cuerpo (#2814) | No afectado |
+| de 22.6.0 a 23.0.0 | La petición reintentada deja su temporizador armado | No afectado |
+| 23.0.1 y posteriores | Corregido | No afectado |
 
-## La lección
+## La lección para cualquier código
 
-Todo recurso tiene un dueño, y el dueño cambia cuando cambia la ruta del código. Antes de 22.6.0 el dueño del temporizador era la llamada a fetch: llegaban las cabeceras, se limpiaba el temporizador, listo. La corrección de agosto movió la propiedad a "quien lea el cuerpo". Fue la decisión correcta — cerró un cuelgue real. Pero creó una regla nueva, y la ruta de reintento nunca se enteró, porque la ruta de reintento no lee cuerpos.
+El bug es un cambio de propietario clásico. El arreglo de 22.6.0 trasladó «quién limpia el temporizador» de la llamada fetch a «quien lea el cuerpo». Era lo correcto. Pero cada ruta que descarta una respuesta sin leerla recibió una obligación nueva, y la ruta de reintento era una de ellas.
 
-La conclusión: cuando un cambio mueve la limpieza de "automática" a "alguien debe llamar a X", busca cada sitio que descarta el recurso sin llamar a X — returns tempranos, bucles de reintento, ramas de error. Ahí es donde los temporizadores se van a vivir para siempre.
+Cuando cambies la limpieza de automática a «alguien debe llamar a X», busca cada sitio que descarta el recurso: bucles de reintento, returns anticipados, ramas de error. Ahí se fugan temporizadores, sockets y descriptores de archivo. Una protección barata en los tests: falla la ejecución si quedan handles activos al terminar, que es justo como el sanitizer de tests de Deno detectó este caso.
 
-## Créditos y lecturas adicionales
+Los reintentos también afectan a la idempotencia. Una llamada de creación reintentada debe llevar la misma clave, como se explica en [clave de idempotencia de Stripe tras el login](/es/blog/stripe-idempotency-key-breaks-after-login), y los eventos entrantes necesitan su propia protección: [idempotencia de webhooks de Stripe](/es/blog/stripe-webhook-idempotency-race-condition).
 
-Este artículo se basa en un problema discutido originalmente en [stripe/stripe-node issue #2897](https://github.com/stripe/stripe-node/issues/2897). Gracias a `@KevinDeLaTorre` por la reproducción versión por versión, a `@hnoble5` por la confirmación independiente en [#2908](https://github.com/stripe/stripe-node/issues/2908), a `@pouyashahrdami` por el reporte original del timeout del cuerpo en [#2814](https://github.com/stripe/stripe-node/issues/2814) y a `@jar-stripe` por la corrección en [#2895](https://github.com/stripe/stripe-node/pull/2895). Para las opciones oficiales, consulta el README de stripe-node sobre [network retries](https://github.com/stripe/stripe-node#network-retries) y [configuring timeout](https://github.com/stripe/stripe-node#configuring-timeout).
+## Qué hacer mañana
 
-La integración de GembaPay con Stripe Connect corre sobre Node, y por eso un bug sobre reintentos en procesos de vida corta llamó nuestra atención.
+- Ejecuta `npm ls stripe` en cada servicio y script que hable con Stripe.
+- Si usas el cliente fetch y la versión está entre 22.6.0 y 23.0.0, actualiza a 23.0.1 o posterior.
+- Define un `timeout` explícito acorde con tu carga en lugar de depender de 80 segundos.
+- En CI, haz fallar los tests que dejen handles o temporizadores abiertos.
+- Mantén `maxNetworkRetries` en 1 o más para las llamadas de pago.
+
+Construir o revisar una integración de Stripe sobre tus propias cuentas forma parte de nuestro [servicio de integraciones de pago](/es/pricing/payment-integrations).
 
 ## Preguntas frecuentes
 
-### ¿Afecta esto al cliente HTTP de Node por defecto?
+### ¿Afecta al cliente HTTP de Node por defecto?
 
-No. Ambos reportes usan `Stripe.createFetchHttpClient()`. El `NodeHttpClient` por defecto aplica el timeout con `req.setTimeout()` sobre el objeto de la petición y llama a `req.destroy()` cuando se dispara, así que el temporizador está atado al socket y desaparece con la petición. Estás expuesto en Deno, Cloudflare Workers o Bun, donde el cliente fetch es la elección habitual, o si pasaste `httpClient: Stripe.createFetchHttpClient()` en Node.
+No. El cliente por defecto aplica el timeout al socket y desaparece con la petición. El bug requiere `createFetchHttpClient()`.
 
-### ¿Qué versiones están afectadas y cuáles lo corrigen?
+### ¿Qué versiones están afectadas?
 
-Afectadas: de 22.6.0 a 23.0.0, más las prelanzamientos de 23.1.0 anteriores a la corrección, al usar el cliente fetch. La regresión llegó con el PR #2815 en 22.6.0 (26 de agosto de 2026). La corrección es el PR #2895, publicada en 23.0.1 el 22 de octubre de 2026 e incluida en 23.1.0 y posteriores. La matriz del autor confirmó que de 18.5.0 a 22.5.0 están limpias — aunque esas versiones aún tienen el cuelgue más antiguo del timeout del cuerpo de #2814.
+De 22.6.0 a 23.0.0 con el cliente fetch. El arreglo está en 23.0.1, publicada el 22 de octubre de 2026, y en las versiones posteriores.
 
-### Mis tests de Deno fallan con un temporizador filtrado — ¿es el mismo bug?
+### Mis tests de Deno avisan de un temporizador fugado tras una llamada a Stripe. ¿Es el mismo bug?
 
-Muy probablemente, si una llamada a Stripe en ese test fue reintentada. El sanitizador de tests de Deno se niega a aprobar un test que deja un temporizador pendiente, y eso es exactamente lo que hace una respuesta de reintento descartada en 22.6.0–23.0.0. Actualiza a 23.0.1 o posterior y el sanitizador debería callarse. Si sigue quejándose, asegúrate de que tu fetch simulado devuelve un `Response` real con cuerpo, porque la corrección funciona cancelando ese stream del cuerpo.
+Muy probablemente, si la llamada se reintentó. Actualiza a 23.0.1 o posterior. Si usas un mock de fetch, asegúrate de que devuelve un `Response` real con cuerpo, porque el arreglo cancela ese cuerpo.

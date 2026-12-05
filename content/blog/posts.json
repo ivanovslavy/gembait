@@ -39,7 +39,7 @@
   {
     "slug": "stripe-node-hangs-after-retry-timeout",
     "date": "2026-11-02",
-    "lastUpdated": "2026-11-02",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "payment-integrations",
     "tags": [
@@ -57,21 +57,33 @@
     "midImageRetina": "/images/blog/stripe-node-hangs-after-retry-timeout/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why stripe-node Hangs After a Retry",
-      "bg": "Защо stripe-node увисва след повторен опит",
-      "es": "Por qué stripe-node se cuelga tras un reintento"
+      "en": "stripe-node Timeout Hangs After a Retry: Upgrade to 23.0.1",
+      "bg": "stripe-node timeout и повторни опити: процесът виси 80 секунди",
+      "es": "Timeout en stripe-node tras un reintento: actualiza a 23.0.1"
     },
     "excerpt": {
-      "en": "Since stripe-node 22.6.0, a retried request leaves its timeout timer armed. Your script finishes, then the process sits there for 80 seconds. Here's why.",
-      "bg": "От stripe-node 22.6.0 повторен опит оставя таймера на timeout въоръжен. Скриптът приключва, а процесът стои още 80 секунди. Ето защо.",
-      "es": "Desde stripe-node 22.6.0, una petición reintentada deja armado su timeout. El script termina y el proceso se queda 80 segundos. Te contamos por qué."
+      "en": "From 22.6.0 to 23.0.0 a stripe-node timeout timer outlives a retried request and keeps Node alive 80 seconds. Upgrade to 23.0.1. Versions and checks.",
+      "bg": "stripe-node timeout и повторни опити: от 22.6.0 до 23.0.0 таймерът държи Node жив 80 секунди. Обновете до 23.0.1. Версии и проверки.",
+      "es": "De 22.6.0 a 23.0.0, el timeout en stripe-node sobrevive a un reintento y retiene Node 80 segundos. Actualiza a 23.0.1. Versiones y pasos."
     },
-    "word_count": 1298,
+    "word_count": 866,
     "source_url": "https://github.com/stripe/stripe-node/issues/2897",
     "source_type": "github_issue",
     "source_date": "2026-10-15",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a request pipeline with a timer that keeps ticking after the work is done, the stripe-node timeout bug",
+      "bg": "Абстрактна изометрична илюстрация на поток от заявки с таймер, който продължава да тиктака след края на работата: stripe-node timeout и повторни опити",
+      "es": "Ilustración isométrica abstracta de un flujo de peticiones con un temporizador que sigue en marcha al terminar el trabajo: el timeout en stripe-node"
+    },
+    "kw": {
+      "en": "stripe-node timeout",
+      "bg": "stripe-node timeout и повторни опити",
+      "es": "timeout en stripe-node"
+    },
+    "page": "/pricing/payment-integrations",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "postgres-rls-leaks-between-tenants-pool",
@@ -297,15 +309,15 @@
     "slug": "permitiv-permit-to-work-software",
     "date": "2026-07-05",
     "lastUpdated": "2026-12-05",
-    "author": "Slavcho Ivanov and the GEMBA IT team",
+    "author": "GEMBA IT team",
     "cluster": "company-news",
     "tags": [
       "permitiv",
       "permit-to-work",
-      "industrial-safety",
-      "confined-space",
-      "ai-copilot",
-      "federation"
+      "safety-software",
+      "audit-log",
+      "ai-assistant",
+      "self-hosted"
     ],
     "image": "/images/blog/permitiv-permit-to-work-software/hero.webp",
     "hero": "/images/blog/permitiv-permit-to-work-software/hero.webp",
@@ -314,21 +326,33 @@
     "midImageRetina": "/images/blog/permitiv-permit-to-work-software/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "We're Building Permitiv",
-      "bg": "Строим Permitiv",
-      "es": "Estamos construyendo Permitiv"
+      "en": "Permit to Work Software: 10 Questions Before You Buy",
+      "bg": "Софтуер за разрешения за работа: 10 въпроса преди избор",
+      "es": "Software de permisos de trabajo: 10 preguntas antes de elegir"
     },
     "excerpt": {
-      "en": "After years on paper, Permitiv is in development: a permit-to-work and safety platform for refineries, shipyards and heavy industry, built with real crews.",
-      "bg": "След години на хартия Permitiv е в разработка: платформа за permit-to-work и безопасност за рафинерии, корабостроителници и тежка индустрия, създавана с реални екипи.",
-      "es": "Tras años en papel, Permitiv está en desarrollo: una plataforma de permisos de trabajo y seguridad para refinerías, astilleros e industria pesada, construida con cuadrillas reales."
+      "en": "What permit to work software must check, who makes the safety call, how to judge the audit log: 10 vendor questions, plus where Permitiv stands.",
+      "bg": "Какво трябва да проверява един софтуер за разрешения за работа, кой решава за безопасността и как да прецените одитния запис: 10 въпроса.",
+      "es": "Qué debe comprobar un software de permisos de trabajo, quién decide sobre la seguridad y cómo juzgar la auditoría: 10 preguntas al proveedor."
     },
-    "word_count": 1750,
+    "word_count": 882,
     "source_url": "https://permitiv.com",
     "source_type": "company_announcement",
     "source_date": "2026-07-04",
-    "emotional_hook": "confession",
-    "first_hand_story_used": true
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of digital work permits linked to checks and signatures, the core idea of permit to work software",
+      "bg": "Абстрактна изометрична илюстрация на дигитални разрешения, свързани с проверки и подписи: основната идея на софтуер за разрешения за работа",
+      "es": "Ilustración isométrica abstracta de permisos digitales enlazados con comprobaciones y firmas: la idea central del software de permisos de trabajo"
+    },
+    "kw": {
+      "en": "permit to work software",
+      "bg": "софтуер за разрешения за работа",
+      "es": "software de permisos de trabajo"
+    },
+    "page": "/products/permitiv",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "node-postgres-connection-pool-exhaustion",
@@ -381,7 +405,7 @@
   {
     "slug": "stripe-idempotency-key-breaks-after-login",
     "date": "2026-06-15",
-    "lastUpdated": "2026-06-15",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "payment-integrations",
     "tags": [
@@ -399,17 +423,33 @@
     "midImageRetina": "/images/blog/stripe-idempotency-key-breaks-after-login/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Stripe Idempotency Keys Break After Login"
+      "en": "Stripe Idempotency Key Fails After Login: Hash the Inputs",
+      "bg": "Stripe idempotency key пада след вход: хеширайте входните данни",
+      "es": "La clave de idempotencia de Stripe falla tras el login: solución"
     },
     "excerpt": {
-      "en": "Your Stripe checkout works for guests, then fails with a 400 idempotency_error the moment someone logs in. Here is why a static key breaks — and the one-line fix."
+      "en": "A Stripe idempotency key built from order and amount fails with idempotency_error after login. Fold the customer into a hashed key. Code and table.",
+      "bg": "Stripe idempotency key от поръчка и сума пада с idempotency_error след вход в профила. Решението: хеширан ключ с клиента. Код и таблица.",
+      "es": "Una clave de idempotencia de Stripe hecha con pedido e importe falla con idempotency_error tras el login. Solución: clave con hash y cliente."
     },
-    "word_count": 2235,
+    "word_count": 901,
     "source_url": "https://github.com/vendurehq/vendure/issues/3903",
     "source_type": "github_issue",
     "source_date": "2025-10-25",
-    "emotional_hook": "assumed_vs_reality",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a key-shaped fingerprint matched against a payment request, the idea behind a Stripe idempotency key",
+      "bg": "Абстрактна изометрична илюстрация на отпечатък във форма на ключ, сравнен с платежна заявка: идеята зад Stripe idempotency key",
+      "es": "Ilustración isométrica abstracta de una huella con forma de llave comparada con una petición de pago: la idea de la clave de idempotencia de Stripe"
+    },
+    "kw": {
+      "en": "stripe idempotency key",
+      "bg": "Stripe idempotency key",
+      "es": "clave de idempotencia de Stripe"
+    },
+    "page": "/pricing/payment-integrations",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "hardhat-3-is-esm-only",
@@ -635,7 +675,7 @@
   {
     "slug": "stripe-webhook-idempotency-race-condition",
     "date": "2026-04-24",
-    "lastUpdated": "2026-04-24",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "payment-integrations",
     "tags": [
@@ -651,21 +691,35 @@
     "heroRetina": "/images/blog/stripe-webhook-idempotency-race-condition/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Stripe Webhook Idempotency Race Condition",
-      "bg": "Race condition в идемпотентността на Stripe webhook-овете",
-      "es": "Race condition de idempotencia en webhooks de Stripe"
+      "en": "Stripe Webhook Idempotency: One Query Stops Duplicates",
+      "bg": "Идемпотентност на Stripe webhooks: една заявка спира дублите",
+      "es": "Idempotencia de webhooks de Stripe: una consulta frena duplicados"
     },
     "excerpt": {
-      "en": "A SELECT-then-INSERT idempotency check passes every test and still double-charges in production. Here is the race, and the one-line Postgres pattern that fixes it.",
-      "bg": "Проверка за идемпотентност чрез SELECT-после-INSERT минава всеки тест и въпреки това удвоява таксуването в production. Ето я race condition-а и едноредовия Postgres pattern, който я решава.",
-      "es": "Una verificación de idempotencia con SELECT-luego-INSERT pasa todos los tests y aún así cobra doble en producción. Aquí está la race condition y el patrón Postgres de una línea que la soluciona."
+      "en": "Stripe webhook idempotency built as SELECT-then-INSERT double-charges under load. One atomic INSERT ... ON CONFLICT fixes it. Code and checklist inside.",
+      "bg": "Идемпотентност на Stripe webhooks със SELECT, после INSERT таксува двойно при натоварване. Един атомарен INSERT ... ON CONFLICT я поправя. Код и чеклист.",
+      "es": "La idempotencia de webhooks de Stripe con SELECT y luego INSERT cobra doble con carga. Un INSERT ... ON CONFLICT atómico lo arregla. Código y checklist."
     },
-    "word_count": 2044,
+    "word_count": 1000,
     "source_url": "https://github.com/YNVSolutions/SwiftCause_Web/issues/525",
     "source_type": "github_issue",
     "source_date": "2026-03-11",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of payment events flowing into a single guarded gate, the idea behind Stripe webhook idempotency",
+      "bg": "Абстрактна изометрична илюстрация на платежни събития, които влизат през една охранявана порта: идеята зад идемпотентност на Stripe webhooks",
+      "es": "Ilustración isométrica abstracta de eventos de pago que entran por una única puerta vigilada: la idea de la idempotencia de webhooks de Stripe"
+    },
+    "kw": {
+      "en": "stripe webhook idempotency",
+      "bg": "идемпотентност на Stripe webhooks",
+      "es": "idempotencia de webhooks de Stripe"
+    },
+    "page": "/pricing/payment-integrations",
+    "method": "2026-12",
+    "rewritten": "2026-12-05",
+    "midImage": "/images/blog/stripe-webhook-idempotency-race-condition/mid.webp",
+    "midImageRetina": "/images/blog/stripe-webhook-idempotency-race-condition/mid@2x.webp"
   },
   {
     "slug": "solidity-transient-storage-delete-bug",

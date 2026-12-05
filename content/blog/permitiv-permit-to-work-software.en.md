@@ -1,123 +1,71 @@
----
-title: "We're Building Permitiv"
-slug: "permitiv-permit-to-work-software"
-date: "2026-07-05"
-lastUpdated: "2026-07-05"
-author: "Slavcho Ivanov and the GEMBA IT team"
-cluster: "company-news"
-tags:
-  - permitiv
-  - permit-to-work
-  - industrial-safety
-  - confined-space
-  - ai-copilot
-  - federation
-readingTime: 8
-excerpt: "After years on paper, Permitiv is in development: a permit-to-work and safety platform for refineries, shipyards and heavy industry, built with real crews."
-hero: "/images/blog/permitiv-permit-to-work-software/hero.webp"
-heroRetina: "/images/blog/permitiv-permit-to-work-software/hero@2x.webp"
-midImage: "/images/blog/permitiv-permit-to-work-software/mid.webp"
-midImageRetina: "/images/blog/permitiv-permit-to-work-software/mid@2x.webp"
----
+Permit to work software replaces the paper form that authorises dangerous jobs: hot work, confined-space entry, work on live systems. Buying it is easy to get wrong, because a digital copy of the paper form changes very little. The value is in what paper cannot do: check preconditions automatically, show every active permit in one place, and keep a record that can be verified later.
 
-# We're Building Permitiv
+This guide lists what good permit to work software must do, the questions to ask any vendor, and where our own product, Permitiv, stands today.
 
-I'll admit something. For years I've kept a folder of plans for one piece of software — sketches, module lists, notes typed on night shifts and in airport lounges. Every few months I'd reopen it, add a page, and close it again, because the timing was never right and the thing inside it was too big.
+## What a permit-to-work system has to guarantee
 
-This month we stopped adding pages. Development of **Permitiv** — a new generation of software for high-risk industrial work — has officially started at GEMBA IT. The plans are becoming a codebase, and I want to tell you what it is, why us, and exactly how early we are. (Spoiler: very.)
+A permit defines the job, the location, the hazards, the precautions and who approved it. The UK HSE guidance on permit-to-work systems ([HSG250](https://www.hse.gov.uk/pubns/books/hsg250.htm)) is a good neutral reference for the process itself. Software does not change the process; it changes how reliably it is followed.
 
-The landing page is up at [permitiv.com](https://permitiv.com), and there's a straight-talking brief for investors and early partners at [permitiv.com/investors](https://permitiv.com/investors/).
+On paper, three things break most often:
 
-## The problem we kept walking into
+- **Preconditions are copied, not checked.** A gas reading is written down by hand; nobody compares it with the limit at the moment the permit activates.
+- **Conflicts are invisible.** Two permits for the same equipment, or a hot-work permit next to an open confined space, only show up if someone remembers.
+- **The record is hard to trust.** After an incident, the timeline is rebuilt from handwriting and binders.
 
-Here's what crews see on almost every site, in 2026: the safety system that governs high-risk work still runs on **paper**.
+## Permit to work software: 10 questions to ask a vendor
 
-A permit-to-work — the document that says *this crew may do this job, in this place, under these precautions* — gets filled in by hand at a shift-start window. A confined-space entry needs signatures from three different roles, so someone walks the plant collecting them. Gas test results are copied from a meter's screen onto a form. When the auditor comes, the evidence is a wall of binders — and when something goes wrong, investigators reconstruct the timeline from handwriting.
+| # | Question | What a good answer looks like |
+|---|---|---|
+| 1 | Which checks are automatic? | Gas limits, isolations and worker certifications are validated before activation |
+| 2 | Who makes the safety decision? | Deterministic rules plus a named human signature, never a model output |
+| 3 | Can the audit log be altered? | Append-only, each record linked to the previous one, verifiable |
+| 4 | Does it show conflicts between permits? | Same equipment or area flagged before approval |
+| 5 | Does it work with poor connectivity? | Field use on phones and tablets is designed for it |
+| 6 | Are certifications linked to people? | An expired certificate blocks the permit, not just a warning |
+| 7 | Where does the data live? | Hosted, or self-hosted on your own servers if required |
+| 8 | Is each organisation isolated? | Hard tenant isolation, tested, not just a filter in the UI |
+| 9 | Can you start small? | Modules switch on separately |
+| 10 | Can you export everything? | Full export of permits and history in an open format |
 
-The cost shows up twice. First in money: crews standing idle at the permit office while the clock runs on a shutdown where every hour is expensive. Then in safety: a permit system nobody can search, cross-check, or verify in real time is a system where the holes stay invisible until an incident finds them. Read a few public incident investigation reports — we do, every week — and "the paperwork said one thing, the field did another" is a recurring character.
+Questions 2 and 3 deserve the most time. A system that lets an AI assistant "approve" a confined-space entry, or lets an administrator quietly edit history, is worse than paper, because it looks trustworthy.
 
-We've built payment systems, ticketing systems, blockchain infrastructure. Crews working turnarounds kept asking why nobody had built *this*.
+![Abstract isometric illustration of a sealed deterministic core with an assistant ring orbiting outside it, a digital permit to work where AI never makes the safety call](/images/blog/permitiv-permit-to-work-software/mid.webp)
 
-## What Permitiv is
+## Where AI belongs in a digital permit to work
 
-Permitiv is a platform for planning, authorizing, and auditing high-risk industrial work — refineries, petrochemical, shipbuilding and ship repair, rail and road infrastructure, large construction, industrial maintenance.
+AI is useful around the permit: drafting a permit from a template, summarising a shift, finding the procedure for a task, answering "what is still blocking this job". It does not belong inside the decision. Whether a gas reading is within limits, whether a certificate is valid, whether a permit can activate: those should be rules a safety engineer can read, and a person signs the result.
 
-The unusual part is that it's **dual-sided**. Industrial work is a dance between two organizations: the **site** (the plant that owns the hazard and issues the permits) and the **contractor** (the company that brings the crew and the certifications). Today each side runs its own spreadsheets and the seam between them is where information dies. Permitiv puts both role-modes on the same platform, so a contractor's crew certifications, the plant's permit conditions, and the actual sign-offs live in one connected flow.
+That is the boundary we set for Permitiv on day one.
 
-One codebase serves three surfaces: a control-room view for the people running the operation, a normal browser app for the office, and a field app on phones and tablets built for plant reality — gloves, dust, and patchy connectivity.
+## Where Permitiv stands
 
-And the scope is honest about where it ends: the full plan is fifteen modules (from workforce and certifications through bidding, planning, equipment, and field execution), but we're building a narrow wedge first — **permits and work authorization, confined-space control, and bidding**. The paper problem first. Everything else earns its way in later.
+[Permitiv](/en/products/permitiv) is GEMBA IT's platform for industrial operations: shift planning, check-in and check-out, digital permits (permit-to-work, hot work, confined space), inventory, an integrated office and an AI assistant. It is **in development**; development started in July 2026.
 
-## The hard rule: AI never signs
+What exists is the foundation, built before any business feature:
 
-Permitiv is AI-native — there's an AI copilot woven through the platform. It reads regulations and past permits, drafts documents, summarizes a shift, answers "what's still blocking job 47." That part of the future we're fully in.
+- multi-tenant core with hard isolation between organisations (the same class of problem we wrote about in [PostgreSQL row level security for multi-tenant apps](/en/blog/postgres-rls-leaks-between-tenants-pool));
+- an append-only audit log in which every record is cryptographically chained to the previous one;
+- security audits of that foundation.
 
-But there's a boundary we wrote down on day one and treat as law: **every safety-critical decision is deterministic, rule-based, and carries a human signature.** Whether a gas reading is within limits, whether a worker's certification is valid for this entry, whether a permit can activate — those are hard-coded rules a safety engineer can read, not model outputs. The AI can prepare everything; a named human signs it, and the signature goes into the record.
+Two decisions are fixed: the AI assistant never makes a safety call, and companies can run the platform on their own infrastructure (a self-hosted Docker edition) so operational data stays with them. There is no public release date, and we will not invent one. Details and updates are on [permitiv.com](https://permitiv.com).
 
-If you've watched the industry lately, you know why. An assistant that hallucinates a paragraph in a blog post is embarrassing. One that hallucinates a confined-space clearance is unthinkable. We'd rather ship a copilot that's honestly limited than a decision-maker nobody should trust.
+## What to do tomorrow
 
-![Abstract isometric visualization of a solid deterministic core protected by a seal, with an assistant ring orbiting outside its boundary](/images/blog/permitiv-permit-to-work-software/mid.webp)
+- Pick three recent permits and list which preconditions were checked by a person copying numbers.
+- Run the ten questions above against your current system or any vendor you are considering.
+- Ask for a demonstration of the audit log: change something, then show how the change is visible.
+- Decide where your permit data must live before you compare prices.
 
-## Why federated
+## FAQ
 
-Here's the thing about plants and safety data: the big operators will not — and honestly should not — pour their permit records, incident history, and workforce data into some startup's shared cloud.
+### What is permit to work software?
 
-So Permitiv is **federated**. An enterprise can run its own instance, on its own infrastructure, under its own control. A central service — Permitiv Central — acts only as a registry and router so instances can find each other when a contractor and a plant work the same job. Central holds **no operational data**. Your permits live where you decide they live.
+Software that creates, approves, activates and closes work permits digitally, checks preconditions such as gas tests and certifications, and keeps a searchable, verifiable record.
 
-```mermaid
-graph LR
-  C[Contractor instance] ---|shared job| P[Plant instance]
-  C -.registration only.-> R[Permitiv Central]
-  P -.registration only.-> R
-  R -.no operational data.- R
-```
+### Can AI approve a permit?
 
-Smaller companies that just want software will get a hosted version, of course. But federation is in the architecture from the start, because bolting sovereignty on later never works.
+It should not. AI can prepare drafts and answer questions; the activation should depend on readable rules and a named human signature.
 
-## Where we are, honestly
+### Is Permitiv available today?
 
-Early. Genuinely early — and I'd rather say that plainly than decorate it.
-
-What exists today: the platform foundation. Multi-tenant core with hard isolation between organizations, authentication, and an append-only audit log where every record is cryptographically chained to the previous one — so history can be verified, not just trusted. We've been running security audits and penetration-test passes on this foundation since before it had a single business feature, because in this domain the audit trail *is* the product.
-
-What doesn't exist yet: the product you could click through. The first functional module — workforce and certifications — is now starting. There are no screenshots to show and nothing to sell, and any "coming soon" date I gave you today would be fiction.
-
-So why announce now? Three reasons. Writing it publicly holds us accountable — this folder doesn't go back in the drawer. We're looking for a handful of plants and industrial contractors who recognize their own pain in this post and want to shape the wedge with us. And we're open to talking to investors who understand that industrial software is built in years, not sprints — that's what the [investor brief](https://permitiv.com/investors/) is for.
-
-## Who's building it
-
-GEMBA IT is the technology division of GEMBA Team EOOD in Varna, Bulgaria. We build [GembaPay](https://gembapay.com) (a card and PayPal payment platform), event ticketing, and the rest of the stack this blog usually dissects. The other half is the part most software companies fake: field experience from people who have actually stood at the permit window at 6 a.m. on a refinery turnaround, with a crew burning money behind them.
-
-That combination — a team that ships production systems, and field experience from inside the problem — is the whole bet.
-
-## The short version
-
-- **Permitiv** is in development: permit-to-work, confined-space control, and compliance for high-risk industry — refineries, shipyards, infrastructure, heavy maintenance.
-- Dual-sided (plants **and** contractors), three surfaces from one codebase, field app built for plant conditions.
-- AI copilot everywhere, but **AI never makes the safety call** — deterministic rules plus a human signature, always.
-- Federated: enterprises can run their own instance; the central service routes and registers, and holds no operational data.
-- Status: foundation built and security-tested, first module in progress. Early on purpose, announced on purpose.
-
-Follow along at [permitiv.com](https://permitiv.com). If you run a plant, an industrial contractor, or a fund that gets this space — [we'd like to hear from you](https://permitiv.com/investors/).
-
-## Frequently Asked Questions
-
-### What is permit-to-work software?
-
-A permit-to-work is the formal authorization behind dangerous industrial jobs: it defines the work, the location, the hazards, the precautions, and who approved it. On most sites it's still a paper form filled in at shift start and signed by hand. Permit-to-work software digitizes that flow — creating the permit from templates, checking preconditions like gas tests and worker certifications automatically, collecting signatures electronically, and keeping a searchable, verifiable record. The point isn't just speed at the permit window; it's that a digital system can cross-check what paper never could, like whether the welder on the permit actually holds a valid confined-space certificate.
-
-### Will Permitiv's AI make safety decisions?
-
-No — and this is a design law, not a disclaimer. The AI copilot assists: it drafts permits from history and regulations, summarizes shifts, surfaces conflicts, and answers questions. But whether a permit can activate, whether a gas reading passes, whether a certification is valid — those checks run through deterministic, human-readable rules, and every safety-critical step requires a named person's signature, which is recorded in a tamper-evident audit trail. If the AI is wrong in a draft, a human catches it at signing. The system is built so that the AI being wrong can be annoying, but never dangerous.
-
-### When can my plant or contracting company try it?
-
-Not yet — and we won't pretend otherwise. The foundation (multi-tenant core, authentication, verifiable audit log) is built and security-tested, and the first module, workforce and certifications, is in development now. The wedge — permits, confined-space control, and bidding — comes after that. What we're looking for today is a small group of early partners: plants and industrial contractors willing to share how their permit flow actually works and pressure-test ours against it. If that's you, reach us through the contact form at [permitiv.com/investors](https://permitiv.com/investors/) and tell us about your site.
-
-### Why announce something this unfinished?
-
-Because the alternative — building in silence for two years and unveiling a "finished" product no plant ever touched — is how industrial software ends up hated by the people forced to use it. Announcing early keeps us accountable to a public record, starts conversations with the operators and crews whose reality has to shape the product, and gives investors an honest entry point instead of a polished illusion. We build everything else in the open on this blog, down to our database mistakes. Permitiv gets the same treatment: this is day one, said out loud.
-
-## Credit & further reading
-
-Permitiv's landing page is at [permitiv.com](https://permitiv.com); the brief for investors and early partners, including where the company stands and what's next, is at [permitiv.com/investors](https://permitiv.com/investors/). The field experience behind it comes from turnaround and confined-space crews, the people this software is for. For the systems GEMBA IT already runs in production, see [gembait.com](https://gembait.com) and [gembapay.com](https://gembapay.com).
+Not yet. The foundation is built and security-tested and the first modules are in development. Follow progress on permitiv.com.

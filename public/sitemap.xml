@@ -1033,7 +1033,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-node-hangs-after-retry-timeout"/>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1043,7 +1043,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-node-hangs-after-retry-timeout"/>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1053,7 +1053,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-node-hangs-after-retry-timeout"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-node-hangs-after-retry-timeout"/>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1270,10 +1270,32 @@
   <url>
     <loc>https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-idempotency-key-breaks-after-login"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
-    <lastmod>2026-06-15</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gembait.com/bg/blog/stripe-idempotency-key-breaks-after-login</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gembait.com/es/blog/stripe-idempotency-key-breaks-after-login</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-idempotency-key-breaks-after-login"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gembait.com/en/blog/hardhat-3-is-esm-only</loc>
@@ -1373,7 +1395,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-webhook-idempotency-race-condition"/>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1383,7 +1405,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-webhook-idempotency-race-condition"/>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1393,7 +1415,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/stripe-webhook-idempotency-race-condition"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/stripe-webhook-idempotency-race-condition"/>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
