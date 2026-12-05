@@ -1,94 +1,73 @@
-# Building Failover Infrastructure on a Budget
+Linux server failover does not need enterprise hardware or a managed high-availability product. For a typical web application, two servers, a movable IP address, a PostgreSQL standby and a careful health check cover the failures that actually happen: a crashed host, a broken disk, a kernel panic. This guide explains the design, the order of operations, and the two traps that turn a cheap failover into a data problem.
 
-Most businesses assume staying online costs a fortune. They picture dedicated hardware, expensive contracts, and a big operations team. The truth is simpler: with the right setup and a provider like Hetzner, you can get rock-solid uptime for very little money.
+## What failover is supposed to do
 
-At GEMBA IT, all of our infrastructure — including GembaPay — runs on Hetzner servers in Germany. Here's how we keep things running through a failure, automatically, without paying enterprise prices.
+Failover does not prevent failures. It shortens the time between "it broke" and "it works again". A budget setup has three layers:
 
-## What "Failover" Actually Means
+| Layer | Component | What it protects against |
+|---|---|---|
+| Network | a floating IP (an address you can move between servers by API) | the main server disappearing |
+| Application | two identical app servers, one active, one standby | host or OS failure |
+| Data | PostgreSQL streaming replication to a hot standby | losing the primary database |
 
-Failover is just the switch from a broken part to a healthy backup — done automatically or by hand. It applies everywhere: the server, the database, the network, the app. Think of it like a spare tire that mounts itself the moment one goes flat. When something breaks — and it will — a good setup spots the problem and recovers before most people notice.
+Many hosting providers offer a floating or failover IP with an API. Hetzner Cloud, for example, documents an `assign` action that moves the address to another server in seconds, with no DNS change. Clients keep using the same IP and simply reconnect.
 
-The goal isn't to stop failures from happening. The goal is to shrink the gap between "it broke" and "it's working again."
+## Linux server failover step by step
 
-## The Infrastructure Stack
+The order matters more than the tools. A safe switch looks like this:
 
-Our setup leans on three layers of backup:
+1. **Detect.** A health check on the standby calls the main server's health endpoint every few seconds. One failed check is noise. Require several in a row, and check from more than one place if you can.
+2. **Fence.** Make sure the old primary cannot accept writes. Stop its application and database, or remove it from the network. This is the step most scripts skip.
+3. **Promote the database.** Turn the standby into the primary with `pg_ctl promote` or `SELECT pg_promote();`.
+4. **Move the IP.** Call the provider's API to assign the floating IP to the standby. The address must also be configured on the standby's network interface, or traffic arrives and goes nowhere.
+5. **Verify and alert.** Run a real request through the public address and notify a human. Automatic failover should never be silent.
 
-1. **Two application servers** in an active-passive setup (one live, one waiting) behind a **floating IP**
-2. **PostgreSQL streaming replication** with a hot standby — a second database kept in step with the first
-3. **Automated health checks** that trigger the IP switch
+The full replication setup behind step 3 is covered in our guide to [PostgreSQL streaming replication setup](/en/blog/postgresql-streaming-replication-high-availability).
 
-Everything runs on Hetzner Cloud and Hetzner dedicated servers. For most workloads, two CX32 instances give you plenty of room to absorb a failure on the main server with capacity to spare.
+![Abstract isometric illustration of a floating IP beam moving from a dark primary server to a lit standby server](/images/blog/building-failover-infrastructure-on-a-budget/mid.webp)
 
-### Why Hetzner
+## Trap one: split brain
 
-Hetzner is cheap, the network is fast, and — this is the key part — it lets you control a floating IP through an API. A **floating IP** is an internet address you own and can move between servers with a single API call in under a second. That's the heart of our failover: when the main server dies, a script points the floating IP at the standby, and traffic follows along.
+The most dangerous failure is not a dead server. It is a server that is alive but unreachable from the standby. The check fails, the standby promotes itself, and now two databases accept writes. When the network heals, you have two diverging histories and no automatic way to merge them.
 
-## Server-Level Failover
+Fencing is the answer: stop or cut off the old primary before promotion, and confirm the failure from a second vantage point. If you cannot fence reliably, a manual "promote" button with an alert is safer than a fully automatic switch. Losing minutes beats losing consistency.
 
-The main and standby servers run the exact same app. We use **Ansible** (a tool that pushes config changes to many servers at once) to keep them identical — any change made to the main server lands on the standby too.
+## Trap two: synchronous replication that blocks writes
 
-A small health check script runs on the standby every 30 seconds. It tries to open a connection to the main server and check its health page. If both fail twice in a row, the script calls the Hetzner API and moves the floating IP over:
+Synchronous replication sounds like the safe choice: every commit waits until the standby confirms it. But if the standby goes down, commits on the primary wait too, and your application stops writing even though the primary is healthy. Either run asynchronous replication and accept a small window of possible data loss, or run synchronous replication with a plan for what happens when the standby is unavailable. Decide this on purpose and write it down.
 
-```bash
-#!/bin/bash
-FLOATING_IP_ID="your-floating-ip-id"
-STANDBY_SERVER_ID="your-standby-server-id"
-HETZNER_TOKEN="your-api-token"
+## The application has to survive the switch
 
-curl -s -X POST \
-  -H "Authorization: Bearer $HETZNER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d "{\"server\": $STANDBY_SERVER_ID}" \
-  "https://api.hetzner.cloud/v1/floating_ips/$FLOATING_IP_ID/actions/assign"
-```
+Infrastructure failover takes seconds, and your app must ride through them:
 
-The whole switch takes under three seconds, and nobody has to touch DNS. Apps talking to the floating IP just reconnect on their own.
+- **Retry connections** a few times with a short pause instead of crashing on the first error.
+- **Handle idle connection errors** in your database pool, so a promotion does not kill the process. The pool settings are explained in our article on [node pg pool exhaustion](/en/blog/node-postgres-connection-pool-exhaustion).
+- **Keep app servers stateless.** Sessions live in the database or a shared store, so switching servers does not log users out.
 
-## Database Failover with PostgreSQL
+## Know what it does not cover
 
-The database layer uses **PostgreSQL streaming replication** in synchronous mode. In plain terms: the main database copies every change to the standby in real time, and waits for the standby to confirm before calling a write done. If the main one dies, we promote the standby to take over:
+Two servers in one data centre do not survive the loss of that data centre, and replication does not replace backups: it copies a bad `DELETE` to the standby within milliseconds. Keep tested off-site backups and monitor replication lag, because a standby hours behind is not a standby.
 
-```bash
-sudo -u postgres pg_ctl promote -D /var/lib/postgresql/16/main
-```
+## What to do tomorrow
 
-We walked through the full replication setup in our [PostgreSQL streaming replication post](/blog/postgresql-streaming-replication-high-availability). For failover specifically, the health check script handles the promotion automatically before it moves the floating IP — the app sees a quick blip on its connection, reconnects to the same IP, and goes right back to writing, now to the freshly promoted main database.
+1. Write your failover runbook in five steps: detect, fence, promote, move IP, verify.
+2. Check whether your replication is synchronous or asynchronous and decide what happens if the standby is down.
+3. Add an alert on replication lag and on every automatic failover.
+4. Run a planned failover on a quiet day and time it.
+5. Test a restore from backup, separately from failover.
 
-### Replication Lag Monitoring
+We set up hardened servers, standby databases and alerting as part of our [Linux servers and DevOps service](/en/pricing/linux-devops), with lag and health alerts from our [monitoring systems](/en/pricing/monitoring).
 
-A standby is only a useful backup if it's actually keeping up. We watch `pg_stat_replication.replay_lag` with Prometheus (a monitoring tool) and raise an alert if the standby falls more than five seconds behind. In practice, on a Hetzner private network, that lag stays under 10ms.
+## FAQ
 
-## Application-Level Resilience
+### Is automatic failover always better than manual?
 
-Failover at the infrastructure level handles hardware and OS crashes. But the app itself has to ride out that brief reconnect window without choking. A few things we do:
+No. Without reliable fencing, automatic failover can cause split brain. A manual switch with a fast alert is often the safer first step.
 
-- **Retry logic** on database connections — three tries with a 500ms pause between them handles most reconnects
-- **Connection pooling** via PgBouncer, which holds client connections steady while the standby is being promoted
-- **Stateless application servers** — session data lives in the database, not in memory, so switching servers doesn't log anyone out
+### Does replication replace backups?
 
-## What This Costs
+No. Replication copies mistakes instantly. Keep off-site backups and test restores regularly.
 
-For reference, our production setup runs on:
-- 2× Hetzner CX32 (4 vCPU, 8GB RAM) — €20/month each
-- 1× Floating IP — €3.81/month
-- Private network — free
-- Backups — €4/month per server
+### Do I need DNS changes for failover?
 
-Total: under €50/month for a setup that survives a main-server failure on its own, in seconds. A comparable managed high-availability setup from a big cloud provider starts at several hundred euros a month.
-
-## What This Covers and What It Doesn't
-
-This setup handles the failures that actually happen most: server crashes, hardware faults, and OS-level trouble. It is not a full disaster recovery plan. If both servers sit in the same Hetzner datacenter and that whole datacenter goes dark, moving the floating IP won't save you.
-
-For most businesses, that single-datacenter risk is fine to live with. If you truly need to survive losing a whole region, we add a cold standby in a second location — but that's a separate design choice with its own cost trade-offs.
-
-## Key Takeaways
-
-Great uptime doesn't require a great budget. A floating IP, a standby server, PostgreSQL replication, and a 50-line health check script cover the failures you'll actually run into.
-
-At GEMBA IT, this setup has delivered over 99.9% uptime across our production workloads. The money goes into the design, not the monthly bill.
-
----
-
-*Building infrastructure that needs to stay up? [Talk to GEMBA IT](https://gembait.com/contact) — we design and manage high-availability systems for businesses that can't afford downtime.*
+Not with a floating IP. The address moves between servers by API, so clients keep the same IP and only reconnect.

@@ -91,6 +91,34 @@ so a new article ships with its card; any failure there emails alerts@ through t
   share cards, sitemap entries and llms-full.txt follow from the data automatically.
 - GEMBA RECORDS Radio is still listed under products; whether it stays is Slavy's call.
 
+## Blog: the 2026-12 method (2026-12-05)
+
+- **One article every two weeks, from the editorial calendar.** The cron still fires every
+  Monday 09:00 (`auto-blog.sh`), but the script writes only when the calendar copy
+  `/opt/blog-agent/briefs/gembait-calendar.json` has a planned slot in the current ISO week
+  (Mondays of even ISO weeks, 26 slots Dec 2026 – Nov 2027; master in the private
+  google-search-indexing project, `data/editorial-calendar.json`). After a successful build the
+  slot is marked `published` with its slug, so it is never written twice.
+  `scripts/blog-calendar.mjs check|mark|validate`. A missing or broken calendar, a writer run
+  without exactly one new post, or a failed build → non-zero exit → EXIT trap → alerts@.
+  `DRY_RUN=1 ./auto-blog.sh` (optionally `BLOG_DAY=YYYY-MM-DD`) checks the calendar only,
+  with no API call.
+- **The method:** one keyword per article (title/H1, first paragraph, one H2, meta description,
+  hero alt), 600–900 words, a table or checklist, "What to do tomorrow", short FAQ, two images
+  (hero + inline `mid.webp`, each alt with its own keyword), links to the service page and 1–2
+  related posts, EN/BG/ES written naturally. Own analysis only; no invented experience; never a
+  link or mention of the industrial side of the group; no crypto topics in new posts.
+  Writer instructions: `content/blog/CLAUDE.md` (server only) and `/opt/blog-agent/briefs/gembait.md`.
+- `posts.json` per post: `title`/`excerpt`/`heroAlt`/`kw` as `{en,bg,es}`, `method: "2026-12"`,
+  `lastUpdated` (→ `dateModified` and sitemap `lastmod`; `date` stays the publication date).
+  `BlogPost.jsx` takes the hero alt from `heroAlt[lang]`.
+- **Rewritten on 2026-12-05:** the 12 non-Web3 posts (same slugs, now in all three languages).
+  The 8 Web3/Solidity posts are untouched (owner decides).
+- **E2E:** `npm run test:e2e` (`scripts/e2e-blog.mjs`, node + fetch against the live site, or
+  `E2E_BASE`): 200 on /blog and every post in every language, one H1 (new-method posts), meta
+  description, canonical, hreflang + x-default, BlogPosting JSON-LD with the GEMBA IT publisher,
+  ≥ 2 loaded images with alt (new-method posts), sitemap entry, share card.
+
 ## License
 
 Released under the [MIT License](./LICENSE).

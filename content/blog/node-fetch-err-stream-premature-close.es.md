@@ -1,133 +1,85 @@
-# Cómo arreglar ERR_STREAM_PREMATURE_CLOSE en node-fetch
+Si tu servicio Node.js empezó a fallar con ERR_STREAM_PREMATURE_CLOSE en node-fetch justo después de actualizar el runtime, el servidor del otro lado probablemente está bien. El error vino de una colisión entre una corrección de seguridad de Node.js y una vieja heurística de node-fetch@2, una librería que muchos proyectos ejecutan sin saberlo. Este artículo explica el mecanismo, qué versiones están afectadas y qué cambiar para que la próxima versión de seguridad no tumbe tu servicio.
 
-Hiciste lo responsable. El 18 de junio de 2026, Node.js publicó security releases que parcheaban doce vulnerabilidades, y todas las guías de buenas prácticas dicen lo mismo: aplica los parches de seguridad el mismo día. Así que subiste tu imagen de Docker de `node:24.16.0-slim` a `node:24.17.0-slim`, hiciste el deploy y te fuiste a casa.
+## Cómo se veía el error
 
-A la mañana siguiente, tu error tracker es una pared de rojo. Todas las llamadas a la API de Google Drive fallan. Las signed URLs de Cloud Storage — fallan. Un compañero en Windows ni siquiera puede iniciar sesión con la CLI de Firebase. Nada en *tu* código cambió. Las APIs en sí están bien; puedes llamarlas con `curl` todo el día.
-
-El error es el mismo en todas partes, y no te dice casi nada:
+El mensaje apunta al servidor remoto:
 
 ```
-FetchError: Invalid response body while trying to fetch
-https://www.googleapis.com/drive/v3/files: Premature close
+FetchError: Invalid response body while trying to fetch https://www.googleapis.com/drive/v3/files: Premature close
   code: 'ERR_STREAM_PREMATURE_CLOSE'
 ```
 
-Aquí viene la parte incómoda: el parche de seguridad en sí era correcto. Arregló una vulnerabilidad real. Lo que rompió fue una suposición de cinco años dentro de una librería que probablemente ni sabes que estás usando.
+El informe público, [nodejs/node#63989](https://github.com/nodejs/node/issues/63989), mostró caminos de código independientes fallando a la vez: llamadas a Google Drive con `googleapis`, URLs firmadas de `@google-cloud/storage` y el login de `firebase-tools`. Tenían una cosa en común. Todos pasan por `gaxios`, que usa `node-fetch@2` con un `http.Agent` keep-alive, un pool que reutiliza conexiones TCP entre peticiones. Volver a Node 24.16.0 hacía desaparecer el error. Node 24.17.0, parte de la versión de seguridad del 18 de junio de 2026, lo traía de vuelta.
 
-## El error que apareció de la nada
+## Por qué apareció ERR_STREAM_PREMATURE_CLOSE en node-fetch tras un parche de seguridad
 
-"Premature close" normalmente significa una cosa: el servidor colgó a mitad del envío de una respuesta. Medio archivo, y luego silencio. Así que el texto del error te apunta al servidor — y el servidor no hizo nada malo.
+Dos piezas de código, escritas con años de diferencia, chocaron:
 
-Eso es lo que hizo este bug tan desorientador para la gente que lo sufrió. El desarrollador que abrió el [issue #63989 en el repositorio de Node.js](https://github.com/nodejs/node/issues/63989) — `@tobalsgithub` — tenía dos rutas de código completamente independientes fallando a la vez: llamadas `files.list` de Google Drive a través de `googleapis@144`, y la generación de signed URLs v4 a través de `@google-cloud/storage@7.14.0`. APIs distintas, funcionalidades distintas, el mismo error. El mismo día, un usuario de Windows 11 reportó el fallo idéntico en `firebase-tools` simplemente intentando llegar a `accounts.google.com`.
+| Capa | Qué hacía | Por qué era razonable |
+|---|---|---|
+| Node.js 24.17.0 (corrección de CVE-2026-48931) | añadía un listener de `'data'` a cada socket keep-alive inactivo para destruirlo si llegan bytes inesperados | cierra el "response queue poisoning", donde bytes adelantados del servidor se asignan a la siguiente petición |
+| node-fetch@2 | cuenta los listeners de `'data'` extra en el socket para detectar una respuesta chunked cortada | una heurística que funcionó años, señalada como riesgo de falsos positivos en [node-fetch#1767](https://github.com/node-fetch/node-fetch/issues/1767) en 2023 |
 
-¿Qué tenían en común esas rutas? Todas pasan por la misma tubería: `googleapis` → `gaxios` (el wrapper HTTP de Google) → `node-fetch@2.7.0` → el módulo `http` integrado de Node, con un agente keep-alive. Un agente keep-alive es un pool de conexiones: en vez de abrir una conexión de red nueva para cada petición, Node mantiene la conexión abierta cuando termina una respuesta y la reutiliza para la siguiente. Es una mejora de rendimiento estándar — y está tan profundo en la cadena de dependencias que la mayoría de quienes la ejecutan jamás han escrito las palabras "node-fetch" en su vida.
+El nuevo listener de protección hacía que node-fetch concluyera que una respuesta completa se había cortado, así que lanzaba el error con respuestas que habían llegado byte a byte. Normalmente la primera petición en un socket nuevo funcionaba y las siguientes en el socket reutilizado fallaban, por eso el bug parecía intermitente en servicios tranquilos y constante en los cargados.
 
-Una correlación de versiones cortó el ruido: fija el runtime de vuelta a Node v24.16.0 y todo funciona. Ejecuta v24.17.0 y arde. Como dijo `@tobalsgithub` mientras peinaba el changelog en busca de sospechosos, "cualquier cosa que altere el timing de reutilización de sockets keep-alive es candidata".
+![Ilustración isométrica abstracta de una conexión keep-alive de node-fetch donde un pequeño sensor en una tubería inactiva dispara una falsa señal de corte](/images/blog/node-fetch-err-stream-premature-close/mid.webp)
 
-El hilo acumuló 80 comentarios en dos días. Esto no era un caso raro. Esto era todo el que actualizó.
+## La solución
 
-## Persiguiendo al sospechoso equivocado
+El núcleo de Node lo corrigió en el [PR #64004](https://github.com/nodejs/node/pull/64004), fusionado el 20 de junio de 2026. La protección se mantiene, así que la CVE sigue cerrada, pero ahora usa un hook de lectura interno que otro código no puede ver ni contar. Las versiones reparadas son:
 
-Ponte en los zapatos de las primeras personas que depuraron esto, antes de que el issue existiera.
+- Node 24.x: **24.18.0** o posterior
+- Node 22.x: **22.23.1** o posterior
+- Node 26.x: **26.4.0** o posterior
 
-Primer instinto: Google rompió algo. Es su API, su librería cliente, su mensaje de error. Revisas la página de estado de Google Cloud. Todo en verde. Maldices en voz baja.
-
-Segunda apuesta: algo con la compresión o un proxy está truncando las respuestas. "Premature close" huele a un balanceador de carga cortando conexiones. Toqueteas la configuración de gzip, saltas el proxy corporativo, pruebas desde tu portátil. El mismo error. No es la red. Nunca es la red. Excepto cuando lo es. No lo era.
-
-Tercera apuesta — y este es el giro equivocado concreto que tomó la mitad del hilo — hacer downgrade de *node-fetch*. Al fin y al cabo, es la librería que lanza el error. La gente fijó versiones antiguas, cambió versiones de `gaxios`, reconstruyó lockfiles. Sin efecto, porque el código que lanzaba el error no había cambiado en años. A estas alturas el número de pestañas abiertas da vergüenza y has leído la misma respuesta de Stack Overflow de 2021 cuatro veces.
-
-El momento de revelación llegó de la herramienta de depuración menos glamurosa que existe: leer el changelog. Las notas de la versión v24.17.0 de Node contienen una línea que menciona las palabras "keep-alive" y "Agent" en la misma frase: **"http: fix response queue poisoning in `http.Agent`"** — el arreglo del [CVE-2026-48931](https://nodejs.org/en/blog/vulnerability/june-2026-security-releases). Era la única entrada de todo el release que tocaba cómo se comportan los sockets del pool entre peticiones. De repente, la correlación de versiones tenía un mecanismo.
-
-Y una vez sabes dónde mirar, encuentras la segunda mitad de la historia: un issue de node-fetch de **agosto de 2023** — [#1767](https://github.com/node-fetch/node-fetch/issues/1767) — que describe falsos errores de "premature close" siempre que hay agentes keep-alive de por medio. La trampa llevaba tres años armada. El parche de seguridad de Node simplemente por fin la pisó.
-
-![Ilustración isométrica abstracta de un mecanismo de cable trampa dentro de una tubería de conexiones: un pequeño sensor acoplado a una tubería inactiva dispara una señal roja de corte sobre un flujo de datos por lo demás intacto, degradado azul y ámbar](/images/blog/node-fetch-err-stream-premature-close/mid.webp)
-
-## Qué pasó realmente dentro de http.Agent
-
-Dos piezas de código, escritas con años de diferencia, cada una razonable por sí sola, chocaron.
-
-**Pieza uno: el arreglo de seguridad.** El CVE-2026-48931 describe una race condition en el agente HTTP de Node llamada response queue poisoning (envenenamiento de la cola de respuestas). En palabras simples: un servidor malicioso o defectuoso podía enviar bytes de respuesta *antes* de que el cliente hubiera enviado su siguiente petición por una conexión del pool, y Node podía emparejar esos bytes no solicitados con la siguiente petición como si fueran su respuesta legítima. Respuesta equivocada, entregada sin pestañear. El arreglo es conceptualmente simple: mientras un socket keep-alive está inactivo en el pool, vigílalo — si llegan datos cuando no hay ninguna petición en vuelo, el socket está envenenado, así que destrúyelo.
-
-Pero ¿*cómo* se vigila un socket en Node? El parche hizo lo obvio: acopló un listener del evento `'data'` a cada socket inactivo del pool. Funciona. También es **públicamente observable** — cualquier otro código que tenga ese socket puede contar los listeners que lleva encima.
-
-**Pieza dos: la vieja heurística.** node-fetch@2 tiene un problema real que resolver: servidores que mueren a mitad de respuesta usando chunked transfer encoding (un formato donde el cuerpo llega en trozos, cada uno anunciando su propio tamaño). Para detectar un cuerpo cortado, node-fetch inspecciona el socket cuando la respuesta se cierra — y una de sus señales es si hay listeners `'data'` extra acoplados a él. Durante años, "alguien más está escuchando este socket" correlacionó silenciosamente con "esta respuesta no terminó bien".
-
-Entonces Node v24.17.0 empezó a acoplar un listener `'data'` a *cada socket keep-alive inactivo*, como guardia de seguridad. node-fetch vio el listener, concluyó que la respuesta había sido truncada, y lanzó `ERR_STREAM_PREMATURE_CLOSE` — sobre una respuesta que había llegado completa byte a byte.
-
-```mermaid
-sequenceDiagram
-  participant F as node-fetch@2
-  participant A as pool de http.Agent
-  participant S as Socket
-  F->>A: petición #1
-  A->>S: enviada por socket nuevo
-  S-->>F: respuesta #1 llega completa
-  A->>S: el socket queda inactivo en el pool, listener guardián acoplado (v24.17.0)
-  F->>A: petición #2
-  A->>S: reutiliza el socket del pool
-  S-->>F: respuesta #2 llega completa
-  F->>S: chequeo al cerrar: ¿listeners 'data' extra?
-  F--xF: sí, encuentra el listener guardián: lanza ERR_STREAM_PREMATURE_CLOSE
-```
-
-Ninguno de los dos lados estaba equivocado. El equipo de Node necesitaba proteger los sockets inactivos. La heurística de node-fetch era una apuesta defendible en 2023. El bug vive enteramente en la colisión — en el hecho de que la contabilidad interna de una capa era visible para otra capa que había aprendido a leerle significado.
-
-## El arreglo, y qué hacer ahora mismo
-
-Matteo Collina (`@mcollina`) lo arregló en el core de Node con el [PR #64004](https://github.com/nodejs/node/pull/64004), fusionado el 20 de junio — dos días después del reporte. El arreglo mantiene la guardia de seguridad pero la hace invisible: en vez de un listener público del evento `'data'`, la vigilancia del socket inactivo ahora usa un hook interno `onread` del handle del socket que el código externo no puede ver ni contar. Cuando un socket vuelve a salir del pool para reutilizarse, se restaura la ruta de lectura normal. Los bytes no solicitados en un socket inactivo siguen destruyéndolo — el CVE sigue arreglado — pero `socket.listenerCount('data')` vuelve a reportar lo que node-fetch espera.
-
-Las versiones reparadas salieron el 23–24 de junio. Así que el arreglo real es una línea en tu Dockerfile o gestor de versiones:
-
-```bash
-# any of these contain the repaired agent guard
-node --version   # want >= 24.18.0 on the 24.x LTS line
-                 #      >= 22.23.1 on the 22.x LTS line
-                 #      >= 26.4.0  on the Current line
-```
-
-Lo que *no* debes hacer es quedarte fijado en v24.16.0 mucho tiempo. Sí, el downgrade hace desaparecer el error — pero también reabre las doce vulnerabilidades del security release de junio, incluidos dos bypasses de autenticación de severidad alta. Cambiar un CVE conocido por un log de errores limpio no es un buen trato.
-
-Si te quedas atrapado entre versiones durante unos días, dos soluciones temporales honestas:
+No te quedes en 24.16.0. Volver atrás oculta el error pero elimina todas las correcciones de la versión de seguridad de junio. Si no puedes actualizar durante unos días, hay dos puentes honestos:
 
 ```js
-// 1) Disable keep-alive for the affected client (costs latency, not correctness)
+// 1) Desactiva temporalmente keep-alive en el cliente afectado (más lento, pero correcto)
 const { Agent } = require('node:http');
 const agent = new Agent({ keepAlive: false });
 
-// 2) Better: move off node-fetch@2 entirely where you control the call site
-const res = await fetch(url); // Node's built-in fetch uses undici, not http.Agent
+// 2) Donde el código sea tuyo, usa el fetch integrado de Node (undici)
+const res = await fetch(url);
 ```
 
-El primer bloque desactiva el keep-alive para el cliente afectado (cuesta latencia, no corrección). El segundo — mejor — abandona node-fetch@2 por completo donde tú controles la llamada: el `fetch` integrado (disponible desde Node 18) nunca tuvo este problema, porque undici — el cliente HTTP que lleva debajo — no comparte sockets con el pool legado de `http.Agent` en absoluto. Si este incidente es el empujón que necesitabas para migrar, acepta el empujón.
+El `fetch` integrado nunca se vio afectado, porque undici no usa el pool de sockets heredado de `http.Agent` ni la comprobación de listeners de node-fetch.
 
-## La lección
+## La lección: saber qué código abre tus sockets
 
-La dependencia que te hizo daño aquí es una que nunca elegiste. Nadie en ese hilo de GitHub decidió usar node-fetch@2 — llegó en silencio, fijada dentro de `gaxios`, dentro de `googleapis`, dentro de `firebase-tools`. Cuando falló, el error afloró tres capas más arriba, vestido con un mensaje que apuntaba al culpable equivocado. Conoce qué abre realmente tus sockets: `npm ls node-fetch` toma diez segundos y te dice si estabas en el radio de la explosión antes de que te lo diga el postmortem.
+El análisis apunta a dos hábitos que vale la pena adoptar.
 
-El principio más profundo: **una heurística que lee el estado observable de otra capa es una bomba de tiempo sin reloj.** Que node-fetch contara listeners en un socket que no era suyo funcionó durante años — justo hasta que el verdadero dueño del socket tuvo una razón legítima para cambiar su contabilidad.
+**Los clientes HTTP transitivos forman parte de tu superficie de ataque y de fallo.** Casi nadie eligió node-fetch@2 aquí. Llegó a través de `gaxios`, dentro de `googleapis`, dentro de otras herramientas. `npm ls node-fetch` tarda segundos y te dice si estás expuesto a este tipo de bug.
 
-Y no, la respuesta no es "deja de aplicar parches de seguridad". Aplícalos. Pero por etapas: en GEMBA IT desplegamos los security releases de LTS primero en un servicio canario y lo dejamos reposar antes de que le siga la flota. Un día de reposo habría atrapado esto con un servicio caído en vez de con todos.
+**Actualiza el runtime por etapas, incluso con parches de seguridad.** Aplicar los parches rápido es lo correcto. El riesgo es aplicarlos en todas partes en el mismo minuto. Lleva la nueva versión de Node primero a un servicio o una instancia, vigila los errores un día y luego continúa. El coste en tiempo es pequeño comparado con una caída de todos los servicios.
 
-> Este artículo se basa en un problema discutido originalmente en [nodejs/node#63989](https://github.com/nodejs/node/issues/63989). Gracias a `@tobalsgithub` por el reporte preciso correlacionado por versiones y a `@mcollina` por el arreglo rápido en el [PR #64004](https://github.com/nodejs/node/pull/64004). La mitad de la historia que pertenece a node-fetch, con tres años de antigüedad, vive en [node-fetch#1767](https://github.com/node-fetch/node-fetch/issues/1767), reportado por `@steveluscher`. Para lectura más profunda, consulta la [documentación oficial de http.Agent](https://nodejs.org/api/http.html#class-httpagent) y las [notas de los security releases de junio de 2026](https://nodejs.org/en/blog/vulnerability/june-2026-security-releases).
+| Comprobación | Comando o acción |
+|---|---|
+| ¿Está node-fetch@2 en el árbol? | `npm ls node-fetch` o `pnpm why node-fetch` |
+| ¿Qué Node corre en producción? | `node --version` dentro de la imagen desplegada, no en el portátil |
+| ¿Está fijada la versión? | etiqueta exacta como `node:24.18.0-slim`, no `node:24-slim` |
+| ¿Hay un paso canary? | un servicio o instancia recibe primero las versiones nuevas |
+
+## Qué hacer mañana
+
+1. Ejecuta `npm ls node-fetch` en cada servicio y anota dónde aparece la versión 2.
+2. Revisa la versión de Node en tus imágenes de producción y pasa a 24.18.0, 22.23.1, 26.4.0 o posterior.
+3. Fija versiones exactas del runtime en los Dockerfile para que las actualizaciones sean deliberadas.
+4. Añade una etapa canary para actualizaciones del runtime en tu pipeline de despliegue.
+5. Donde el código sea tuyo, sustituye node-fetch@2 por el `fetch` integrado.
+
+La higiene de dependencias y las actualizaciones seguras forman parte de cómo montamos servicios en nuestro trabajo de [backend y APIs con Node.js](/es/pricing/backend-apis). Lectura relacionada: por qué un [pool de conexiones node-postgres](/es/blog/node-postgres-connection-pool-exhaustion) puede agotarse bajo carga.
 
 ## Preguntas frecuentes
 
-### ¿Debería simplemente bajar a Node v24.16.0?
+### ¿Debo volver a Node 24.16.0?
 
-Solo como medida temporal medida en horas, no en semanas. El downgrade sí hace desaparecer `ERR_STREAM_PREMATURE_CLOSE`, porque v24.16.0 es anterior a la guardia de sockets inactivos que dispara la heurística de node-fetch. Pero también elimina todo el security release de junio de 2026 — doce vulnerabilidades parcheadas, incluidos dos bypasses de autenticación de severidad alta y el propio arreglo del response queue poisoning. Las versiones reparadas (v24.18.0, v22.23.1, v26.4.0) salieron en menos de una semana tras el reporte de la regresión y contienen tanto los arreglos de seguridad como el de compatibilidad. Actualiza hacia adelante, no hacia atrás. Si tu plataforma fija versiones de Node con lentitud, desactivar el keep-alive en el cliente afectado es un puente temporal más seguro que correr sin parches.
+Solo durante horas, no semanas. Elimina el error pero también las correcciones de seguridad de junio de 2026. Actualiza hacia delante, a una versión reparada.
 
-### ¿Este bug afecta también al fetch integrado de Node?
+### ¿Afecta esto al fetch integrado de Node?
 
-No. El `fetch` integrado que viene con Node 18 y posteriores funciona con undici, un cliente HTTP separado con su propio pool de conexiones. Nunca toca el pool legado de sockets libres de `http.Agent` donde se acopló el listener guardián, y no usa la heurística de node-fetch de contar listeners. Las dos mitades de la colisión están ausentes. Por eso este incidente es también un buen motivo de migración: el código que usa el fetch integrado atravesó los releases de junio sin enterarse. La población afectada era específicamente el código que usa node-fetch@2 junto con un `http.Agent` keep-alive — que en la práctica significa la cadena de clientes de las APIs de Google (`googleapis`, `gaxios`, `firebase-tools`) y cualquier proyecto que hubiera conectado node-fetch con un agente personalizado por rendimiento.
+No. El fetch integrado usa undici, que no comparte sockets con el pool heredado de `http.Agent` ni cuenta listeners.
 
-### ¿Por qué node-fetch no lo arregló por su lado?
+### ¿Cómo sé si me afectó?
 
-Dos razones. Primero, node-fetch@2 está en modo de mantenimiento — la heurística de falsos positivos se reportó en agosto de 2023 (issue #1767) y quedó abierta tres años. Un release coordinado la misma semana entre node-fetch@2 y cada versión fijada aguas abajo nunca fue realista. Segundo, el arreglo en el core de Node es simplemente el mejor: el propósito de la guardia no requiere un listener públicamente visible, y moverla a un hook interno `onread` arregla a todos los consumidores de una vez — incluidos forks y copias de la lógica de node-fetch que nadie parchearía individualmente. Arreglar la regresión de estado observable de la plataforma gana a pedirle a un ecosistema mayormente congelado que actualice sus suposiciones.
-
-### ¿Qué es el response queue poisoning, en palabras simples?
-
-HTTP sobre una conexión reutilizada es un sistema estricto de "toma tu número": el cliente envía la petición 1, recibe la respuesta 1, envía la petición 2, recibe la respuesta 2. El response queue poisoning rompe la numeración. Un servidor malicioso o con bugs envía bytes *antes de tiempo* — antes de que el cliente haya enviado su siguiente petición por esa conexión del pool. El código cliente vulnerable entonces empareja esos bytes viejos con la siguiente petición como si fueran su respuesta real. Pediste el saldo de tu cuenta; recibiste lo que el servidor empujó antes. El CVE-2026-48931 arregló exactamente esta race condition en el `http.Agent` de Node: cualquier dato que llegue por un socket inactivo del pool ahora destruye ese socket de inmediato, de modo que los bytes tempranos nunca puedan confundirse con una respuesta legítima.
-
-### ¿Cómo compruebo si mi proyecto estaba en el radio de la explosión?
-
-Ejecuta `npm ls node-fetch` (o `pnpm why node-fetch`). Si muestra node-fetch@2.x en cualquier parte del árbol — lo más común, bajo `gaxios` de las librerías cliente de Google — y tu runtime de producción pasó por v24.17.0, v22.23.0 o v26.3.1 durante la semana del 18 de junio de 2026, estuviste expuesto. La firma del fallo es `FetchError: Invalid response body … Premature close` con código `ERR_STREAM_PREMATURE_CLOSE` en peticiones que reutilizan conexiones keep-alive, típicamente la segunda y siguientes peticiones al mismo host. Las peticiones sueltas por sockets nuevos a menudo seguían funcionando, y por eso el bug parecía intermitente en servicios con poco tráfico pero constante en los cargados.
+Estuviste expuesto si node-fetch@2 está en tus dependencias, usa un agente keep-alive y en producción corrió Node 24.17.0, 22.23.0 o 26.3.1.

@@ -1,94 +1,73 @@
-# Construyendo infraestructura failover con bajo presupuesto
+El failover de servidores no necesita hardware caro ni un producto gestionado de alta disponibilidad. Para una aplicación web típica, dos servidores, una dirección IP que se puede mover, una réplica standby de PostgreSQL y un health check bien pensado cubren los fallos que de verdad ocurren: un host caído, un disco roto, un kernel panic. Esta guía explica el diseño, el orden de los pasos y las dos trampas que convierten un failover barato en un problema de datos.
 
-Mucha gente cree que la alta disponibilidad es cara. Se imaginan hardware dedicado, contratos corporativos caros y un equipo entero vigilándolo todo. La realidad es más amable: con la arquitectura adecuada y un proveedor como Hetzner, consigues uptime de nivel empresarial por una fracción del precio.
+## Qué debe hacer un failover
 
-En GEMBA IT, toda nuestra infraestructura — incluido GembaPay — corre en servidores Hetzner en Alemania. Así es como logramos un failover sólido y automático sin pagar precios de empresa.
+El failover no evita los fallos. Acorta el tiempo entre "se rompió" y "vuelve a funcionar". Un montaje económico tiene tres capas:
 
-## Qué significa "failover" en la práctica
+| Capa | Componente | De qué protege |
+|---|---|---|
+| Red | una IP flotante (una dirección que mueves entre servidores por API) | la desaparición del servidor principal |
+| Aplicación | dos servidores de aplicación idénticos, uno activo y otro en espera | fallo del host o del sistema operativo |
+| Datos | replicación streaming de PostgreSQL hacia un hot standby | la pérdida de la base de datos principal |
 
-Cuando un componente falla, queremos que otro sano ocupe su lugar de inmediato. Eso es el **failover**: el cambio del componente roto a uno de respaldo que sí funciona, ya sea de forma automática o manual. Se aplica en cada capa: servidor, base de datos, red y aplicación.
+Muchos proveedores de hosting ofrecen una IP flotante o de failover con API. Hetzner Cloud, por ejemplo, documenta una acción `assign` que mueve la dirección a otro servidor en segundos, sin cambios de DNS. Los clientes siguen usando la misma IP y simplemente se reconectan.
 
-El objetivo no es evitar todos los fallos — eso es imposible. Los fallos van a pasar. El objetivo es acortar el tiempo entre el momento en que algo se rompe y el momento en que el sistema se recupera, tanto que la mayoría de los usuarios ni se enteren.
+## Failover de servidores paso a paso
 
-## El stack de infraestructura
+El orden importa más que las herramientas. Un cambio seguro se ve así:
 
-Nuestra configuración se apoya en tres capas de redundancia:
+1. **Detectar.** Un health check en el standby llama al endpoint de salud del servidor principal cada pocos segundos. Un fallo aislado es ruido. Exige varios seguidos y, si puedes, comprueba desde más de un sitio.
+2. **Aislar (fencing).** Asegúrate de que el antiguo primario no puede aceptar escrituras. Detén su aplicación y su base de datos, o sácalo de la red. Es el paso que la mayoría de los scripts se salta.
+3. **Promover la base de datos.** Convierte el standby en primario con `pg_ctl promote` o `SELECT pg_promote();`.
+4. **Mover la IP.** Llama a la API del proveedor para asignar la IP flotante al standby. La dirección también debe estar configurada en la interfaz de red del standby, o el tráfico llega y no va a ningún sitio.
+5. **Verificar y avisar.** Lanza una petición real por la dirección pública y avisa a una persona. Un failover automático nunca debe ser silencioso.
 
-1. **Dos servidores de aplicación** en configuración active-passive detrás de una **floating IP**
-2. **Replicación streaming de PostgreSQL** con un hot standby
-3. **Health checks automatizados** que disparan la reasignación de IP
+La configuración completa de la replicación del paso 3 está en nuestra guía de [replicación PostgreSQL](/es/blog/postgresql-streaming-replication-high-availability).
 
-Todo corre en Hetzner Cloud y servidores dedicados de Hetzner. Para la mayoría de las cargas de trabajo, dos instancias CX32 absorben de sobra un fallo del primario.
+![Ilustración isométrica abstracta de un haz de IP flotante que pasa de un servidor primario apagado a un servidor standby encendido](/images/blog/building-failover-infrastructure-on-a-budget/mid.webp)
 
-### Por qué Hetzner
+## Trampa uno: split brain
 
-Hetzner ofrece buenos precios, buena red y — lo más importante para nosotros — una floating IP que se controla por API. Una **floating IP** es una dirección IP que es tuya y que puedes mover de un servidor a otro vía API en menos de un segundo. Ese es el corazón de nuestro failover: cuando el primario cae, un script mueve la floating IP al standby, y el tráfico se va con ella.
+El fallo más peligroso no es un servidor muerto. Es un servidor vivo pero inalcanzable desde el standby. El check falla, el standby se promueve solo y ahora dos bases de datos aceptan escrituras. Cuando la red se recupera, tienes dos historias divergentes y ninguna forma automática de unirlas.
 
-## Failover a nivel de servidor
+La respuesta es el aislamiento: detén o desconecta el antiguo primario antes de promover y confirma el fallo desde un segundo punto. Si no puedes aislar de forma fiable, un botón manual de "promote" con alerta es más seguro que un cambio automático. Mejor perder minutos que perder la consistencia.
 
-Los servidores primario y standby ejecutan el mismo stack de aplicación. Los mantenemos sincronizados con **Ansible**, una herramienta que aplica la misma configuración a varias máquinas a la vez. Cualquier cambio que hagas en el primario se aplica solo también al standby.
+## Trampa dos: replicación síncrona que bloquea las escrituras
 
-En el standby corre un script ligero de health check, cada 30 segundos. Comprueba si el primario sigue vivo: intenta una conexión TCP y consulta un endpoint HTTP de salud. Si ambas cosas fallan en dos comprobaciones seguidas, el script llama a la API de Hetzner para mover la floating IP:
+La replicación síncrona parece la opción segura: cada commit espera a que el standby lo confirme. Pero si el standby cae, los commits del primario también esperan y la aplicación deja de escribir aunque el primario esté sano. O usas replicación asíncrona y aceptas una pequeña ventana de posible pérdida de datos, o usas la síncrona con un plan para cuando el standby no esté disponible. Decídelo a propósito y déjalo por escrito.
 
-```bash
-#!/bin/bash
-FLOATING_IP_ID="tu-floating-ip-id"
-STANDBY_SERVER_ID="tu-standby-server-id"
-HETZNER_TOKEN="tu-api-token"
+## La aplicación tiene que sobrevivir al cambio
 
-curl -s -X POST \
-  -H "Authorization: Bearer $HETZNER_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d "{\"server\": $STANDBY_SERVER_ID}" \
-  "https://api.hetzner.cloud/v1/floating_ips/$FLOATING_IP_ID/actions/assign"
-```
+El failover de infraestructura dura segundos y la aplicación debe atravesarlos:
 
-Todo el cambio, sin tocar el DNS, tarda menos de tres segundos. Las aplicaciones conectadas a la floating IP se reconectan solas.
+- **Reintenta las conexiones** unas cuantas veces con una pausa corta en lugar de caerte al primer error.
+- **Gestiona los errores de conexiones inactivas** en el pool de la base de datos, para que una promoción no mate el proceso. Los ajustes del pool se explican en nuestro artículo sobre el [pool de conexiones node-postgres agotado](/es/blog/node-postgres-connection-pool-exhaustion).
+- **Mantén los servidores de aplicación sin estado.** Las sesiones viven en la base de datos o en un almacén compartido, así que cambiar de servidor no desconecta a nadie.
 
-## Failover de base de datos con PostgreSQL
+## Qué no cubre
 
-La base de datos usa **replicación streaming de PostgreSQL** en modo síncrono. El primario transmite los registros WAL al standby en tiempo real — es decir, cada cambio se copia al instante. Cuando el primario falla, promovemos el standby:
+Dos servidores en un mismo centro de datos no sobreviven a la pérdida de ese centro, y la replicación no sustituye a las copias de seguridad: copia un `DELETE` erróneo al standby en milisegundos. Guarda copias externas probadas y monitoriza el retraso de replicación, porque un standby que va horas por detrás no es un standby.
 
-```bash
-sudo -u postgres pg_ctl promote -D /var/lib/postgresql/16/main
-```
+## Qué hacer mañana
 
-La configuración completa de la replicación la explicamos en nuestro [artículo sobre replicación streaming de PostgreSQL](/blog/postgresql-streaming-replication-high-availability). Aquí, centrándonos en la capa de failover: el script de health check hace la promoción de forma automática antes de mover la floating IP. La aplicación ve un corte breve, se reconecta a la misma IP y sigue escribiendo, ahora en el nuevo primario.
+1. Escribe tu procedimiento de failover en cinco pasos: detectar, aislar, promover, mover la IP, verificar.
+2. Comprueba si tu replicación es síncrona o asíncrona y decide qué pasa si el standby cae.
+3. Añade una alerta sobre el retraso de replicación y sobre cada failover automático.
+4. Haz un failover planificado en un día tranquilo y mide el tiempo.
+5. Prueba una restauración desde copia de seguridad, por separado del failover.
 
-### Monitorización del retraso de replicación
+Montamos servidores endurecidos, bases de datos standby y alertas en nuestro servicio de [servidores Linux y DevOps](/es/pricing/linux-devops), con alertas de retraso y salud de nuestros [sistemas de monitorización](/es/pricing/monitoring).
 
-El standby solo sirve como respaldo si de verdad va al día con el primario. Por eso vigilamos `pg_stat_replication.replay_lag` con Prometheus y saltamos una alerta si el retraso pasa de cinco segundos. En la práctica, en la red privada de Hetzner, el retraso de replicación síncrona se queda por debajo de 10ms.
+## Preguntas frecuentes
 
-## Resiliencia a nivel de aplicación
+### ¿Es siempre mejor el failover automático que el manual?
 
-El failover de infraestructura se ocupa de los fallos de hardware y del sistema operativo. Pero la propia aplicación tiene que sobrevivir al breve instante en que se reconecta. Estas son algunas cosas que hacemos:
+No. Sin un aislamiento fiable, el failover automático puede provocar split brain. Un cambio manual con una alerta rápida suele ser el primer paso más seguro.
 
-- **Lógica de reintentos** en las conexiones a la base de datos — tres reintentos con 500ms de espera cubren la mayoría de los casos
-- **Connection pooling** con PgBouncer, que retiene las conexiones de cliente mientras se promueve el standby
-- **Servidores de aplicación sin estado** — los datos de sesión viven en la base de datos, no en memoria, así que cambiar de primario no echa a los usuarios activos
+### ¿La replicación sustituye a las copias de seguridad?
 
-## Cuánto cuesta
+No. La replicación copia los errores al instante. Guarda copias fuera del servidor y prueba las restauraciones con regularidad.
 
-Como referencia, nuestra configuración de producción corre en:
-- 2× Hetzner CX32 (4 vCPU, 8GB RAM) — €20/mes cada uno
-- 1× Floating IP — €3,81/mes
-- Red privada — gratuito
-- Copias de seguridad — €4/mes por servidor
+### ¿Necesito cambios de DNS para el failover?
 
-Total: menos de €50/mes para una arquitectura que gestiona los fallos del primario sola, en segundos. Una configuración HA gestionada comparable de un proveedor cloud grande empieza en varios cientos de euros al mes.
-
-## Qué cubre y qué no
-
-Esta configuración resuelve los fallos más comunes: caídas de servidor, fallos de hardware y problemas a nivel de sistema operativo. No reemplaza un plan completo de disaster recovery. Si los dos servidores están en el mismo datacenter de Hetzner y ese datacenter se cae entero, mover la floating IP no te va a salvar.
-
-Para la mayoría de los negocios, ese riesgo — HA en un solo datacenter — es perfectamente aceptable. Si tu carga de trabajo necesita redundancia geográfica, añadimos un cold standby en una segunda región. Pero esa ya es una decisión de arquitectura aparte, con otro compromiso de coste.
-
-## Conclusiones clave
-
-El uptime de empresa no exige un gasto de empresa. Una floating IP, un servidor standby, replicación PostgreSQL y un script de health check de 50 líneas cubren los fallos que ocurren con más frecuencia.
-
-En GEMBA IT, esta arquitectura nos ha dado más del 99,9% de uptime en nuestras cargas de producción. La inversión está en el diseño, no en la factura.
-
----
-
-*¿Construyendo infraestructura que necesita mantenerse activa? [Contacta con GEMBA IT](https://gembait.com/contact) — diseñamos y gestionamos sistemas de alta disponibilidad para negocios que no pueden permitirse el tiempo de inactividad.*
+No con una IP flotante. La dirección se mueve entre servidores por API, así que los clientes mantienen la misma IP y solo se reconectan.

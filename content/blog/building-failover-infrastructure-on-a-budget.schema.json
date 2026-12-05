@@ -1,0 +1,58 @@
+{
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Linux Server Failover on a Budget: Floating IP and Standby",
+    "description": "Linux server failover with two servers, a floating IP and a PostgreSQL standby: the safe order of steps, split brain and the sync replication trap.",
+    "image": "https://gembait.com/images/blog/building-failover-infrastructure-on-a-budget/hero.webp",
+    "datePublished": "2026-04-15",
+    "dateModified": "2026-12-05",
+    "author": {
+      "@type": "Organization",
+      "name": "GEMBA IT team",
+      "url": "https://gembait.com/en/about"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://gembait.com/#organization",
+      "name": "GEMBA IT",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gembait.com/apple-touch-icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://gembait.com/en/blog/building-failover-infrastructure-on-a-budget",
+    "keywords": "linux server failover, floating IP, split brain, postgresql promote",
+    "inLanguage": "en"
+  },
+  "faqSchema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is automatic failover always better than manual?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Without reliable fencing, automatic failover can cause split brain, where two databases accept writes. A manual switch with a fast alert is often the safer first step."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does replication replace backups?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Replication copies mistakes such as a bad DELETE to the standby instantly. Keep off-site backups and test restores regularly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need DNS changes for failover?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not with a floating IP. The address moves between servers by API, so clients keep the same IP and only reconnect."
+        }
+      }
+    ]
+  }
+}

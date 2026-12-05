@@ -1183,7 +1183,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-fetch-err-stream-premature-close"/>
-    <lastmod>2026-07-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1193,7 +1193,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-fetch-err-stream-premature-close"/>
-    <lastmod>2026-07-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1203,7 +1203,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-fetch-err-stream-premature-close"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-fetch-err-stream-premature-close"/>
-    <lastmod>2026-07-13</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1240,10 +1240,32 @@
   <url>
     <loc>https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-connection-pool-exhaustion"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
-    <lastmod>2026-06-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://gembait.com/bg/blog/node-postgres-connection-pool-exhaustion</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://gembait.com/es/blog/node-postgres-connection-pool-exhaustion</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-connection-pool-exhaustion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-connection-pool-exhaustion"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://gembait.com/en/blog/stripe-idempotency-key-breaks-after-login</loc>
@@ -1299,7 +1321,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-pool-begin-transaction-race"/>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1309,7 +1331,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-pool-begin-transaction-race"/>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1319,7 +1341,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/node-postgres-pool-begin-transaction-race"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/node-postgres-pool-begin-transaction-race"/>
-    <lastmod>2026-04-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1389,7 +1411,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/building-failover-infrastructure-on-a-budget"/>
-    <lastmod>2026-04-15</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1399,7 +1421,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/building-failover-infrastructure-on-a-budget"/>
-    <lastmod>2026-04-15</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1409,7 +1431,7 @@
     <xhtml:link rel="alternate" hreflang="bg" href="https://gembait.com/bg/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://gembait.com/es/blog/building-failover-infrastructure-on-a-budget"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gembait.com/en/blog/building-failover-infrastructure-on-a-budget"/>
-    <lastmod>2026-04-15</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

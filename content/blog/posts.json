@@ -224,7 +224,7 @@
   {
     "slug": "node-fetch-err-stream-premature-close",
     "date": "2026-07-13",
-    "lastUpdated": "2026-07-13",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
@@ -232,8 +232,7 @@
       "node-fetch",
       "keep-alive",
       "http-agent",
-      "security-release",
-      "googleapis"
+      "security-release"
     ],
     "image": "/images/blog/node-fetch-err-stream-premature-close/hero.webp",
     "hero": "/images/blog/node-fetch-err-stream-premature-close/hero.webp",
@@ -242,21 +241,33 @@
     "midImageRetina": "/images/blog/node-fetch-err-stream-premature-close/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Fixing ERR_STREAM_PREMATURE_CLOSE in node-fetch",
-      "bg": "Как да поправите ERR_STREAM_PREMATURE_CLOSE в node-fetch",
-      "es": "Cómo arreglar ERR_STREAM_PREMATURE_CLOSE en node-fetch"
+      "en": "ERR_STREAM_PREMATURE_CLOSE in node-fetch: Cause and Fix",
+      "bg": "ERR_STREAM_PREMATURE_CLOSE в node-fetch: причина и поправка",
+      "es": "ERR_STREAM_PREMATURE_CLOSE en node-fetch: causa y solución"
     },
     "excerpt": {
-      "en": "Node's June 2026 security release made node-fetch throw ERR_STREAM_PREMATURE_CLOSE on keep-alive sockets. Here is the hidden trap and the fix.",
-      "bg": "Юнският security release на Node за 2026 г. накара node-fetch да хвърля ERR_STREAM_PREMATURE_CLOSE по keep-alive сокети. Ето го скрития капан и поправката.",
-      "es": "El security release de Node de junio de 2026 hizo que node-fetch lanzara ERR_STREAM_PREMATURE_CLOSE en sockets keep-alive. Aquí la trampa oculta y la solución."
+      "en": "ERR_STREAM_PREMATURE_CLOSE after a Node.js upgrade: a security fix tripped a node-fetch@2 keep-alive heuristic. Affected versions and the fix.",
+      "bg": "ERR_STREAM_PREMATURE_CLOSE в node-fetch след обновяване на Node.js: кръпка за сигурност задейства стара евристика. Засегнати версии и поправка.",
+      "es": "ERR_STREAM_PREMATURE_CLOSE en node-fetch tras actualizar Node.js: un parche de seguridad activó una vieja heurística. Versiones y solución."
     },
-    "word_count": 2280,
+    "word_count": 894,
     "source_url": "https://github.com/nodejs/node/issues/63989",
     "source_type": "github_issue",
     "source_date": "2026-06-18",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a data stream cut short, the ERR_STREAM_PREMATURE_CLOSE false alarm in a connection pipeline",
+      "bg": "Абстрактна изометрична илюстрация на прекъснат поток от данни, фалшивата тревога ERR_STREAM_PREMATURE_CLOSE в node-fetch",
+      "es": "Ilustración isométrica abstracta de un flujo de datos cortado, la falsa alarma ERR_STREAM_PREMATURE_CLOSE en node-fetch"
+    },
+    "kw": {
+      "en": "ERR_STREAM_PREMATURE_CLOSE",
+      "bg": "ERR_STREAM_PREMATURE_CLOSE в node-fetch",
+      "es": "ERR_STREAM_PREMATURE_CLOSE en node-fetch"
+    },
+    "page": "/pricing/backend-apis",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "permitiv-permit-to-work-software",
@@ -298,16 +309,15 @@
   {
     "slug": "node-postgres-connection-pool-exhaustion",
     "date": "2026-06-22",
-    "lastUpdated": "2026-06-22",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
       "node-js",
       "postgresql",
-      "connection-pool",
       "node-postgres",
-      "pgbouncer",
-      "scaling"
+      "connection-pool",
+      "pgbouncer"
     ],
     "image": "/images/blog/node-postgres-connection-pool-exhaustion/hero.webp",
     "hero": "/images/blog/node-postgres-connection-pool-exhaustion/hero.webp",
@@ -316,17 +326,33 @@
     "midImageRetina": "/images/blog/node-postgres-connection-pool-exhaustion/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why Your Postgres Pool Runs Out"
+      "en": "Node pg Pool Exhaustion: Sizing, Leaks and Timeouts",
+      "bg": "Изчерпан node-postgres pool: размер, течове и таймаути",
+      "es": "Pool de conexiones node-postgres agotado: tamaño, fugas y timeouts"
     },
     "excerpt": {
-      "en": "Everyone says add a connection pool to protect Postgres. The default node-postgres pool, multiplied across your instances, is what takes Postgres down. Here is the whole class of failures and the fixes."
+      "en": "Why a node pg pool runs out: the per-instance math, the leaked client, the timeout that defaults to forever. A checklist to fix it before peak traffic.",
+      "bg": "Защо node-postgres pool свършва: сметката по инстанции, изгубеният клиент и таймаутът „вечно“. Чеклист за поправка преди пиковия трафик.",
+      "es": "Por qué se agota el pool de conexiones node-postgres: la cuenta por instancia, la fuga de clientes y el timeout infinito. Checklist para el pico."
     },
-    "word_count": 2650,
+    "word_count": 951,
     "source_url": "https://node-postgres.com/features/pooling",
     "source_type": "industry_publication",
     "source_date": "2026-06-10",
-    "emotional_hook": "everyone_says_a",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a node pg pool with connection channels draining away, deep blue and violet",
+      "bg": "Абстрактна изометрична илюстрация на node-postgres pool, чиито канали за връзки се изпразват, в синьо и виолетово",
+      "es": "Ilustración isométrica abstracta de un pool de conexiones node-postgres que se vacía, en azul y violeta"
+    },
+    "kw": {
+      "en": "node pg pool",
+      "bg": "node-postgres pool",
+      "es": "pool de conexiones node-postgres"
+    },
+    "page": "/pricing/backend-apis",
+    "method": "2026-12",
+    "rewritten": "2026-12-05"
   },
   {
     "slug": "stripe-idempotency-key-breaks-after-login",
@@ -519,7 +545,7 @@
   {
     "slug": "node-postgres-pool-begin-transaction-race",
     "date": "2026-04-27",
-    "lastUpdated": "2026-04-27",
+    "lastUpdated": "2026-12-05",
     "author": "GEMBA IT team",
     "cluster": "backend-infrastructure",
     "tags": [
@@ -527,7 +553,6 @@
       "postgresql",
       "node-postgres",
       "transactions",
-      "race-conditions",
       "connection-pool"
     ],
     "image": "/images/blog/node-postgres-pool-begin-transaction-race/hero.webp",
@@ -535,21 +560,35 @@
     "heroRetina": "/images/blog/node-postgres-pool-begin-transaction-race/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why pool.query('BEGIN') Corrupts Your Data",
-      "bg": "Защо pool.query('BEGIN') поврежда данните ви",
-      "es": "Por qué pool.query('BEGIN') corrompe tus datos"
+      "en": "Node-postgres Transaction Bug: Why pool.query('BEGIN') Fails",
+      "bg": "Транзакции с node-postgres: защо pool.query('BEGIN') чупи данните",
+      "es": "Transacciones node-postgres: por qué pool.query('BEGIN') falla"
     },
     "excerpt": {
-      "en": "A pool.query('BEGIN') / pool.query('COMMIT') transaction passes every test and silently spreads across two clients in production. Here is the race, and the one-pattern fix the node-postgres docs hide in a single sentence.",
-      "bg": "Транзакция с pool.query('BEGIN') / pool.query('COMMIT') минава всеки тест и тихо се разпростира между два клиента в production. Ето я race condition-а и едноредовия fix, който документацията на node-postgres крие в едно изречение.",
-      "es": "Una transacción pool.query('BEGIN') / pool.query('COMMIT') pasa todos los tests y se propaga silenciosamente entre dos clientes en producción. Aquí está la race condition y la solución de una línea que la documentación de node-postgres esconde en una sola frase."
+      "en": "A node-postgres transaction built with pool.query('BEGIN') splits across connections under load. Why it passes tests and the one safe pattern.",
+      "bg": "Транзакции с node-postgres през pool.query('BEGIN') се разцепват на няколко връзки при натоварване. Защо минават тестовете и безопасният шаблон.",
+      "es": "Las transacciones node-postgres con pool.query('BEGIN') se dividen entre conexiones bajo carga. Por qué pasan los tests y el único patrón seguro."
     },
-    "word_count": 2278,
+    "word_count": 910,
     "source_url": "https://github.com/brianc/node-postgres/issues/35",
     "source_type": "github_issue",
     "source_date": "2026-04-15",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a node-postgres transaction breaking apart across separate connection paths",
+      "bg": "Абстрактна изометрична илюстрация на транзакции с node-postgres, разпаднали се по отделни пътища на връзки",
+      "es": "Ilustración isométrica abstracta de transacciones node-postgres que se separan en distintos caminos de conexión"
+    },
+    "kw": {
+      "en": "node-postgres transaction",
+      "bg": "транзакции с node-postgres",
+      "es": "transacciones node-postgres"
+    },
+    "page": "/pricing/backend-apis",
+    "method": "2026-12",
+    "rewritten": "2026-12-05",
+    "midImage": "/images/blog/node-postgres-pool-begin-transaction-race/mid.webp",
+    "midImageRetina": "/images/blog/node-postgres-pool-begin-transaction-race/mid@2x.webp"
   },
   {
     "slug": "stripe-webhook-idempotency-race-condition",
@@ -624,26 +663,46 @@
   {
     "slug": "building-failover-infrastructure-on-a-budget",
     "date": "2026-04-15",
-    "author": "Slavcho Ivanov",
+    "author": "GEMBA IT team",
     "tags": [
       "devops",
-      "infrastructure",
-      "hetzner"
+      "linux",
+      "high-availability",
+      "postgresql",
+      "failover"
     ],
     "image": null,
     "title": {
-      "en": "Building Failover Infrastructure on a Budget",
-      "bg": "Изграждане на failover инфраструктура с нисък бюджет",
-      "es": "Construyendo infraestructura failover con bajo presupuesto"
+      "en": "Linux Server Failover on a Budget: Floating IP and Standby",
+      "bg": "Failover на сървъри с малък бюджет: floating IP и standby",
+      "es": "Failover de servidores con poco presupuesto: IP flotante y standby"
     },
     "excerpt": {
-      "en": "How we achieve enterprise-grade uptime with Hetzner servers, PostgreSQL streaming replication, and smart architecture decisions.",
-      "bg": "Как постигаме корпоративен uptime с Hetzner сървъри, PostgreSQL стрийминг репликация и умни архитектурни решения.",
-      "es": "Cómo logramos uptime empresarial con servidores Hetzner, replicación streaming de PostgreSQL y decisiones arquitectónicas inteligentes."
+      "en": "Linux server failover with two servers, a floating IP and a PostgreSQL standby: the safe order of steps, split brain and the sync replication trap.",
+      "bg": "Failover на сървъри с два сървъра, floating IP и PostgreSQL standby: безопасният ред на стъпките, split brain и капанът на синхронната репликация.",
+      "es": "Failover de servidores con dos máquinas, IP flotante y standby PostgreSQL: el orden seguro de pasos, el split brain y la trampa de la replicación síncrona."
     },
     "hero": "/images/blog/building-failover-infrastructure-on-a-budget/hero.webp",
     "heroRetina": "/images/blog/building-failover-infrastructure-on-a-budget/hero@2x.webp",
-    "hero_status": "generated"
+    "hero_status": "generated",
+    "lastUpdated": "2026-12-05",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of linux server failover, traffic switching from a primary server to a standby",
+      "bg": "Абстрактна изометрична илюстрация на failover на сървъри, при който трафикът минава от основния към резервния сървър",
+      "es": "Ilustración isométrica abstracta del failover de servidores, con el tráfico pasando del servidor principal al standby"
+    },
+    "kw": {
+      "en": "linux server failover",
+      "bg": "failover на сървъри",
+      "es": "failover de servidores"
+    },
+    "page": "/pricing/linux-devops",
+    "method": "2026-12",
+    "rewritten": "2026-12-05",
+    "midImage": "/images/blog/building-failover-infrastructure-on-a-budget/mid.webp",
+    "midImageRetina": "/images/blog/building-failover-infrastructure-on-a-budget/mid@2x.webp",
+    "word_count": 899,
+    "first_hand_story_used": false
   },
   {
     "slug": "postgresql-streaming-replication-high-availability",
