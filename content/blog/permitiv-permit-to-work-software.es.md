@@ -8,9 +8,7 @@ La página de presentación está en [permitiv.com](https://permitiv.com), y hay
 
 ## El problema con el que no dejábamos de tropezar
 
-GEMBA IT tiene una empresa hermana, Gemba Industrial, que envía cuadrillas especializadas a refinerías y plantas petroquímicas: cambios de catalizador, paradas de planta, trabajo en espacios confinados. El tipo de trabajo en el que un error no es un ticket de soporte.
-
-Y esto es lo que nuestra propia gente ve en casi cualquier obra, en 2026: el sistema de seguridad que gobierna ese trabajo sigue funcionando sobre **papel**.
+Esto es lo que nuestra propia gente ve en casi cualquier obra, en 2026: el sistema de seguridad que gobierna el trabajo de alto riesgo sigue funcionando sobre **papel**.
 
 Un permiso de trabajo —el documento que dice *esta cuadrilla puede hacer este trabajo, en este lugar, con estas precauciones*— se rellena a mano en una ventanilla al empezar el turno. Una entrada en espacio confinado necesita firmas de tres roles distintos, así que alguien recorre la planta recogiéndolas. Los resultados de las mediciones de gases se copian de la pantalla del equipo a un formulario. Cuando llega el auditor, la evidencia es una pared de archivadores; y cuando algo sale mal, los investigadores reconstruyen la cronología a partir de caligrafías.
 

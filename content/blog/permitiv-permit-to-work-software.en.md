@@ -30,9 +30,7 @@ The landing page is up at [permitiv.com](https://permitiv.com), and there's a st
 
 ## The problem we kept walking into
 
-GEMBA IT has a sister company, Gemba Industrial, that sends specialist crews into refineries and petrochemical plants — catalyst changeouts, turnarounds, confined-space work. The kind of jobs where a mistake isn't a bug ticket.
-
-And here's what our own people see on almost every site, in 2026: the safety system that governs that work still runs on **paper**.
+Here's what our own people see on almost every site, in 2026: the safety system that governs high-risk work still runs on **paper**.
 
 A permit-to-work — the document that says *this crew may do this job, in this place, under these precautions* — gets filled in by hand at a shift-start window. A confined-space entry needs signatures from three different roles, so someone walks the plant collecting them. Gas test results are copied from a meter's screen onto a form. When the auditor comes, the evidence is a wall of binders — and when something goes wrong, investigators reconstruct the timeline from handwriting.
 
