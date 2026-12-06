@@ -2,7 +2,7 @@
   {
     "slug": "ccipsend-success-is-not-a-receipt",
     "date": "2026-11-09",
-    "lastUpdated": "2026-11-09",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
@@ -10,8 +10,7 @@
       "chainlink-ccip",
       "cross-chain",
       "erc-4626",
-      "vaults",
-      "testing"
+      "smart-contract-audit"
     ],
     "image": "/images/blog/ccipsend-success-is-not-a-receipt/hero.webp",
     "hero": "/images/blog/ccipsend-success-is-not-a-receipt/hero.webp",
@@ -20,21 +19,31 @@
     "midImageRetina": "/images/blog/ccipsend-success-is-not-a-receipt/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "ccipSend Success Is Not a Receipt",
-      "bg": "Успешен ccipSend не е разписка",
-      "es": "Un ccipSend exitoso no es un recibo"
+      "en": "Chainlink CCIP Receiver: Why ccipSend Success Is Not a Receipt",
+      "bg": "CCIP receiver в Chainlink: успешният ccipSend не е разписка",
+      "es": "Receptor de Chainlink CCIP: un ccipSend exitoso no es un recibo"
     },
     "excerpt": {
-      "en": "A successful ccipSend only proves the message left. A cross-chain vault review found three bugs where every call succeeded and the books were still wrong.",
-      "bg": "Успешният ccipSend доказва само, че съобщението е тръгнало. Преглед на cross-chain vault откри три бъга, при които всяко извикване минава, а сметките пак са грешни.",
-      "es": "Un ccipSend exitoso solo prueba que el mensaje salió. Una revisión de un vault cross-chain halló tres bugs donde cada llamada tuvo éxito y los libros seguían mal."
+      "en": "A Chainlink CCIP receiver must account from what arrived, not what was sent. Fees, rounding, failed messages and replays: three rules and a test plan.",
+      "bg": "Успешният ccipSend доказва само, че съобщението е тръгнало. CCIP receiver в Chainlink трябва да отчита пристигналото. Три правила и тест.",
+      "es": "Un receptor de Chainlink CCIP debe contabilizar lo que llegó, no lo enviado: comisiones, decimales, reverts y reintentos. Tres reglas y una checklist."
     },
-    "word_count": 1883,
-    "source_url": "https://www.reddit.com/r/solidity/comments/1xh32ob/a_successful_ccipsend_doesnt_mean_the_money/",
-    "source_type": "reddit",
-    "source_date": "2026-10-27",
-    "emotional_hook": "assumed_vs_reality",
-    "first_hand_story_used": false
+    "word_count": 862,
+    "source_url": "https://docs.chain.link/ccip/concepts/manual-execution",
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of parcels crossing between two chains, the delivery a Chainlink CCIP receiver must verify",
+      "bg": "Абстрактна изометрична илюстрация на пратки между две мрежи по мост: какво получава CCIP receiver в Chainlink",
+      "es": "Ilustración isométrica abstracta de paquetes que cruzan un puente entre dos cadenas hacia un receptor de Chainlink CCIP"
+    },
+    "kw": {
+      "en": "chainlink ccip receiver",
+      "bg": "CCIP receiver в Chainlink",
+      "es": "receptor de Chainlink CCIP"
+    },
+    "page": "/pricing/smart-contract-audit",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "stripe-node-hangs-after-retry-timeout",
@@ -232,16 +241,15 @@
   {
     "slug": "viem-parseunits-rounding-bug",
     "date": "2026-07-20",
-    "lastUpdated": "2026-07-20",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
       "viem",
       "parseunits",
       "bigint",
-      "floating-point",
-      "ethereum",
-      "typescript"
+      "typescript",
+      "ethereum"
     ],
     "image": "/images/blog/viem-parseunits-rounding-bug/hero.webp",
     "hero": "/images/blog/viem-parseunits-rounding-bug/hero.webp",
@@ -250,21 +258,31 @@
     "midImageRetina": "/images/blog/viem-parseunits-rounding-bug/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "The Float Hiding in viem's parseUnits",
-      "bg": "Float-ът, скрит в parseUnits на viem",
-      "es": "El float escondido en parseUnits de viem"
+      "en": "viem parseUnits Rounding Bug: Check Your Version and Inputs",
+      "bg": "parseUnits във viem: бъгът в закръглянето и как да го проверите",
+      "es": "Bug de redondeo en parseUnits de viem: revisa versión y entradas"
     },
     "excerpt": {
-      "en": "viem's parseUnits ran long token amounts through an IEEE-754 float before rounding, so some values came back off by one. Here's the trap and the fix.",
-      "bg": "parseUnits на viem прекарваше дълги суми в токени през IEEE-754 float преди закръгляне и някои стойности се връщаха с единица встрани. Ето капана и поправката.",
-      "es": "parseUnits de viem pasaba cantidades largas de tokens por un float IEEE-754 antes de redondear, y algunos valores volvían con un error de uno. Aquí la trampa y el arreglo."
+      "en": "viem parseUnits rounded some long decimal strings the wrong way through a float. Fixed in 2.55.4: how to check, who was exposed, round or reject.",
+      "bg": "parseUnits във viem закръгляше дълги дробни низове през float и грешеше с една единица. Поправката е във viem 2.55.4. Проверка и правила за суми.",
+      "es": "parseUnits de viem redondeaba mal cadenas largas por un paso con Number. Corregido en 2.55.4: cómo comprobarlo y cuándo truncar o rechazar importes."
     },
-    "word_count": 2050,
+    "word_count": 772,
     "source_url": "https://github.com/wevm/viem/issues/4855",
-    "source_type": "github_issue",
-    "source_date": "2026-07-17",
-    "emotional_hook": "assumed_vs_reality",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract illustration of digits flowing through a precision gate, the rounding step inside viem parseUnits",
+      "bg": "Абстрактна изометрична илюстрация на цифри и точност при преобразуване: закръглянето в parseUnits във viem",
+      "es": "Ilustración isométrica abstracta de dígitos y bloques de precisión exacta, la idea detrás de parseUnits de viem"
+    },
+    "kw": {
+      "en": "viem parseUnits",
+      "bg": "parseUnits във viem",
+      "es": "parseUnits de viem"
+    },
+    "page": "/pricing/web3-development",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "node-fetch-err-stream-premature-close",
@@ -463,7 +481,7 @@
   {
     "slug": "hardhat-3-is-esm-only",
     "date": "2026-06-01",
-    "lastUpdated": "2026-06-01",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
@@ -471,7 +489,6 @@
       "hardhat-3",
       "esm",
       "migration",
-      "ethereum",
       "smart-contracts"
     ],
     "image": "/images/blog/hardhat-3-is-esm-only/hero.webp",
@@ -479,48 +496,79 @@
     "heroRetina": "/images/blog/hardhat-3-is-esm-only/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Hardhat 3 Is ESM-Only Now"
+      "en": "Hardhat 3 Migration: ESM, Plugins and Build Profiles",
+      "bg": "Миграция към Hardhat 3: ESM, плъгини и build профили",
+      "es": "Migración a Hardhat 3: ESM, plugins y perfiles de build"
     },
     "excerpt": {
-      "en": "Upgrade to Hardhat 3 and your CommonJS config dies with HHE13. Hardhat 3 is ESM-only — here is the cascade that breaks, and how to migrate cleanly."
+      "en": "A Hardhat 3 migration is a project, not a bump: ESM config, listed plugins, network.create() and build profiles that change bytecode. Steps inside.",
+      "bg": "Миграция към Hardhat 3: проектът трябва да е ESM, плъгините се изброяват, връзките се отварят изрично, а build профилите сменят bytecode-а.",
+      "es": "La migración a Hardhat 3 exige ESM, listar los plugins, conexiones de red explícitas y fijar los perfiles de build. Los pasos en el orden que funciona."
     },
-    "word_count": 2097,
+    "word_count": 827,
     "source_url": "https://hardhat.org/docs/migrate-from-hardhat2",
-    "source_type": "industry_publication",
-    "source_date": "2026-05-20",
-    "emotional_hook": "assumed_vs_reality",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "midImage": "/images/blog/hardhat-3-is-esm-only/mid.webp",
+    "midImageRetina": "/images/blog/hardhat-3-is-esm-only/mid@2x.webp",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of configuration blocks being reshaped into new sockets, a Hardhat 3 migration",
+      "bg": "Абстрактна изометрична илюстрация на модули и конфигурационни форми, които се пренареждат: миграция към Hardhat 3",
+      "es": "Ilustración isométrica abstracta de módulos y piezas de configuración que encajan en una nueva forma, la idea de la migración a Hardhat 3"
+    },
+    "kw": {
+      "en": "hardhat 3 migration",
+      "bg": "миграция към Hardhat 3",
+      "es": "migración a Hardhat 3"
+    },
+    "page": "/pricing/web3-development",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "viem-multicall-eats-revert-reasons",
     "date": "2026-05-25",
-    "lastUpdated": "2026-05-25",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
       "viem",
       "multicall",
       "error-handling",
-      "ethereum",
       "typescript",
-      "wagmi"
+      "ethereum"
     ],
     "image": "/images/blog/viem-multicall-eats-revert-reasons/hero.webp",
     "hero": "/images/blog/viem-multicall-eats-revert-reasons/hero.webp",
     "heroRetina": "/images/blog/viem-multicall-eats-revert-reasons/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why viem Multicall Eats Revert Reasons"
+      "en": "viem Revert Reason Missing? Multicall Batching Hides It",
+      "bg": "Липсва revert reason във viem? Multicall batching го скрива",
+      "es": "¿Falta el revert reason en viem? El batching de multicall lo oculta"
     },
     "excerpt": {
-      "en": "Enable batch.multicall in viem and contract reverts stop telling you why. The revert bytes are still there on the error chain — just never decoded. Here is the trap and the three ways out."
+      "en": "A viem revert reason turns into \"unknown reason\" when client multicall batching is on. Why it happens and three ways to keep readable errors.",
+      "bg": "С multicall batching revert reason във viem става „unknown reason“. Защо се случва и три начина да запазите четимите грешки: simulate, два клиента, decode.",
+      "es": "Con batch.multicall, el revert reason en viem se convierte en \"unknown reason\". Por qué ocurre y tres formas de mantener errores legibles en tu dapp."
     },
-    "word_count": 1950,
+    "word_count": 829,
     "source_url": "https://github.com/wevm/viem/issues/4006",
-    "source_type": "github_issue",
-    "source_date": "2026-05-25",
-    "emotional_hook": "docs_lie",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "midImage": "/images/blog/viem-multicall-eats-revert-reasons/mid.webp",
+    "midImageRetina": "/images/blog/viem-multicall-eats-revert-reasons/mid@2x.webp",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of error data in a branching pipeline, where the viem revert reason gets lost",
+      "bg": "Абстрактна изометрична илюстрация на поток от данни с грешки, който губи подробностите: изчезналият revert reason във viem",
+      "es": "Ilustración isométrica abstracta de un pipeline de datos con errores que pierden detalle, la idea del revert reason en viem"
+    },
+    "kw": {
+      "en": "viem revert reason",
+      "bg": "revert reason във viem",
+      "es": "revert reason en viem"
+    },
+    "page": "/pricing/web3-development",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "postgresql-refresh-publication-sql-injection",
