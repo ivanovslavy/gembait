@@ -15,6 +15,15 @@ marked.setOptions({
   gfm: true,
 });
 
+// The page <h1> is the post title from posts.json. A "# ..." line inside the
+// markdown body would render a second <h1> (bad for SEO/a11y), so any body-level
+// H1 is demoted to H2. Writer rule: bodies start at "##".
+marked.use({
+  walkTokens(token) {
+    if (token.type === 'heading' && token.depth === 1) token.depth = 2;
+  },
+});
+
 
 export default function BlogPost() {
   const { slug, lang } = useParams();

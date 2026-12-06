@@ -186,7 +186,7 @@
   {
     "slug": "solidity-stack-too-deep-spill-bug",
     "date": "2026-07-27",
-    "lastUpdated": "2026-07-27",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
@@ -194,7 +194,6 @@
       "stack-too-deep",
       "via-ir",
       "compiler-bugs",
-      "yul",
       "evm"
     ],
     "image": "/images/blog/solidity-stack-too-deep-spill-bug/hero.webp",
@@ -204,21 +203,31 @@
     "midImageRetina": "/images/blog/solidity-stack-too-deep-spill-bug/mid@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Stack Too Deep's Fix Was Broken",
-      "bg": "Поправката на Stack Too Deep беше счупена",
-      "es": "La cura de Stack Too Deep estaba rota"
+      "en": "Stack Too Deep in Solidity: Why via-ir Was Not a Safe Fix",
+      "bg": "Stack too deep в Solidity: защо via-ir не беше безопасно решение",
+      "es": "Error Stack too deep en Solidity: por qué via-ir no era seguro"
     },
     "excerpt": {
-      "en": "Solidity's via-ir escape hatch for Stack too deep silently corrupted mutually recursive functions for six years. 0.8.36 fixes it — and ships the real cure.",
-      "bg": "Аварийният изход via-ir на Solidity за Stack too deep тихо повреждаше взаимно рекурсивни функции шест години. 0.8.36 го поправя — и доставя истинския лек.",
-      "es": "La salida via-ir de Solidity para Stack too deep corrompió en silencio funciones mutuamente recursivas durante seis años. 0.8.36 lo corrige — y trae la cura real."
+      "en": "Stack too deep in Solidity: the via-ir escape hatch could corrupt mutually recursive functions until 0.8.36. Who was exposed and what to change.",
+      "bg": "Stack too deep в Solidity се заобикаля с via-ir, но механизмът е бил некоректен от 0.7.2 при взаимна рекурсия. Кой е засегнат и какво да промените.",
+      "es": "El error Stack too deep en Solidity se esquivaba con via-ir, pero el mover de memoria falló con recursión mutua hasta la 0.8.36. Quién estuvo expuesto."
     },
-    "word_count": 2244,
+    "word_count": 901,
     "source_url": "https://www.soliditylang.org/blog/2026/07/09/unsound-spill-in-mutual-recursion-bug/",
-    "source_type": "industry_publication",
-    "source_date": "2026-07-09",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of an overloaded compiler stack, the stack too deep error in Solidity",
+      "bg": "Абстрактна изометрична илюстрация на препълнен стек в компилатора: грешката Stack too deep в Solidity",
+      "es": "Ilustración isométrica abstracta de una pila de compilador desbordada, la idea detrás del error Stack too deep en Solidity"
+    },
+    "kw": {
+      "en": "stack too deep solidity",
+      "bg": "Stack too deep в Solidity",
+      "es": "error Stack too deep en Solidity"
+    },
+    "page": "/pricing/web3-development",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "viem-parseunits-rounding-bug",
@@ -565,64 +574,94 @@
   {
     "slug": "why-iscontract-now-lies-about-eoas",
     "date": "2026-05-11",
-    "lastUpdated": "2026-05-11",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
       "solidity",
       "eip-7702",
       "pectra",
-      "openzeppelin",
-      "eoa-detection",
-      "smart-contracts"
+      "account-abstraction",
+      "smart-contract-audit"
     ],
     "image": "/images/blog/why-iscontract-now-lies-about-eoas/hero.webp",
     "hero": "/images/blog/why-iscontract-now-lies-about-eoas/hero.webp",
     "heroRetina": "/images/blog/why-iscontract-now-lies-about-eoas/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Why isContract() Now Lies About EOAs"
+      "en": "Check If an Address Is a Contract in Solidity After EIP-7702",
+      "bg": "Проверка дали адрес е договор в Solidity след EIP-7702",
+      "es": "Comprobar si una dirección es un contrato en Solidity tras EIP-7702"
     },
     "excerpt": {
-      "en": "After EIP-7702, a delegated EOA has 23 bytes of code starting with 0xef0100. Every Solidity contract still using isContract() now lies about humans."
+      "en": "How to check if an address is a contract in Solidity after EIP-7702: code length and tx.origin now mislead. Three states and the checks that hold.",
+      "bg": "Проверка дали адрес е договор в Solidity с code.length вече лъже: след EIP-7702 портфейлите имат код. Три състояния вместо две и какво да смените.",
+      "es": "Cómo comprobar si una dirección es un contrato en Solidity tras EIP-7702: code.length y tx.origin ya fallan. Tres estados y qué revisar en tu código."
     },
-    "word_count": 2889,
-    "source_url": "https://github.com/OpenZeppelin/openzeppelin-contracts/issues/5676",
-    "source_type": "github_issue",
-    "source_date": "2025-05-09",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "word_count": 842,
+    "source_url": "https://eips.ethereum.org/EIPS/eip-7702",
+    "first_hand_story_used": false,
+    "midImage": "/images/blog/why-iscontract-now-lies-about-eoas/mid.webp",
+    "midImageRetina": "/images/blog/why-iscontract-now-lies-about-eoas/mid@2x.webp",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a wallet address pointing to a delegate, why a code check no longer tells if an address is a contract in Solidity",
+      "bg": "Абстрактна изометрична илюстрация на адрес с делегиране към друг код: проверка дали адрес е договор в Solidity",
+      "es": "Ilustración isométrica abstracta de una dirección con delegación hacia otro contrato: comprobar si una dirección es un contrato en Solidity"
+    },
+    "kw": {
+      "en": "check if address is contract solidity",
+      "bg": "проверка дали адрес е договор в Solidity",
+      "es": "comprobar si una dirección es un contrato en Solidity"
+    },
+    "page": "/pricing/smart-contract-audit",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "stop-hand-computing-erc-7201-storage-slots",
     "date": "2026-05-04",
-    "lastUpdated": "2026-05-04",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
       "solidity",
       "erc-7201",
       "upgradeable-contracts",
-      "namespaced-storage",
-      "openzeppelin",
-      "storage-collision"
+      "storage-layout",
+      "openzeppelin"
     ],
     "image": "/images/blog/stop-hand-computing-erc-7201-storage-slots/hero.webp",
     "hero": "/images/blog/stop-hand-computing-erc-7201-storage-slots/hero.webp",
     "heroRetina": "/images/blog/stop-hand-computing-erc-7201-storage-slots/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Stop Hand-Computing ERC-7201 Storage Slots"
+      "en": "ERC-7201 Namespaced Storage: Stop Typing Slots by Hand",
+      "bg": "ERC-7201 namespaced storage: спрете да пишете слотовете на ръка",
+      "es": "Almacenamiento con espacio de nombres ERC-7201 sin slots a mano"
     },
     "excerpt": {
-      "en": "Solidity 0.8.35 added an erc7201 comptime builtin that ends a real footgun: hand-typed namespace slot constants in upgradeable contracts. Here is what was breaking, and the new one-liner that fixes it."
+      "en": "ERC-7201 namespaced storage relied on hand-typed slot hashes. Solidity 0.8.35 computes them at compile time. The pattern and a safe migration.",
+      "bg": "ERC-7201 namespaced storage разчиташе на hex константа, въведена ръчно. Solidity 0.8.35 изчислява слота с erc7201. Новият модел и проверима миграция.",
+      "es": "El almacenamiento con espacio de nombres ERC-7201 dependía de un hash escrito a mano. Solidity 0.8.35 lo calcula con erc7201: patrón y migración."
     },
-    "word_count": 1820,
-    "source_url": "https://forum.soliditylang.org/t/solidity-v0-8-35-is-out/3701",
-    "source_type": "industry_publication",
-    "source_date": "2026-04-29",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "word_count": 874,
+    "source_url": "https://eips.ethereum.org/EIPS/eip-7201",
+    "first_hand_story_used": false,
+    "midImage": "/images/blog/stop-hand-computing-erc-7201-storage-slots/mid.webp",
+    "midImageRetina": "/images/blog/stop-hand-computing-erc-7201-storage-slots/mid@2x.webp",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of separate storage lattices, each with its own slot, the idea of ERC-7201 namespaced storage",
+      "bg": "Абстрактна изометрична илюстрация на storage решетки с отделни области: ERC-7201 namespaced storage",
+      "es": "Ilustración isométrica abstracta de retículas de almacenamiento separadas, la idea del almacenamiento con espacio de nombres ERC-7201"
+    },
+    "kw": {
+      "en": "erc-7201 namespaced storage",
+      "bg": "ERC-7201 namespaced storage",
+      "es": "almacenamiento con espacio de nombres ERC-7201"
+    },
+    "page": "/pricing/smart-contract-audit",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "node-postgres-pool-begin-transaction-race",
@@ -724,37 +763,48 @@
   {
     "slug": "solidity-transient-storage-delete-bug",
     "date": "2026-04-24",
-    "lastUpdated": "2026-04-24",
+    "lastUpdated": "2026-12-06",
     "author": "GEMBA IT team",
     "cluster": "web3-engineering",
     "tags": [
       "solidity",
-      "smart-contracts",
-      "compiler-bugs",
       "transient-storage",
-      "security",
-      "evm"
+      "eip-1153",
+      "via-ir",
+      "compiler-bugs"
     ],
     "image": "/images/blog/solidity-transient-storage-delete-bug/hero.webp",
     "hero": "/images/blog/solidity-transient-storage-delete-bug/hero.webp",
     "heroRetina": "/images/blog/solidity-transient-storage-delete-bug/hero@2x.webp",
     "hero_status": "generated",
     "title": {
-      "en": "Solidity's Transient Storage delete Bug",
-      "bg": "Бъгът delete в transient storage на Solidity",
-      "es": "El bug de delete en transient storage de Solidity"
+      "en": "Solidity Transient Storage: The delete Bug in via-ir",
+      "bg": "Transient storage в Solidity: бъгът с delete при via-ir",
+      "es": "Transient storage en Solidity: el bug de delete con via-ir"
     },
     "excerpt": {
-      "en": "SOL-2026-1 silently swaps sstore for tstore in solc 0.8.28–0.8.33. Here is how the Yul helper cache collision works and how to prove your recompile is safe.",
-      "bg": "SOL-2026-1 тихо подменя sstore с tstore в solc 0.8.28–0.8.33. Ето как работи колизията в кеша на Yul helper-а и как да докажете, че рекомпилираният ви код е безопасен.",
-      "es": "SOL-2026-1 reemplaza silenciosamente sstore por tstore en solc 0.8.28–0.8.33. Aquí está cómo funciona la colisión de caché del helper Yul y cómo demostrar que tu recompilación es segura."
+      "en": "Solidity transient storage bug SOL-2026-1: with via-ir, delete could clear persistent storage instead. Who was exposed and how to check a contract.",
+      "bg": "Transient storage в Solidity: с via-ir на 0.8.28–0.8.33 delete можеше да изчисти постоянното storage. Кой е засегнат, как да проверите и поправката.",
+      "es": "La transient storage en Solidity tenía un bug con via-ir: delete podía borrar almacenamiento persistente (SOL-2026-1). Cómo revisar tus contratos."
     },
-    "word_count": 1950,
-    "source_url": "https://hexens.io/research/solidity-compiler-bug-tstore-poison",
-    "source_type": "industry_publication",
-    "source_date": "2026-02-18",
-    "emotional_hook": "hidden_trap",
-    "first_hand_story_used": false
+    "word_count": 886,
+    "source_url": "https://www.soliditylang.org/blog/2026/02/18/transient-storage-clearing-helper-collision-bug/",
+    "first_hand_story_used": false,
+    "midImage": "/images/blog/solidity-transient-storage-delete-bug/mid.webp",
+    "midImageRetina": "/images/blog/solidity-transient-storage-delete-bug/mid@2x.webp",
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a temporary and a permanent storage cabinet, the two layers of Solidity transient storage",
+      "bg": "Абстрактна изометрична илюстрация на storage шкафове, постоянен и временен: transient storage в Solidity",
+      "es": "Ilustración isométrica abstracta de armarios de almacenamiento temporal y permanente, la idea de la transient storage en Solidity"
+    },
+    "kw": {
+      "en": "solidity transient storage",
+      "bg": "transient storage в Solidity",
+      "es": "transient storage en Solidity"
+    },
+    "page": "/pricing/smart-contract-audit",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
   },
   {
     "slug": "building-failover-infrastructure-on-a-budget",

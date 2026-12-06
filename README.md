@@ -113,7 +113,11 @@ so a new article ships with its card; any failure there emails alerts@ through t
   `lastUpdated` (→ `dateModified` and sitemap `lastmod`; `date` stays the publication date).
   `BlogPost.jsx` takes the hero alt from `heroAlt[lang]`.
 - **Rewritten on 2026-12-05:** the 12 non-Web3 posts (same slugs, now in all three languages).
-  The 8 Web3/Solidity posts are untouched (owner decides).
+- **Rewritten on 2026-12-06 (owner decision):** the 8 Web3/Solidity development posts (same slugs,
+  EN/BG/ES, developer view only, no trading/token prices), linked to `/pricing/web3-development`
+  and `/pricing/smart-contract-audit`. Facts re-checked against the official docs.
+- `BlogPost.jsx` demotes any `#` H1 inside a markdown body to H2, so a page always has exactly
+  one `<h1>` (the title from `posts.json`).
 - **E2E:** `npm run test:e2e` (`scripts/e2e-blog.mjs`, node + fetch against the live site, or
   `E2E_BASE`): 200 on /blog and every post in every language, one H1 (new-method posts), meta
   description, canonical, hreflang + x-default, BlogPosting JSON-LD with the GEMBA IT publisher,
