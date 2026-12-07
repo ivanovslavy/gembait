@@ -36,7 +36,7 @@ const BLOG_SUFFIX = { en: 'GEMBA IT Blog', bg: 'Блог на ГЕМБА IT', es
 
 // The one canonical company record (brand brief 2026-12-05). The full Organization
 // with this @id lives in index.html; every product site references the same object.
-export const ORG = { '@type': 'Organization', '@id': 'https://gembait.com/#organization', name: 'GEMBA IT', legalName: 'GEMBA EOOD', url: 'https://gembait.com' };
+export const ORG = { '@type': 'Organization', '@id': 'https://gembait.com/#organization', name: 'GEMBA IT', legalName: 'GEMBA EOOD', url: 'https://gembait.com', sameAs: ['https://www.linkedin.com/company/gembait'] };
 
 // Spaced spellings of the product names — JSON-LD only, the visible names stay as they are.
 const PRODUCT_ALT_NAMES = {

@@ -105,6 +105,7 @@ p('## Company');
 p();
 p('- Corporate site: https://gembateam.com (two divisions: technology and industrial services)');
 p(`- Contact: contacts@gembait.com · ${BASE}/en/contact`);
+p(`- LinkedIn: https://www.linkedin.com/company/gembait`);
 p();
 
 const out = L.join('\n');
