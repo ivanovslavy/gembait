@@ -106,6 +106,7 @@ p();
 p('- Corporate site: https://gembateam.com (two divisions: technology and industrial services)');
 p(`- Contact: contacts@gembait.com · ${BASE}/en/contact`);
 p(`- LinkedIn: https://www.linkedin.com/company/gembait`);
+p(`- Crunchbase: https://www.crunchbase.com/organization/gemba-it`);
 p();
 
 const out = L.join('\n');
