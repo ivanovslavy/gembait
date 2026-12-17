@@ -63,7 +63,7 @@ fi
 #    no OAuth session). The brief is /opt/blog-agent/briefs/gembait.md; the slot
 #    JSON is handed over as the run's topic line, the brief says how to use it.
 POSTS_BEFORE=$(/usr/bin/node -e 'console.log(require(process.argv[1]).map(p=>p.slug).join(" "))' "$BLOG_DIR/posts.json")
-/usr/bin/node /opt/blog-agent/run.mjs gembait "CALENDAR_SLOT $SLOT"
+/usr/local/bin/blog-writer gembait "CALENDAR_SLOT $SLOT"   # as the unprivileged user blogwriter, not root (17.12.2026)
 echo "$LOG_PREFIX Writer done."
 
 # The writer must have added exactly one new post to posts.json.
