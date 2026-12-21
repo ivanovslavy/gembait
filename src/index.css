@@ -419,6 +419,41 @@
   color: var(--text-tertiary);
 }
 
+.blog-content table {
+  display: block;            /* lets a wide table scroll on a phone instead of breaking the layout */
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.blog-content thead th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.blog-content th,
+.blog-content td {
+  border: 1px solid var(--border-color);
+  padding: 0.6rem 0.8rem;
+  vertical-align: top;
+  min-width: 9rem;
+}
+
+.blog-content tbody tr:nth-child(even) td {
+  background: var(--bg-secondary);
+}
+
+.blog-content td code {
+  white-space: nowrap;
+}
+
 /* ─── Global button interaction ────────────────────── */
 button,
 a.btn-flat,
