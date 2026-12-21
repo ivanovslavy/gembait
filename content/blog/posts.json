@@ -1,5 +1,52 @@
 [
   {
+    "slug": "stripe-integration-checklist",
+    "date": "2026-12-21",
+    "lastUpdated": "2026-12-21",
+    "author": "GEMBA IT team",
+    "cluster": "payment-integrations",
+    "tags": [
+      "stripe",
+      "webhooks",
+      "payments",
+      "saas",
+      "go-live",
+      "checklist"
+    ],
+    "image": "/images/blog/stripe-integration-checklist/hero.webp",
+    "hero": "/images/blog/stripe-integration-checklist/hero.webp",
+    "heroRetina": "/images/blog/stripe-integration-checklist/hero@2x.webp",
+    "midImage": "/images/blog/stripe-integration-checklist/mid.webp",
+    "midImageRetina": "/images/blog/stripe-integration-checklist/mid@2x.webp",
+    "hero_status": "generated",
+    "title": {
+      "en": "Stripe Integration Checklist for a Small SaaS",
+      "bg": "Интеграция на Stripe: чеклист преди пускане за малък SaaS",
+      "es": "Integración de Stripe: checklist para un SaaS pequeño"
+    },
+    "excerpt": {
+      "en": "A Stripe integration checklist for go-live: separate keys, verified idempotent webhooks, refunds, disputes, tax and failed payments, each with a check.",
+      "bg": "Интеграция на Stripe преди пускане: разделени ключове, проверени webhooks, възстановявания, спорове, ДДС и неуспешни плащания — с проверка за всяко.",
+      "es": "Integración de Stripe antes de producción: claves separadas, webhooks verificados, reembolsos, disputas, impuestos y pagos fallidos, con cómo comprobarlo."
+    },
+    "heroAlt": {
+      "en": "Abstract isometric illustration of a payment passing checkpoint gates, the go-live steps of a Stripe integration",
+      "bg": "Абстрактна изометрична илюстрация на плащане, минаващо през контролни точки: стъпките при интеграция на Stripe",
+      "es": "Ilustración isométrica abstracta de un pago que cruza puntos de control: los pasos de una integración de Stripe"
+    },
+    "kw": {
+      "en": "stripe integration",
+      "bg": "интеграция на stripe",
+      "es": "integración de stripe"
+    },
+    "page": "/pricing/payment-integrations",
+    "calendar_slot": "2026-12-21",
+    "method": "2026-12",
+    "word_count": 898,
+    "source_url": "https://docs.stripe.com/get-started/checklist/go-live",
+    "first_hand_story_used": false
+  },
+  {
     "slug": "ccipsend-success-is-not-a-receipt",
     "date": "2026-11-09",
     "lastUpdated": "2026-12-06",

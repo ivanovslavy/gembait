@@ -1,0 +1,58 @@
+{
+  "articleSchema": {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Stripe Integration Checklist for a Small SaaS",
+    "description": "A Stripe integration checklist for go-live: separate keys, verified idempotent webhooks, refunds, disputes, tax and failed payments, each with a check.",
+    "image": "https://gembait.com/images/blog/stripe-integration-checklist/hero.webp",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "author": {
+      "@type": "Organization",
+      "name": "GEMBA IT team",
+      "url": "https://gembait.com/en/about"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://gembait.com/#organization",
+      "name": "GEMBA IT",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://gembait.com/apple-touch-icon.png"
+      }
+    },
+    "mainEntityOfPage": "https://gembait.com/en/blog/stripe-integration-checklist",
+    "keywords": "stripe integration, stripe go-live checklist, stripe webhooks, stripe refunds and disputes",
+    "inLanguage": "en"
+  },
+  "faqSchema": {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I use one webhook endpoint for test and live mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The URL can be the same, but Stripe treats them as separate endpoints with separate signing secrets. Your server must use the right secret per environment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does Stripe retry a failed webhook?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In live mode, up to three days with exponential backoff. Resending an event manually does not stop the automatic retries."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Stripe Tax for a small SaaS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not necessarily. Every invoice needs correct tax; Stripe Tax is one way, your own reviewed rules are another."
+        }
+      }
+    ]
+  }
+}
