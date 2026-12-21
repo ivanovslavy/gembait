@@ -2,8 +2,8 @@ const allProducts = [
   {
     slug: 'gembapay',
     name: 'GembaPay',
-    status: 'developer-preview',
-    statusNote: 'test networks only',
+    status: 'live',
+    statusNote: 'cards, PayPal & Tap to Pay',
     featured: true,
     order: 1,
     category: 'payments',
@@ -16,15 +16,15 @@ const allProducts = [
     networks: [],
     contracts: [],
     metrics: [],
-    tags: ['Stripe', 'PayPal', '51+ currencies'],
+    tags: ['Stripe', 'PayPal', 'Tap to Pay', 'Subscriptions', '70 currencies'],
     partners: [
       { name: 'Stripe', type: 'payment' },
       { name: 'PayPal', type: 'payment' },
-      { name: 'WooCommerce', type: 'ecosystem' },
-      { name: 'OpenZeppelin', type: 'security' }
+      { name: 'WooCommerce', type: 'ecosystem' }
     ],
     certifications: [
-      { label: 'Payment rails', result: 'Card and PayPal payments executed by Stripe and PayPal' }
+      { label: 'Payment rails', result: 'Card and PayPal payments executed by Stripe and PayPal' },
+      { label: 'Merchant verification', result: 'Business register, VIES and sanctions checks via Gemba Verify; ID document and live selfie via Stripe Identity' }
     ],
     caseStudy: { hasWhatWeAre: true, hasSecurity: true, hasArchitecture: true, hasUseCases: true, hasFeatures: true, hasProblem: true, hasSolution: true },
     screenshots: [],

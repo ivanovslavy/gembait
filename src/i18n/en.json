@@ -276,62 +276,71 @@
       "developer-preview": "Developer preview"
     },
     "gembapay": {
-      "tagline": "One API for card and PayPal payments — funds never sit with the platform.",
-      "cardDescription": "A payment gateway that unifies Stripe and PayPal behind a single checkout and API. Merchants keep 99% of every transaction, with automatic fee splits and payouts straight to their own accounts.",
-      "heroIntro": "GembaPay lets merchants price in 51+ currencies and accept card or PayPal payments through one API. Every payment routes directly from customer to merchant — the platform never holds funds. Merchants wake up to money already in their own account.",
+      "tagline": "One API for cards, PayPal and Tap to Pay — money settles straight into the merchant's own account.",
+      "cardDescription": "A payment gateway in front of Stripe and PayPal: one checkout and one API, payment links, subscriptions and Tap to Pay on Android. Funds settle directly into the merchant's own Stripe or PayPal account, and the GembaPay fee of 1% + €0.20 is taken at source.",
+      "heroIntro": "GembaPay lets merchants price in 70 currencies and accept cards (including Apple Pay, Google Pay, Link and Revolut Pay) and PayPal through one API — online, by payment link or QR code, by subscription, or in person with Tap to Pay on Android. Every payment settles directly into the merchant's own Stripe or PayPal account; the platform never holds funds.",
       "problem": {
         "title": "The payments trilemma",
         "body": "Merchants selling across borders usually end up juggling three or four separate gateways, each with its own dashboard, fee structure and settlement schedule. The result is fragmented accounting, slow settlement and a dependency on platforms that can freeze or reverse payments at any time."
       },
       "solution": {
         "title": "One gateway, two rails",
-        "body": "GembaPay sits in front of Stripe and PayPal as a single integration. Card and PayPal payments ride Stripe Connect and PayPal Partner rails with an automated split, so the merchant is paid directly into their own account and the platform never holds a balance."
+        "body": "GembaPay sits in front of Stripe and PayPal as a single integration. Card and PayPal payments ride Stripe Connect and PayPal Commerce Platform, with the platform fee taken at source, so the merchant is paid directly into their own account and the platform never holds a balance."
       },
       "whatWeAre": {
         "title": "What GembaPay is",
         "items": [
-          "A payment router that connects customer cards directly to the merchant's own Stripe or PayPal account.",
-          "An automated 1%/99% split, so the merchant is paid directly and the platform never holds a balance.",
-          "A pricing engine that quotes 51+ currencies in real time and lets customers pay in the currency they already use.",
-          "A merchant dashboard with transaction history, invoice generation, webhooks and Stripe Connect or PayPal Partner onboarding in one place."
+          "A payment router that connects customer cards and PayPal directly to the merchant's own Stripe or PayPal account.",
+          "A platform fee of 1% + €0.20 per payment (1% per subscription cycle), taken at source by Stripe or PayPal — no setup, monthly or withdrawal fees.",
+          "Pricing in 70 currencies: cards are charged in the order currency, PayPal in the order currency where PayPal supports it, otherwise in EUR.",
+          "A merchant dashboard with analytics, API keys, signed webhooks, payment links and QR codes, subscriptions, partner statements and two-factor login.",
+          "Automatic merchant verification through Gemba Verify: business register, VIES VAT number and sanctions checks, plus an ID document and live selfie at Stripe Identity for the legal representative."
         ]
       },
       "whatWeAreNot": {
         "title": "What GembaPay is not",
         "items": [
           "Not a holder of funds — we never take possession of merchant or customer money, not even briefly.",
-          "Not an exchange — we don't convert currencies, we only route payments to the destination the merchant chose.",
+          "Not a crypto exchange or wallet — GembaPay handles card and PayPal payments only.",
           "Not a dispute handler — Stripe and PayPal disputes are handled by Stripe and PayPal.",
-          "Not KYC-free for fiat rails — Stripe Connect and PayPal Partner require the same compliance you'd meet anywhere else."
+          "Not KYC-free — every merchant is verified; until full verification, live payments are limited to €3,000 a month and €100 a day."
         ]
       },
       "features": {
         "title": "Key features",
-        "intro": "Everything a merchant needs to accept card and PayPal payments, with reconciliation that actually adds up at the end of the month.",
+        "intro": "Everything a merchant needs to accept card and PayPal payments online and in person, with reconciliation that adds up at the end of the month.",
         "items": [
           {
             "title": "Unified checkout",
-            "desc": "A single embedded flow offers cards and PayPal. Customers pick the method they use; merchants don't configure a different integration for each."
+            "desc": "One hosted checkout offers cards, Apple Pay, Google Pay, Link, Revolut Pay and PayPal, in English, Bulgarian and Spanish, with light and dark themes."
           },
           {
             "title": "Direct settlement to the merchant",
             "desc": "Payments settle straight into the merchant's own Stripe or PayPal account. No sweeping, no batch settlement, no holding account."
           },
           {
-            "title": "Real-time multi-currency pricing",
-            "desc": "Invoice amounts are quoted in the merchant's display currency and converted at the moment of payment."
+            "title": "Pricing in 70 currencies",
+            "desc": "Merchants set prices in their own currency; amounts are also converted to USD for reporting at the rate of the moment the payment is created."
           },
           {
-            "title": "Stripe Connect + PayPal Commerce",
-            "desc": "Integrations that handle onboarding, split settlement and payouts, so merchants keep their existing card acceptance."
+            "title": "Payment links and QR codes",
+            "desc": "Shareable payment pages with no website needed: single-use, multi-use for donations, or with an open amount, with optional expiry and status tracking."
           },
           {
-            "title": "WooCommerce plugin",
-            "desc": "adds GembaPay as a checkout option in minutes, with configurable payment methods and currency display"
+            "title": "Subscriptions",
+            "desc": "Recurring plans with hosted subscribe links and embeddable buttons. Cards are billed by Stripe Billing; PayPal by GembaPay's own engine, with retries after 1, 3 and 5 days."
           },
           {
-            "title": "Webhooks and invoices",
-            "desc": "Every confirmed payment triggers a signed webhook; invoices can be generated with a customer email, amount and expiry for pay-by-link use."
+            "title": "Tap to Pay on Android",
+            "desc": "Accept contactless cards, Google Pay and Apple Pay in person on an Android phone with NFC (Android 13+) — no card terminal, no monthly fee, the same fee as online."
+          },
+          {
+            "title": "Developer tools",
+            "desc": "REST API, webhooks signed with HMAC-SHA256, separate test and live keys, a Node.js SDK (npm), a PHP SDK (Composer) and a WooCommerce plugin."
+          },
+          {
+            "title": "Partner statements",
+            "desc": "Your own metadata on every payment (e.g. a partner code and commission), with monthly partner statements as CSV and PDF from the dashboard or the API."
           }
         ]
       },
@@ -352,15 +361,19 @@
           },
           {
             "title": "SaaS subscriptions",
-            "desc": "Monthly subscription links issued through the API, with recurring card billing via Stripe and one-off card or PayPal renewals."
+            "desc": "Subscription plans with hosted subscribe links and embeddable buttons; cards are billed by Stripe Billing and PayPal by GembaPay's own engine."
           },
           {
             "title": "Freelancers and agencies",
-            "desc": "International invoices sent in the client's currency, settled to the merchant's own account in one click."
+            "desc": "A payment link or QR code in the client's currency — no website needed — settled to the merchant's own account."
+          },
+          {
+            "title": "Shops and services in person",
+            "desc": "Tap to Pay on an Android phone instead of a rented card terminal, with the same fee as an online card payment."
           },
           {
             "title": "Donations and memberships",
-            "desc": "Non-profits and creator platforms accept multi-currency donations routed straight to their own account, with no platform skim beyond the 1% fee."
+            "desc": "Multi-use links with an open amount route donations straight to the organisation's own account, with no platform cut beyond the 1% + €0.20 fee."
           }
         ]
       },
@@ -370,23 +383,23 @@
         "items": [
           {
             "label": "No platform-held balance",
-            "value": "The platform never takes possession of merchant or customer funds. Stripe Connect and PayPal split the platform fee at the moment of payment."
+            "value": "The platform never takes possession of merchant or customer funds. Stripe and PayPal take the platform fee at the moment of payment."
           },
           {
             "label": "Audit posture",
-            "value": "Static analysis runs in CI on every merge, with findings either fixed or documented before release."
+            "value": "The API, dashboard and checkout go through regular security audits; findings are fixed before release (latest round: December 2026)."
           },
           {
             "label": "Access control",
-            "value": "OpenZeppelin Ownable governs admin functions (fee recipient, paused state); ReentrancyGuard protects all value transfers."
+            "value": "Scoped API keys with separate test and live credentials, two-factor login for the dashboard, rate limiting and abuse protection."
           },
           {
-            "label": "No upgradeability",
-            "value": "Merchant funds settle directly into the merchant's own Stripe or PayPal account. The platform has no balance to freeze, lose or misapply."
+            "label": "Signed webhooks",
+            "value": "Every event is signed with HMAC-SHA256 and a timestamp, so merchants can reject forged or replayed notifications."
           },
           {
-            "label": "Operational monitoring",
-            "value": "Signed webhooks, request logging and Stripe/PayPal dispute handling give merchants the same visibility they'd have with a traditional gateway."
+            "label": "Resilience",
+            "value": "TLS everywhere, HSTS and strict security headers, and failover infrastructure with PostgreSQL streaming replication."
           }
         ]
       }
@@ -417,7 +430,7 @@
           },
           {
             "title": "GembaPay-powered checkout",
-            "desc": "Buyers pay in EUR, USD and 51 more fiat currencies. Funds route directly to the organizer's Stripe or PayPal account, with no platform-held balance."
+            "desc": "Buyers pay by card (including Apple Pay and Google Pay) or PayPal through the GembaPay checkout. Funds route directly to the organizer's Stripe or PayPal account, with no platform-held balance."
           },
           {
             "title": "Multi-organizer marketplace",

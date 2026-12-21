@@ -42,7 +42,8 @@ Every product below is by GEMBA IT (gembait.com).
 - GembaKitchen — live SaaS: AI-assisted kitchen operations for restaurants (inventory,
   recipes, food-cost). Billed by card via GembaPay. https://gembakitchen.com
 - GEMBA RECORDS Radio — free 24/7 web radio, three stations.
-- GembaPay — payment gateway unifying Stripe and PayPal behind one API (developer preview).
+- GembaPay — payment gateway unifying Stripe and PayPal behind one API: cards, PayPal, payment links,
+  subscriptions and Tap to Pay on Android; 70 currencies; funds settle to the merchant's own account (live).
   https://gembapay.com
 - GembaTicket — free online ticketing platform (test mode). https://gembaticket.com
   (docs: https://docs.gembaticket.com)

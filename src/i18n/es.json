@@ -276,62 +276,71 @@
       "developer-preview": "Versión para desarrolladores"
     },
     "gembapay": {
-      "tagline": "Una API para pagos con tarjeta y PayPal — los fondos nunca quedan en la plataforma.",
-      "cardDescription": "Una pasarela de pago que unifica Stripe y PayPal tras un único checkout y una única API. Los comercios conservan el 99% de cada transacción, con reparto automático de comisiones y pagos directos a sus propias cuentas.",
-      "heroIntro": "GembaPay permite a los comercios fijar precios en más de 51 monedas y aceptar pagos con tarjeta o PayPal mediante una sola API. Cada pago va directamente del cliente al comercio — la plataforma nunca retiene fondos.",
+      "tagline": "Una API para tarjetas, PayPal y Tap to Pay: el dinero llega directamente a la cuenta del comercio.",
+      "cardDescription": "Una pasarela de pago delante de Stripe y PayPal: un checkout y una API, enlaces de pago, suscripciones y Tap to Pay en Android. Los fondos se liquidan directamente en la cuenta de Stripe o PayPal del comercio, y la comisión de GembaPay de 1% + 0,20 € se cobra en origen.",
+      "heroIntro": "GembaPay permite a los comercios fijar precios en 70 monedas y aceptar tarjetas (incluidos Apple Pay, Google Pay, Link y Revolut Pay) y PayPal mediante una sola API: en línea, con enlace o código QR de pago, por suscripción o en persona con Tap to Pay en Android. Cada pago se liquida directamente en la cuenta de Stripe o PayPal del comercio; la plataforma nunca retiene fondos.",
       "problem": {
         "title": "El trilema de los pagos",
         "body": "Los comercios que venden en el extranjero suelen acabar gestionando tres o cuatro pasarelas distintas, cada una con su panel, estructura de comisiones y calendario de liquidación. El resultado es una contabilidad fragmentada, liquidaciones lentas y dependencia de plataformas que pueden congelar o revertir pagos."
       },
       "solution": {
         "title": "Una pasarela, dos vías",
-        "body": "GembaPay se sitúa ante Stripe y PayPal como una sola integración. Los pagos con tarjeta y PayPal circulan por Stripe Connect y PayPal Partner con reparto automático, de modo que el comercio cobra directamente en su cuenta y la plataforma nunca retiene saldo."
+        "body": "GembaPay se sitúa delante de Stripe y PayPal como una sola integración. Los pagos con tarjeta y PayPal pasan por Stripe Connect y PayPal Commerce Platform, con la comisión de la plataforma cobrada en origen, de modo que el comercio cobra directamente en su propia cuenta y la plataforma nunca retiene saldo."
       },
       "whatWeAre": {
         "title": "Qué es GembaPay",
         "items": [
-          "Un enrutador de pagos que conecta las tarjetas de los clientes directamente con la propia cuenta de Stripe o PayPal del comercio.",
-          "Un reparto automático 1%/99%, de modo que el comercio cobra directamente y la plataforma nunca retiene saldo.",
-          "Un motor de precios que cotiza más de 51 monedas en tiempo real y permite pagar en la moneda que el cliente ya usa.",
-          "Un panel para comercios con historial de transacciones, emisión de facturas, webhooks y onboarding a Stripe Connect o PayPal Partner en un solo lugar."
+          "Un enrutador de pagos que conecta las tarjetas y PayPal del cliente directamente con la cuenta de Stripe o PayPal del comercio.",
+          "Una comisión de 1% + 0,20 € por pago (1% por ciclo de suscripción), cobrada en origen por Stripe o PayPal, sin cuotas de alta, mensuales ni de retiro.",
+          "Precios en 70 monedas: las tarjetas se cobran en la moneda del pedido y PayPal en la moneda del pedido cuando PayPal la admite; si no, en euros.",
+          "Un panel para el comercio con analíticas, claves de API, webhooks firmados, enlaces y códigos QR de pago, suscripciones, informes de socios e inicio de sesión con doble factor.",
+          "Verificación automática del comercio mediante Gemba Verify: registro mercantil, número de IVA en VIES y listas de sanciones, además de un documento de identidad y un selfie en vivo en Stripe Identity para el representante legal."
         ]
       },
       "whatWeAreNot": {
         "title": "Qué no es GembaPay",
         "items": [
-          "No somos custodios de fondos — nunca tomamos posesión del dinero del comercio ni del cliente, ni siquiera brevemente.",
-          "No es una casa de cambio — no convertimos divisas, solo encaminamos los pagos al destino que el comercio eligió.",
-          "No gestionamos disputas — las disputas de Stripe y PayPal las gestionan Stripe y PayPal.",
-          "No es KYC-libre para los raíles fiat — Stripe Connect y PayPal Partner exigen el mismo cumplimiento que cualquier otra alternativa."
+          "No retenemos fondos: nunca tomamos posesión del dinero del comercio ni del cliente, ni siquiera un instante.",
+          "No somos un exchange ni un monedero de criptomonedas: GembaPay solo procesa pagos con tarjeta y PayPal.",
+          "No gestionamos disputas: las disputas de Stripe y PayPal las resuelven Stripe y PayPal.",
+          "No estamos libres de KYC: cada comercio se verifica; hasta la verificación completa, los pagos reales se limitan a 3.000 € al mes y 100 € al día."
         ]
       },
       "features": {
         "title": "Funciones principales",
-        "intro": "Todo lo que un comercio necesita para aceptar pagos con tarjeta y PayPal, con una conciliación que cuadra a fin de mes.",
+        "intro": "Todo lo que un comercio necesita para aceptar pagos con tarjeta y PayPal en línea y en persona, con una conciliación que cuadra a final de mes.",
         "items": [
           {
             "title": "Checkout unificado",
-            "desc": "Un único flujo embebido ofrece tarjetas y PayPal. El cliente elige su método; el comercio no configura una integración distinta para cada uno."
+            "desc": "Una página de pago alojada ofrece tarjetas, Apple Pay, Google Pay, Link, Revolut Pay y PayPal, en inglés, búlgaro y español, con tema claro y oscuro."
           },
           {
             "title": "Liquidación directa al comercio",
-            "desc": "Los pagos se liquidan directamente en la cuenta propia de Stripe o PayPal del comercio. Sin barridos, sin liquidación por lotes, sin cuenta de retención."
+            "desc": "Los pagos se liquidan directamente en la cuenta de Stripe o PayPal del comercio. Sin barridos, sin liquidaciones por lotes, sin cuenta intermedia."
           },
           {
-            "title": "Precios multidivisa en tiempo real",
-            "desc": "Los importes de las facturas se cotizan en la moneda del comercio y se convierten en el momento del pago."
+            "title": "Precios en 70 monedas",
+            "desc": "El comercio fija los precios en su moneda; los importes también se convierten a USD para los informes al tipo del momento en que se crea el pago."
           },
           {
-            "title": "Stripe Connect + PayPal Commerce",
-            "desc": "Integraciones que gestionan el onboarding, la liquidación dividida y los pagos, de modo que el comercio conserva la aceptación de tarjetas que ya tiene."
+            "title": "Enlaces y códigos QR de pago",
+            "desc": "Páginas de pago sin necesidad de sitio web: de un solo uso, de uso múltiple para donaciones o con importe libre, con caducidad opcional y seguimiento del estado."
           },
           {
-            "title": "Plugin para WooCommerce",
-            "desc": "añade GembaPay como opción de pago en minutos, con métodos de pago y divisas configurables"
+            "title": "Suscripciones",
+            "desc": "Planes recurrentes con enlace de suscripción y botón integrable. Las tarjetas las cobra Stripe Billing; PayPal, el motor propio de GembaPay, con reintentos a los 1, 3 y 5 días."
           },
           {
-            "title": "Webhooks y facturas",
-            "desc": "Cada pago confirmado dispara un webhook firmado; las facturas pueden generarse con email, importe y caducidad para usarse como pay-by-link."
+            "title": "Tap to Pay en Android",
+            "desc": "Acepte tarjetas sin contacto, Google Pay y Apple Pay en persona con un teléfono Android con NFC (Android 13+): sin terminal, sin cuota mensual y con la misma comisión que en línea."
+          },
+          {
+            "title": "Herramientas para desarrolladores",
+            "desc": "API REST, webhooks firmados con HMAC-SHA256, claves de prueba y reales separadas, SDK para Node.js (npm), SDK para PHP (Composer) y plugin para WooCommerce."
+          },
+          {
+            "title": "Informes de socios",
+            "desc": "Sus propios metadatos en cada pago (p. ej., un código de socio y su comisión), con informes mensuales por socio en CSV y PDF desde el panel o la API."
           }
         ]
       },
@@ -347,20 +356,24 @@
         "title": "Quiénes lo usan",
         "items": [
           {
-            "title": "Comercios electrónicos",
-            "desc": "WooCommerce y tiendas propias aceptan pagos con tarjeta y PayPal mediante una sola integración, sin construir una infraestructura de pagos aparte."
+            "title": "Tiendas en línea",
+            "desc": "WooCommerce y tiendas propias aceptan pagos con tarjeta y PayPal mediante una sola integración, sin construir un sistema de pagos aparte."
           },
           {
             "title": "Suscripciones SaaS",
-            "desc": "Enlaces de suscripción mensual emitidos por API, con cobro recurrente por tarjeta vía Stripe y renovaciones puntuales con tarjeta o PayPal."
+            "desc": "Planes de suscripción con enlace de suscripción y botón integrable; las tarjetas las cobra Stripe Billing y PayPal, el motor propio de GembaPay."
           },
           {
-            "title": "Freelancers y agencias",
-            "desc": "Facturas internacionales emitidas en la moneda del cliente y liquidadas en la cuenta propia del comercio con un clic."
+            "title": "Autónomos y agencias",
+            "desc": "Un enlace o código QR de pago en la moneda del cliente, sin necesidad de sitio web, liquidado en la cuenta del comercio."
+          },
+          {
+            "title": "Tiendas y servicios en persona",
+            "desc": "Tap to Pay en un teléfono Android en lugar de un terminal alquilado, con la misma comisión que un pago con tarjeta en línea."
           },
           {
             "title": "Donaciones y membresías",
-            "desc": "ONG y plataformas de creadores aceptan donaciones multidivisa dirigidas directamente a su propia cuenta, sin comisiones más allá del 1%."
+            "desc": "Enlaces de uso múltiple con importe libre envían las donaciones directamente a la cuenta de la organización, sin otro cargo que la comisión de 1% + 0,20 €."
           }
         ]
       },
@@ -369,24 +382,24 @@
         "body": "La seguridad es una propiedad de la arquitectura, no una lista al final. El principio rector es que GembaPay falle de forma segura: si la plataforma cae, los pagos en curso están confirmados por el proveedor o simplemente nunca ocurrieron.",
         "items": [
           {
-            "label": "Sin saldo retenido por la plataforma",
-            "value": "La plataforma nunca toma posesión de los fondos del comercio ni del cliente. Stripe Connect y PayPal aplican la comisión en el momento del pago."
+            "label": "Sin saldo en la plataforma",
+            "value": "La plataforma nunca toma posesión de fondos de comercios ni clientes. Stripe y PayPal cobran la comisión de la plataforma en el momento del pago."
           },
           {
-            "label": "Postura de auditoría",
-            "value": "El análisis estático se ejecuta en CI en cada merge, y los hallazgos se corrigen o documentan antes de publicar."
+            "label": "Auditorías",
+            "value": "La API, el panel y la página de pago pasan auditorías de seguridad periódicas; los hallazgos se corrigen antes de publicar (última ronda: diciembre de 2026)."
           },
           {
             "label": "Control de acceso",
-            "value": "OpenZeppelin Ownable gestiona las funciones de administración (fee recipient, paused state); ReentrancyGuard protege todas las transferencias de valor."
+            "value": "Claves de API con permisos limitados y credenciales de prueba y reales separadas, inicio de sesión con doble factor, limitación de peticiones y protección contra abusos."
           },
           {
-            "label": "Sin actualizabilidad",
-            "value": "Los fondos del comercio se liquidan directamente en su propia cuenta de Stripe o PayPal. La plataforma no tiene saldo que congelar o perder."
+            "label": "Webhooks firmados",
+            "value": "Cada evento se firma con HMAC-SHA256 y una marca de tiempo, para que el comercio pueda rechazar notificaciones falsas o repetidas."
           },
           {
-            "label": "Monitorización operativa",
-            "value": "Webhooks firmados, registro de peticiones y gestión de disputas de Stripe y PayPal dan al comercio la misma visibilidad que una pasarela tradicional."
+            "label": "Resiliencia",
+            "value": "TLS en todas partes, HSTS y cabeceras de seguridad estrictas, e infraestructura de conmutación por error con replicación en streaming de PostgreSQL."
           }
         ]
       }
@@ -417,7 +430,7 @@
           },
           {
             "title": "Checkout con GembaPay",
-            "desc": "Los compradores pagan en EUR, USD y 51 monedas más. Los fondos van directamente a la cuenta de Stripe o PayPal del organizador, sin saldo retenido por la plataforma."
+            "desc": "Los compradores pagan con tarjeta (incluidos Apple Pay y Google Pay) o PayPal a través del checkout de GembaPay. Los fondos van directamente a la cuenta de Stripe o PayPal del organizador, sin saldo retenido por la plataforma."
           },
           {
             "title": "Marketplace multi-organizador",
