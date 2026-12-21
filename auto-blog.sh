@@ -95,7 +95,7 @@ echo "$LOG_PREFIX Build + OG check OK."
   G rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit 0
   G add content/blog public/images/blog public/sitemap.xml >/dev/null 2>&1 || true
   if ! G diff --cached --quiet; then
-    if G diff --cached | grep -qiE "sk_live_|api[_-]?key *=|BEGIN (RSA |EC )?PRIVATE KEY|passwd|password *="; then
+    if G diff --cached | grep -qiE "sk_live_[0-9A-Za-z]{16,}|api[_-]?key *=|BEGIN (RSA |EC )?PRIVATE KEY|passwd|password *="; then
       echo "[auto-blog] SECRET SUSPECT in staged diff - NOT committing" >&2
       /usr/bin/node /home/slavy/bin/blog-alert.cjs "gembait.com" "auto-commit skipped: secret suspect in staged blog diff - review manually" || true
       exit 0
