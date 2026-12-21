@@ -430,7 +430,7 @@
           },
           {
             "title": "Checkout con GembaPay",
-            "desc": "Los compradores pagan con tarjeta (incluidos Apple Pay y Google Pay) o PayPal a través del checkout de GembaPay. Los fondos van directamente a la cuenta de Stripe o PayPal del organizador, sin saldo retenido por la plataforma."
+            "desc": "Los compradores pagan con tarjeta (incluidos Apple Pay, Google Pay y Revolut Pay) o PayPal a través del checkout de GembaPay. Los fondos van directamente a la cuenta de Stripe o PayPal del organizador, sin saldo retenido por la plataforma."
           },
           {
             "title": "Marketplace multi-organizador",

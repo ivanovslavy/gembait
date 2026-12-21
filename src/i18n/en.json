@@ -430,7 +430,7 @@
           },
           {
             "title": "GembaPay-powered checkout",
-            "desc": "Buyers pay by card (including Apple Pay and Google Pay) or PayPal through the GembaPay checkout. Funds route directly to the organizer's Stripe or PayPal account, with no platform-held balance."
+            "desc": "Buyers pay by card (including Apple Pay, Google Pay and Revolut Pay) or PayPal through the GembaPay checkout. Funds route directly to the organizer's Stripe or PayPal account, with no platform-held balance."
           },
           {
             "title": "Multi-organizer marketplace",
