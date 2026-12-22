@@ -1,6 +1,6 @@
 # GEMBA IT — gembait.com
 
-> GEMBA IT is the technology division of GEMBA EOOD, a software company in Varna, Bulgaria
+> GEMBA IT is the technology division of GEMBA LTD, a software company in Varna, Bulgaria
 > (VAT BG208656371). We build, deploy and maintain software for business clients: Linux
 > infrastructure, Node.js backends, React applications, payment integrations and monitoring.
 > Every engagement starts with a written offer; work is invoiced in EUR and payable by card

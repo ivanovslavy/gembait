@@ -25,7 +25,7 @@ const list = (arr) => (Array.isArray(arr) ? arr : []).forEach((x) => p(`- ${x}`)
 
 p('# GEMBA IT — gembait.com (full reference)');
 p();
-p('> GEMBA IT is the technology division of GEMBA EOOD, a software company in Varna, Bulgaria');
+p('> GEMBA IT is the technology division of GEMBA LTD, a software company in Varna, Bulgaria');
 p('> (VAT BG208656371). We build, deploy and maintain software for business clients.');
 p('> All prices below are for business clients (B2B), are stated in EUR and EXCLUDE VAT.');
 p('> Every engagement starts with a written offer; payable by card or bank transfer.');

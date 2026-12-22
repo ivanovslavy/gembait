@@ -79,7 +79,7 @@ so a new article ships with its card; any failure there emails alerts@ through t
 
 - **One company record.** `index.html` holds the full Organization (`@type` Organization +
   ProfessionalService) with `@id` `https://gembait.com/#organization`, `name` "GEMBA IT",
-  `legalName` "GEMBA EOOD" and a `brand` list of the products (GembaPay, GembaTicket,
+  `legalName` "GEMBA LTD" and a `brand` list of the products (GembaPay, GembaTicket,
   GembaKitchen, GembaPass, Permitiv, GembaSites, EduChain, GembaBlockchain, NFTViewer) with
   their spaced spellings in `alternateName`. Product sites reference the same object
   (`ORG` in `src/seo/seo.js`); on this site it is the `creator`/`publisher`/`provider` of

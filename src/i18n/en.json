@@ -1245,7 +1245,7 @@
   "about": {
     "page_title": "About us",
     "title": "Not a typical software house",
-    "p1": "GEMBA IT is the technology division of GEMBA EOOD — a company built on the rare foundation of combined industrial and digital expertise.",
+    "p1": "GEMBA IT is the technology division of GEMBA LTD — a company built on the rare foundation of combined industrial and digital expertise.",
     "p2": "Our roots are in both server rooms and reactor vessels. This dual perspective shapes everything we build — from the reliability standards we set (because in a refinery, downtime isn't an option) to the practical, no-nonsense approach we take to every project.",
     "p3": "Founded in 2026, GEMBA IT brings together over 20 years of self-taught IT experience spanning DevOps, full-stack development, blockchain technology, and payment system architecture.",
     "p4": "We are expanding our fintech capabilities with new payment processor partnerships and banking-as-a-service integrations, enabling our clients to access multi-currency accounts and digital and physical card solutions.",
@@ -1267,11 +1267,11 @@
   "privacy": {
     "page_title": "Privacy Policy",
     "lastUpdated": "Last updated: April 2026",
-    "intro": "This Privacy Policy explains how GEMBA EOOD (\"GEMBA IT\", \"we\", \"us\") collects, uses and protects personal data when you visit gembait.com or engage our services. We operate from Varna, Bulgaria, and comply with the EU General Data Protection Regulation (GDPR).",
+    "intro": "This Privacy Policy explains how GEMBA LTD (\"GEMBA IT\", \"we\", \"us\") collects, uses and protects personal data when you visit gembait.com or engage our services. We operate from Varna, Bulgaria, and comply with the EU General Data Protection Regulation (GDPR).",
     "sections": [
       {
         "heading": "Who we are",
-        "body": "GEMBA EOOD is a Bulgarian company (EIK 208656371) registered in Varna, Bulgaria. GEMBA IT is our technology division. For any privacy-related request, contact us at contacts@gembait.com."
+        "body": "GEMBA LTD is a Bulgarian company (EIK 208656371) registered in Varna, Bulgaria. GEMBA IT is our technology division. For any privacy-related request, contact us at contacts@gembait.com."
       },
       {
         "heading": "What data we collect",
@@ -1310,7 +1310,7 @@
   "terms": {
     "page_title": "Terms of Service",
     "lastUpdated": "Last updated: April 2026",
-    "intro": "These Terms of Service (\"Terms\") govern your use of gembait.com and any services delivered by GEMBA EOOD (\"GEMBA IT\", \"we\", \"us\"). By using the site or engaging our services, you agree to these Terms.",
+    "intro": "These Terms of Service (\"Terms\") govern your use of gembait.com and any services delivered by GEMBA LTD (\"GEMBA IT\", \"we\", \"us\"). By using the site or engaging our services, you agree to these Terms.",
     "sections": [
       {
         "heading": "Acceptance of terms",
@@ -1318,7 +1318,7 @@
       },
       {
         "heading": "About GEMBA IT",
-        "body": "GEMBA IT is the technology division of GEMBA EOOD, a company registered in Varna, Bulgaria (EIK 208656371). We deliver software engineering, DevOps, payment integration, Web3, physical security and ongoing support services."
+        "body": "GEMBA IT is the technology division of GEMBA LTD, a company registered in Varna, Bulgaria (EIK 208656371). We deliver software engineering, DevOps, payment integration, Web3, physical security and ongoing support services."
       },
       {
         "heading": "Services",
@@ -1326,7 +1326,7 @@
       },
       {
         "heading": "Intellectual property",
-        "body": "All content on gembait.com — text, images, logos, code samples, illustrations — is owned by GEMBA EOOD or licensed to us. You may read and share links to our pages, but you may not reproduce, republish or adapt the content without written permission. Code and materials we produce under a client engagement are licensed according to the terms of that engagement."
+        "body": "All content on gembait.com — text, images, logos, code samples, illustrations — is owned by GEMBA LTD or licensed to us. You may read and share links to our pages, but you may not reproduce, republish or adapt the content without written permission. Code and materials we produce under a client engagement are licensed according to the terms of that engagement."
       },
       {
         "heading": "Acceptable use",
@@ -1338,7 +1338,7 @@
       },
       {
         "heading": "Limitation of liability",
-        "body": "To the maximum extent permitted by Bulgarian law, GEMBA EOOD is not liable for indirect or consequential damages arising from your use of gembait.com. Our liability for any service engagement is limited to the terms of the written agreement governing it."
+        "body": "To the maximum extent permitted by Bulgarian law, GEMBA LTD is not liable for indirect or consequential damages arising from your use of gembait.com. Our liability for any service engagement is limited to the terms of the written agreement governing it."
       },
       {
         "heading": "Changes to these terms",
@@ -1417,7 +1417,7 @@
   },
   "footer": {
     "company": "GEMBA IT",
-    "parent": "Technology division of GEMBA EOOD",
+    "parent": "Technology division of GEMBA LTD",
     "location": "Varna, Bulgaria",
     "privacy": "Privacy",
     "terms": "Terms",
