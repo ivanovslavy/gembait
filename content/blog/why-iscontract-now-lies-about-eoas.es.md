@@ -71,7 +71,7 @@ Cuando revisamos contratos, tratamos cada `code.length`, `extcodesize`, `isContr
 4. Ejecuta los tests en una cadena local con el hardfork Prague o posterior, para que existan EOA delegadas en el entorno de pruebas.
 5. Comprueba que las allowlists basadas en `EXTCODEHASH` no acepten por error una cuenta delegada.
 
-Las comprobaciones sobre quién llama son un punto fijo de nuestra [auditoría de smart contracts](/es/pricing/smart-contract-audit). Para otro caso en que una suposición conocida cambió sin hacer ruido, lee [por qué un ccipSend exitoso no es un recibo](/es/blog/ccipsend-success-is-not-a-receipt).
+Las comprobaciones sobre quién llama son un punto fijo de nuestra [auditoría de smart contracts](/es/pricing/smart-contract-audit). Para otro caso en que una suposición conocida cambió sin hacer ruido, lee sobre el [bug de delete con transient storage en Solidity](/es/blog/solidity-transient-storage-delete-bug).
 
 ## Preguntas frecuentes
 

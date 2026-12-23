@@ -71,7 +71,7 @@ When we review contracts, we treat every `code.length`, `extcodesize`, `isContra
 4. Run tests on a local chain with the Prague hardfork or later, so delegated EOAs exist in the test environment.
 5. Check that `EXTCODEHASH` allowlists do not accept a delegated account by accident.
 
-Caller checks like these are a standard item in our [smart contract audit](/en/pricing/smart-contract-audit). For another case where a familiar assumption quietly changed, read [why a successful ccipSend is not a receipt](/en/blog/ccipsend-success-is-not-a-receipt).
+Caller checks like these are a standard item in our [smart contract audit](/en/pricing/smart-contract-audit). For another case where a familiar assumption quietly changed, read about the [Solidity transient storage delete bug](/en/blog/solidity-transient-storage-delete-bug).
 
 ## FAQ
 

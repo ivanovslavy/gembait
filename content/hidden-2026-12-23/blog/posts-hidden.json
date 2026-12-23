@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "ccipsend-success-is-not-a-receipt",
+    "date": "2026-11-09",
+    "lastUpdated": "2026-12-06",
+    "author": "GEMBA IT team",
+    "cluster": "web3-engineering",
+    "tags": [
+      "solidity",
+      "chainlink-ccip",
+      "cross-chain",
+      "erc-4626",
+      "smart-contract-audit"
+    ],
+    "image": "/images/blog/ccipsend-success-is-not-a-receipt/hero.webp",
+    "hero": "/images/blog/ccipsend-success-is-not-a-receipt/hero.webp",
+    "heroRetina": "/images/blog/ccipsend-success-is-not-a-receipt/hero@2x.webp",
+    "midImage": "/images/blog/ccipsend-success-is-not-a-receipt/mid.webp",
+    "midImageRetina": "/images/blog/ccipsend-success-is-not-a-receipt/mid@2x.webp",
+    "hero_status": "generated",
+    "title": {
+      "en": "Chainlink CCIP Receiver: Why ccipSend Success Is Not a Receipt",
+      "bg": "CCIP receiver в Chainlink: успешният ccipSend не е разписка",
+      "es": "Receptor de Chainlink CCIP: un ccipSend exitoso no es un recibo"
+    },
+    "excerpt": {
+      "en": "A Chainlink CCIP receiver must account from what arrived, not what was sent. Fees, rounding, failed messages and replays: three rules and a test plan.",
+      "bg": "Успешният ccipSend доказва само, че съобщението е тръгнало. CCIP receiver в Chainlink трябва да отчита пристигналото. Три правила и тест.",
+      "es": "Un receptor de Chainlink CCIP debe contabilizar lo que llegó, no lo enviado: comisiones, decimales, reverts y reintentos. Tres reglas y una checklist."
+    },
+    "word_count": 862,
+    "source_url": "https://docs.chain.link/ccip/concepts/manual-execution",
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract isometric illustration of parcels crossing between two chains, the delivery a Chainlink CCIP receiver must verify",
+      "bg": "Абстрактна изометрична илюстрация на пратки между две мрежи по мост: какво получава CCIP receiver в Chainlink",
+      "es": "Ilustración isométrica abstracta de paquetes que cruzan un puente entre dos cadenas hacia un receptor de Chainlink CCIP"
+    },
+    "kw": {
+      "en": "chainlink ccip receiver",
+      "bg": "CCIP receiver в Chainlink",
+      "es": "receptor de Chainlink CCIP"
+    },
+    "page": "/pricing/smart-contract-audit",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
+  },
+  {
+    "slug": "viem-parseunits-rounding-bug",
+    "date": "2026-07-20",
+    "lastUpdated": "2026-12-06",
+    "author": "GEMBA IT team",
+    "cluster": "web3-engineering",
+    "tags": [
+      "viem",
+      "parseunits",
+      "bigint",
+      "typescript",
+      "ethereum"
+    ],
+    "image": "/images/blog/viem-parseunits-rounding-bug/hero.webp",
+    "hero": "/images/blog/viem-parseunits-rounding-bug/hero.webp",
+    "heroRetina": "/images/blog/viem-parseunits-rounding-bug/hero@2x.webp",
+    "midImage": "/images/blog/viem-parseunits-rounding-bug/mid.webp",
+    "midImageRetina": "/images/blog/viem-parseunits-rounding-bug/mid@2x.webp",
+    "hero_status": "generated",
+    "title": {
+      "en": "viem parseUnits Rounding Bug: Check Your Version and Inputs",
+      "bg": "parseUnits във viem: бъгът в закръглянето и как да го проверите",
+      "es": "Bug de redondeo en parseUnits de viem: revisa versión y entradas"
+    },
+    "excerpt": {
+      "en": "viem parseUnits rounded some long decimal strings the wrong way through a float. Fixed in 2.55.4: how to check, who was exposed, round or reject.",
+      "bg": "parseUnits във viem закръгляше дълги дробни низове през float и грешеше с една единица. Поправката е във viem 2.55.4. Проверка и правила за суми.",
+      "es": "parseUnits de viem redondeaba mal cadenas largas por un paso con Number. Corregido en 2.55.4: cómo comprobarlo y cuándo truncar o rechazar importes."
+    },
+    "word_count": 772,
+    "source_url": "https://github.com/wevm/viem/issues/4855",
+    "first_hand_story_used": false,
+    "heroAlt": {
+      "en": "Abstract illustration of digits flowing through a precision gate, the rounding step inside viem parseUnits",
+      "bg": "Абстрактна изометрична илюстрация на цифри и точност при преобразуване: закръглянето в parseUnits във viem",
+      "es": "Ilustración isométrica abstracta de dígitos y bloques de precisión exacta, la idea detrás de parseUnits de viem"
+    },
+    "kw": {
+      "en": "viem parseUnits",
+      "bg": "parseUnits във viem",
+      "es": "parseUnits de viem"
+    },
+    "page": "/pricing/web3-development",
+    "method": "2026-12",
+    "rewritten": "2026-12-06"
+  }
+]

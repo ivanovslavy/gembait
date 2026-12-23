@@ -71,7 +71,7 @@ function kindOf(address a) internal view returns (Kind) {
 4. Пускайте тестовете на локална верига с hardfork Prague или по-нов, за да има делегирани EOA в тестовата среда.
 5. Проверете, че allowlist-ите по `EXTCODEHASH` не приемат делегиран акаунт по погрешка.
 
-Проверките на извикващия са стандартна точка в нашия [одит на смарт договори](/bg/pricing/smart-contract-audit). За още един случай, в който познато допускане тихо се промени, прочетете [защо успешният ccipSend не е разписка](/bg/blog/ccipsend-success-is-not-a-receipt).
+Проверките на извикващия са стандартна точка в нашия [одит на смарт договори](/bg/pricing/smart-contract-audit). За още един случай, в който познато допускане тихо се промени, прочетете за [бъга с delete при transient storage в Solidity](/bg/blog/solidity-transient-storage-delete-bug).
 
 ## Често задавани въпроси
 

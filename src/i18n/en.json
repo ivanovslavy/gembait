@@ -979,7 +979,7 @@
     },
     "gembapass": {
       "tagline": "Access passes & membership cards — for workplaces, clubs and gyms, with the blockchain made invisible.",
-      "cardDescription": "A subscription SaaS that issues soulbound access-pass NFTs on GembaBlockchain — for workplace access or time-bound membership cards (clubs, gyms, season passes). Members get a normal account; the backend custodies wallets and signs invisibly. Remove someone, or let a membership expire, and their pass dies in one click. No wallets for users, no PII on-chain.",
+      "cardDescription": "A subscription SaaS that issues soulbound access-pass NFTs on GembaBlockchain — for workplace access or time-bound membership cards (clubs, gyms, season passes). Members get a normal account; the backend manages encrypted keys and signs invisibly. Remove someone, or let a membership expire, and their pass dies in one click. No wallets for users, no PII on-chain.",
       "heroIntro": "GembaPass is the first dApp built on GembaBlockchain: a multi-tenant access-control SaaS where an organisation subscribes, adds users and issues passes in a few clicks — for workplace access or time-bound membership cards (clubs, gyms, season passes). Each pass is an anonymous, soulbound capability NFT — but nobody using the system ever sees a wallet, a seed phrase or gas. The contract is deliberately minimal; zones, hours, rights, validity and logs all live off-chain.",
       "problem": {
         "title": "Blockchain access control that no one can actually use",
@@ -987,7 +987,7 @@
       },
       "solution": {
         "title": "Managed keys by design, invisible by default",
-        "body": "GembaPass makes the chain invisible: the backend silently creates and encrypts a wallet per employee and signs every on-chain action through the platform issuer. Employees just get an email + password. Because the test coin is not a financial instrument and no funds are ever held, custody carries no money-transmitter or licensing burden. Passes are soulbound; issuing is a mint, firing is an issuer-only force-burn — and PII never touches the chain."
+        "body": "GembaPass makes the chain invisible: the backend silently creates and encrypts a wallet per employee and signs every on-chain action through the platform issuer. Employees just get an email + password. Passes are soulbound; issuing is a mint, firing is an issuer-only force-burn — and PII never touches the chain."
       },
       "whatWeAre": {
         "title": "What GembaPass is",
@@ -1004,7 +1004,7 @@
           "Not a wallet your employees have to manage — they never see keys, seeds or gas.",
           "Not a place where personal data goes on-chain — identity, movement logs and PINs stay off-chain and GDPR-erasable.",
           "Not a transferable token — passes are soulbound and can only be minted or force-burned by the issuer.",
-          "Not a financial product — no funds are held, so there is no exchange, custody-license or AML surface."
+          "Not a financial product — no funds are held and nothing is bought or sold."
         ]
       },
       "features": {
@@ -1079,7 +1079,7 @@
             "value": "Non-transferable by construction — the only way out of a wallet is an issuer force-burn, so passes can't be shared or sold as tokens."
           },
           {
-            "label": "Encrypted custody",
+            "label": "Encrypted key management",
             "value": "Employee private keys are AES-256-GCM encrypted at rest and never decrypted on the access path; the issuer key is the only privileged secret."
           },
           {
@@ -1248,7 +1248,6 @@
     "p1": "GEMBA IT is the technology division of GEMBA LTD — a company built on the rare foundation of combined industrial and digital expertise.",
     "p2": "Our roots are in both server rooms and reactor vessels. This dual perspective shapes everything we build — from the reliability standards we set (because in a refinery, downtime isn't an option) to the practical, no-nonsense approach we take to every project.",
     "p3": "Founded in 2026, GEMBA IT brings together over 20 years of self-taught IT experience spanning DevOps, full-stack development, blockchain technology, and payment system architecture.",
-    "p4": "We are expanding our fintech capabilities with new payment processor partnerships and banking-as-a-service integrations, enabling our clients to access multi-currency accounts and digital and physical card solutions.",
     "p5": "Our infrastructure runs on dedicated Hetzner servers in Germany with failover and database replication — because we practice what we preach about uptime and reliability.",
     "stats": {
       "years_it": "Years in IT",

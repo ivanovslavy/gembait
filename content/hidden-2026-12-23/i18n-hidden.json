@@ -1,0 +1,75 @@
+{
+  "removed_keys_restore_verbatim": {
+    "en": {
+      "about.p4": "We are expanding our fintech capabilities with new payment processor partnerships and banking-as-a-service integrations, enabling our clients to access multi-currency accounts and digital and physical card solutions.",
+      "gembapass_replacements": [
+        [
+          "the backend custodies wallets and signs invisibly",
+          "the backend manages encrypted keys and signs invisibly"
+        ],
+        [
+          " Because the test coin is not a financial instrument and no funds are ever held, custody carries no money-transmitter or licensing burden.",
+          ""
+        ],
+        [
+          "Not a financial product — no funds are held, so there is no exchange, custody-license or AML surface.",
+          "Not a financial product — no funds are held and nothing is bought or sold."
+        ],
+        [
+          "\"Encrypted custody\"",
+          "\"Encrypted key management\""
+        ]
+      ]
+    },
+    "bg": {
+      "about.p4": "Разширяваме финтех възможностите си с нови партньорства с платежни процесори и banking-as-a-service интеграции.",
+      "gembapass_replacements": [
+        [
+          "бекендът пази портфейлите и подписва невидимо",
+          "бекендът управлява криптирани ключове и подписва невидимо"
+        ],
+        [
+          " Тъй като тестовата монета не е финансов инструмент и не се държат средства, кустодията няма лицензионна тежест.",
+          ""
+        ],
+        [
+          "Не е финансов продукт — не се държат средства, така че няма борса, лиценз за кустодия или AML повърхност.",
+          "Не е финансов продукт — не се държат средства и нищо не се купува или продава."
+        ],
+        [
+          "\"Криптирана кустодия\"",
+          "\"Криптирано управление на ключове\""
+        ]
+      ]
+    },
+    "es": {
+      "about.p4": "Estamos expandiendo nuestras capacidades fintech con nuevas asociaciones con procesadores de pago e integraciones de banking-as-a-service.",
+      "gembapass_replacements": [
+        [
+          "el backend custodia las carteras y firma de forma invisible",
+          "el backend gestiona claves cifradas y firma de forma invisible"
+        ],
+        [
+          " Como la moneda de prueba no es un instrumento financiero y nunca se retienen fondos, la custodia no conlleva carga de licencia ni de transmisor de dinero.",
+          ""
+        ],
+        [
+          "No es un producto financiero — no se retienen fondos, así que no hay exchange, licencia de custodia ni superficie AML.",
+          "No es un producto financiero — no se retienen fondos y no se compra ni se vende nada."
+        ],
+        [
+          "\"Custodia cifrada\"",
+          "\"Gestión cifrada de claves\""
+        ]
+      ]
+    }
+  },
+  "blog_internal_links_original": {
+    "why-iscontract-now-lies-about-eoas.en.md": "read [why a successful ccipSend is not a receipt](/en/blog/ccipsend-success-is-not-a-receipt)",
+    "why-iscontract-now-lies-about-eoas.bg.md": "прочетете [защо успешният ccipSend не е разписка](/bg/blog/ccipsend-success-is-not-a-receipt)",
+    "why-iscontract-now-lies-about-eoas.es.md": "lee [por qué un ccipSend exitoso no es un recibo](/es/blog/ccipsend-success-is-not-a-receipt)",
+    "viem-multicall-eats-revert-reasons.en.md": "see the [viem parseUnits rounding bug](/en/blog/viem-parseunits-rounding-bug)",
+    "viem-multicall-eats-revert-reasons.bg.md": "вижте [бъга в закръглянето на parseUnits във viem](/bg/blog/viem-parseunits-rounding-bug)",
+    "viem-multicall-eats-revert-reasons.es.md": "lee sobre el [bug de redondeo de parseUnits en viem](/es/blog/viem-parseunits-rounding-bug)"
+  }
+}

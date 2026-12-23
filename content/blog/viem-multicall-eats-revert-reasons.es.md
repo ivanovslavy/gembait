@@ -66,7 +66,7 @@ Antes de activar cualquier optimización que se sitúe entre tu código y la red
 4. Añade al ABI del frontend todos los errores personalizados que puedan lanzar los contratos.
 5. Añade un test E2E que provoque un revert conocido y compruebe el nombre del error decodificado.
 
-Un manejo claro de errores entre contratos y frontends forma parte de nuestro [desarrollo Web3](/es/pricing/web3-development). Para otro caso en que un comportamiento por defecto de una librería cambia valores en silencio, lee sobre el [bug de redondeo de parseUnits en viem](/es/blog/viem-parseunits-rounding-bug).
+Un manejo claro de errores entre contratos y frontends forma parte de nuestro [desarrollo Web3](/es/pricing/web3-development). Para otro caso en que un comportamiento por defecto de una librería cambia valores en silencio, lee sobre el [bug de zona horaria de timestamptz en Prisma](/es/blog/prisma-timestamptz-timezone-offset-bug).
 
 ## Preguntas frecuentes
 

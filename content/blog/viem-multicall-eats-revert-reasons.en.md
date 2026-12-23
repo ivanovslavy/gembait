@@ -66,7 +66,7 @@ Before turning on any optimization that sits between your code and the network, 
 4. Add every custom error the contracts can throw to the frontend ABI.
 5. Add an E2E test that triggers a known revert and asserts the decoded error name.
 
-Clear error handling between contracts and frontends is part of our [Web3 development work](/en/pricing/web3-development). For another case where a library default changes values silently, see the [viem parseUnits rounding bug](/en/blog/viem-parseunits-rounding-bug).
+Clear error handling between contracts and frontends is part of our [Web3 development work](/en/pricing/web3-development). For another case where a library default changes values silently, see the [Prisma timestamptz timezone bug](/en/blog/prisma-timestamptz-timezone-offset-bug).
 
 ## FAQ
 
