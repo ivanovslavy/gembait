@@ -145,7 +145,8 @@ const allProducts = [
     audience: ['public institutions', 'municipalities', 'organizations', 'validators', 'developers'],
     appUrl: 'https://gembachain.io',
     appLabel: 'Visit gembachain.io',
-    githubUrl: 'https://github.com/ivanovslavy/GembaBlockchain',
+    // [crypto-blackout 2026-12-23] repo temporarily private — restore: githubUrl: 'https://github.com/ivanovslavy/GembaBlockchain',
+    githubUrl: null,
     githubNote: null,
     tech: ['Cosmos SDK', 'Cosmos EVM', 'CometBFT', 'Go', 'Solidity', 'EVM', 'Blockscout'],
     networks: [
