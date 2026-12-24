@@ -41,7 +41,7 @@ Every product below is by GEMBA IT (gembait.com).
 
 - GembaKitchen — live SaaS: AI-assisted kitchen operations for restaurants (inventory,
   recipes, food-cost). Billed by card via GembaPay. https://gembakitchen.com
-- GEMBA RECORDS Radio — free 24/7 web radio, three stations.
+- GEMBA RECORDS Radio — free 24/7 web radio, three stations. https://radio.gembarecords.com
 - GembaPay — payment gateway unifying Stripe and PayPal behind one API: cards, PayPal, payment links,
   subscriptions and Tap to Pay on Android; 70 currencies; funds settle to the merchant's own account (live).
   https://gembapay.com
@@ -56,6 +56,9 @@ Every product below is by GEMBA IT (gembait.com).
   testnet only; 8 smart contracts; https://educhain.gembait.com).
 - GembaBlockchain — a public research testnet; no mainnet, no coin sale, the test coin has
   no monetary value. https://gembachain.io
+- GembaChain Proof — free proof-of-existence: a file's SHA-256 fingerprint (computed in the browser;
+  the file is never uploaded) is recorded on GembaBlockchain testnet, with a PDF certificate (BG + EN)
+  and public verification by file or fingerprint; read-only API. https://proof.gembachain.io
 - NFTViewer — free, read-only NFT gallery across 20 EVM networks; no wallet connection,
   no account. https://nftviewer.gembait.com
 

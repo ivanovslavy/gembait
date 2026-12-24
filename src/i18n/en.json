@@ -883,6 +883,118 @@
         ]
       }
     },
+    "gembachainproof": {
+      "tagline": "Prove a document existed at a given moment — free, recorded on GembaBlockchain.",
+      "cardDescription": "Drop a file in the browser: its SHA-256 fingerprint is computed on your device and written to the GembaProofRegistry contract on GembaBlockchain. The file itself is never uploaded. You get a PDF certificate (Bulgarian and English) with the time, block, transaction and a QR code anyone can scan to verify. We pay the gas.",
+      "heroIntro": "GembaChain Proof is a free proof-of-existence service. It answers one question for anyone who asks later: did this exact file exist at this moment, unchanged? The browser fingerprints the file with SHA-256, our relayer writes the fingerprint to a write-once contract on GembaBlockchain, and you receive a certificate that anyone can check — on the website, through the public API or directly on the GembaScan explorer.",
+      "problem": {
+        "title": "\"I had it first\" is hard to prove",
+        "body": "Contracts, designs, manuscripts, source code, photos and research notes are created long before anyone disputes them. Dates in file metadata or e-mail can be edited, and notarising every draft is slow and costly. Most people simply have no cheap, independent record that a file existed on a given day in exactly this form."
+      },
+      "solution": {
+        "title": "A fingerprint on a public ledger, a certificate in your inbox",
+        "body": "Only the file's SHA-256 fingerprint is recorded — on a public blockchain, with the block time, in a contract where records can never be changed or deleted. Anyone holding the same file can recompute the fingerprint and find the record. You sign in with Google or GitHub, the service pays the network fee, and the certificate can be downloaded or sent to your sign-in e-mail."
+      },
+      "whatWeAre": {
+        "title": "What GembaChain Proof is",
+        "items": [
+          "A free web service that records SHA-256 fingerprints of files on GembaBlockchain, with the block time.",
+          "A PDF certificate in Bulgarian and English with the fingerprint, time, block, transaction and a QR code to the public verification page.",
+          "A public verification page and a read-only API: anyone can check a fingerprint without an account.",
+          "A private list of your own records (\"My records\"), searchable by file name if you choose to keep names."
+        ]
+      },
+      "whatWeAreNot": {
+        "title": "What GembaChain Proof is not",
+        "items": [
+          "Not file storage — your files are never uploaded; only the fingerprint leaves your device.",
+          "Not a token or a paid product — nothing is bought or sold and you never need a wallet or crypto.",
+          "Not a way to change history — once recorded, a fingerprint cannot be edited, back-dated or deleted, by you or by us.",
+          "Not mainnet yet — GembaBlockchain currently runs as a public testnet."
+        ]
+      },
+      "features": {
+        "title": "Key features",
+        "intro": "Everything needed to create and check a proof in under a minute — with no wallet, no fee and no upload.",
+        "items": [
+          {
+            "title": "Hashing in the browser",
+            "desc": "SHA-256 is computed locally with the Web Crypto API. Up to 10 files at a time; the content never reaches our server."
+          },
+          {
+            "title": "Write-once on-chain record",
+            "desc": "The GembaProofRegistry contract stores each fingerprint once, with block number and time. No upgrade, no edit, no delete."
+          },
+          {
+            "title": "Bilingual PDF certificate",
+            "desc": "Bulgarian page, then English page, with the GEMBA logo and a QR code that opens the verification page."
+          },
+          {
+            "title": "Sent only to your sign-in e-mail",
+            "desc": "The certificate can be e-mailed — but only to the address from your Google or GitHub sign-in, so it can't be sent to a wrong inbox."
+          },
+          {
+            "title": "My records and search",
+            "desc": "Your records are listed in your account; file names are optional, kept only on our server and never written to the chain."
+          },
+          {
+            "title": "Public verification and API",
+            "desc": "Drop the same file or paste the fingerprint to verify — no account needed. A read-only JSON API serves records and statistics."
+          }
+        ]
+      },
+      "architecture": {
+        "title": "Architecture",
+        "paragraphs": [
+          "The core is GembaProofRegistry, a small Solidity 0.8.39 contract on OpenZeppelin 5: two-step ownership, pausable, a single authorised writer, write-once records and a per-block quota. The owner key is kept offline; the deployer key has no role after deployment. The contract is verified on GembaScan and covered by 36 Foundry tests, including fuzzing and invariants.",
+          "A Node.js relayer signs the transactions and pays the gas. It reserves your daily quota before writing and refunds it if the write fails; if the network is slow, the transaction is re-sent with the same nonce and a higher fee, and a pending write is completed in the background.",
+          "Sign-in goes through the GembaBlockchain login service with Google or GitHub, handed over as a short-lived, single-use signed ticket; Proof keeps its own server-side session. The PDF certificate is generated on the server and e-mailed only to the sign-in address."
+        ]
+      },
+      "useCases": {
+        "title": "Who uses it",
+        "items": [
+          {
+            "title": "Creators & designers",
+            "desc": "Record a fingerprint of artwork, music, photos or a manuscript before you share it."
+          },
+          {
+            "title": "Developers",
+            "desc": "Fingerprint a release archive or source snapshot to show what existed on which day."
+          },
+          {
+            "title": "Businesses & consultants",
+            "desc": "Prove the version of an offer, contract draft or report that was sent to a client."
+          },
+          {
+            "title": "Researchers & students",
+            "desc": "Record lab notes, datasets or a thesis draft to establish when the work existed."
+          }
+        ]
+      },
+      "security": {
+        "title": "Security & privacy",
+        "body": "The service is built so that we can neither see your files nor alter your proofs.",
+        "items": [
+          {
+            "label": "No file upload",
+            "value": "Fingerprints are computed in your browser. The server receives a 32-byte hash, never the file."
+          },
+          {
+            "label": "Immutable records",
+            "value": "The contract has no function to change or remove a record and no upgrade mechanism."
+          },
+          {
+            "label": "Separate sessions",
+            "value": "Proof has its own server-side session, revoked on sign-out; the sign-in e-mail is stored encrypted."
+          },
+          {
+            "label": "Abuse limits",
+            "value": "20 records per account per day, per-IP limits and a per-block quota in the contract."
+          }
+        ]
+      }
+    },
     "gembarecords": {
       "tagline": "Free, 24/7 live radio — three stations curated from the GembaIT team's own favourite music, to keep the good mood going at work and beyond.",
       "cardDescription": "A public, free, always-on live radio with three stations — Electronic, Hip-Hop and Classic — hand-picked from the GembaIT team's own playlists. Listen in any browser, install it as an app straight from the page (PWA), or download the free Android apps — one for phone and one for Android TV (Sony Bravia / Google TV) — as APK. Built and designed by GembaIT.",

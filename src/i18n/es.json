@@ -883,6 +883,118 @@
         ]
       }
     },
+    "gembachainproof": {
+      "tagline": "Demuestra que un documento existía en un momento dado — gratis, registrado en GembaBlockchain.",
+      "cardDescription": "Suelta un archivo en el navegador: su huella SHA-256 se calcula en tu dispositivo y se escribe en el contrato GembaProofRegistry de GembaBlockchain. El archivo nunca se sube. Recibes un certificado PDF (en búlgaro e inglés) con la hora, el bloque, la transacción y un código QR que cualquiera puede escanear para verificar. El gas lo pagamos nosotros.",
+      "heroIntro": "GembaChain Proof es un servicio gratuito de prueba de existencia. Responde a una sola pregunta para quien la haga más tarde: ¿existía exactamente este archivo, sin cambios, en este momento? El navegador calcula la huella SHA-256, nuestro relayer la escribe en un contrato de solo escritura en GembaBlockchain y tú recibes un certificado que cualquiera puede comprobar — en la web, mediante la API pública o directamente en el explorador GembaScan.",
+      "problem": {
+        "title": "\"Yo lo tenía primero\" es difícil de probar",
+        "body": "Contratos, diseños, manuscritos, código, fotos y notas de investigación se crean mucho antes de que alguien los discuta. Las fechas de los metadatos o del correo se pueden editar, y notarizar cada borrador es lento y caro. La mayoría no tiene un registro barato e independiente de que un archivo existía tal cual en una fecha concreta."
+      },
+      "solution": {
+        "title": "Una huella en un registro público, un certificado en tu correo",
+        "body": "Solo se registra la huella SHA-256 del archivo — en una blockchain pública, con la hora del bloque, en un contrato cuyos registros nunca pueden modificarse ni borrarse. Quien tenga el mismo archivo puede recalcular la huella y encontrar el registro. Entras con Google o GitHub, el servicio paga la comisión de red y el certificado se descarga o se envía a tu correo de acceso."
+      },
+      "whatWeAre": {
+        "title": "Qué es GembaChain Proof",
+        "items": [
+          "Un servicio web gratuito que registra huellas SHA-256 de archivos en GembaBlockchain, con la hora del bloque.",
+          "Un certificado PDF en búlgaro e inglés con la huella, la hora, el bloque, la transacción y un QR a la página pública de verificación.",
+          "Una página pública de verificación y una API de solo lectura: cualquiera puede comprobar una huella sin cuenta.",
+          "Una lista privada de tus registros (\"Mis registros\"), con búsqueda por nombre de archivo si decides guardar los nombres."
+        ]
+      },
+      "whatWeAreNot": {
+        "title": "Qué no es GembaChain Proof",
+        "items": [
+          "No es almacenamiento — tus archivos nunca se suben; solo la huella sale de tu dispositivo.",
+          "No es un token ni un producto de pago — no se compra ni se vende nada y nunca necesitas una wallet ni cripto.",
+          "No es una forma de cambiar la historia — una huella registrada no se puede editar, antedatar ni borrar, ni por ti ni por nosotros.",
+          "Aún no es mainnet — GembaBlockchain funciona actualmente como testnet pública."
+        ]
+      },
+      "features": {
+        "title": "Funciones clave",
+        "intro": "Todo lo necesario para crear y comprobar una prueba en menos de un minuto — sin wallet, sin comisión y sin subir nada.",
+        "items": [
+          {
+            "title": "Huella en el navegador",
+            "desc": "SHA-256 se calcula localmente con la Web Crypto API. Hasta 10 archivos a la vez; el contenido nunca llega a nuestro servidor."
+          },
+          {
+            "title": "Registro en cadena de solo escritura",
+            "desc": "El contrato GembaProofRegistry guarda cada huella una vez, con número y hora de bloque. Sin actualización, sin edición, sin borrado."
+          },
+          {
+            "title": "Certificado PDF bilingüe",
+            "desc": "Página en búlgaro y después en inglés, con el logo de GEMBA y un QR que abre la página de verificación."
+          },
+          {
+            "title": "Solo a tu correo de acceso",
+            "desc": "El certificado se puede enviar por correo — pero solo a la dirección de tu acceso con Google o GitHub, para que no llegue a un buzón equivocado."
+          },
+          {
+            "title": "Mis registros y búsqueda",
+            "desc": "Tus registros aparecen en tu cuenta; los nombres de archivo son opcionales, se guardan solo en nuestro servidor y nunca en la cadena."
+          },
+          {
+            "title": "Verificación pública y API",
+            "desc": "Suelta el mismo archivo o pega la huella — sin cuenta. Una API JSON de solo lectura sirve registros y estadísticas."
+          }
+        ]
+      },
+      "architecture": {
+        "title": "Arquitectura",
+        "paragraphs": [
+          "El núcleo es GembaProofRegistry, un pequeño contrato en Solidity 0.8.39 sobre OpenZeppelin 5: propiedad en dos pasos, pausable, un único escritor autorizado, registros de solo escritura y una cuota por bloque. La clave del propietario se guarda fuera de línea; la clave de despliegue no tiene ningún rol después. El contrato está verificado en GembaScan y cubierto por 36 pruebas de Foundry, incluidas fuzzing e invariantes.",
+          "Un relayer en Node.js firma las transacciones y paga el gas. Reserva tu cuota diaria antes de escribir y la devuelve si la escritura falla; si la red va lenta, la transacción se reenvía con el mismo nonce y una comisión mayor, y una escritura pendiente se completa en segundo plano.",
+          "El acceso pasa por el servicio de login de GembaBlockchain con Google o GitHub y se entrega como un ticket firmado, de un solo uso y corta duración; Proof mantiene su propia sesión en el servidor. El certificado PDF se genera en el servidor y se envía solo al correo de acceso."
+        ]
+      },
+      "useCases": {
+        "title": "Quién lo usa",
+        "items": [
+          {
+            "title": "Creadores y diseñadores",
+            "desc": "Registra la huella de una obra, música, fotos o un manuscrito antes de compartirlos."
+          },
+          {
+            "title": "Desarrolladores",
+            "desc": "Registra la huella de un archivo de versión o del código para mostrar qué existía y cuándo."
+          },
+          {
+            "title": "Empresas y consultores",
+            "desc": "Demuestra qué versión de una oferta, borrador de contrato o informe se envió al cliente."
+          },
+          {
+            "title": "Investigadores y estudiantes",
+            "desc": "Registra notas de laboratorio, datos o un borrador de tesis para fijar cuándo existía el trabajo."
+          }
+        ]
+      },
+      "security": {
+        "title": "Seguridad y privacidad",
+        "body": "El servicio está construido para que no podamos ver tus archivos ni alterar tus pruebas.",
+        "items": [
+          {
+            "label": "Sin subir archivos",
+            "value": "Las huellas se calculan en tu navegador. El servidor recibe un hash de 32 bytes, nunca el archivo."
+          },
+          {
+            "label": "Registros inmutables",
+            "value": "El contrato no tiene función para cambiar o eliminar un registro ni mecanismo de actualización."
+          },
+          {
+            "label": "Sesiones separadas",
+            "value": "Proof tiene su propia sesión en el servidor, revocada al salir; el correo de acceso se guarda cifrado."
+          },
+          {
+            "label": "Límites contra abusos",
+            "value": "20 registros por cuenta y día, límites por IP y una cuota por bloque en el contrato."
+          }
+        ]
+      }
+    },
     "gembarecords": {
       "tagline": "Radio en directo gratuita 24/7 — tres emisoras seleccionadas de la música favorita del equipo de GembaIT, para mantener el buen ánimo en el trabajo y fuera de él.",
       "cardDescription": "Una radio en directo pública, gratuita y siempre activa con tres emisoras — Electronic, Hip-Hop y Classic — elegidas a mano de las listas del propio equipo de GembaIT. Escúchala en cualquier navegador, instálala como app directamente desde la página (PWA) o descarga las apps de Android gratuitas — una para teléfono y otra para Android TV (Sony Bravia / Google TV) — como APK. Creada y diseñada por GembaIT.",

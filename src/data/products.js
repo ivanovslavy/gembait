@@ -217,6 +217,48 @@ const allProducts = [
     i18nKey: 'gembapass'
   },
   {
+    // Added 2026-12-25: free proof-of-existence service on GembaBlockchain (live on the public testnet).
+    slug: 'gembachain-proof',
+    name: 'GembaChain Proof',
+    status: 'testnet',
+    statusNote: 'free · on GembaBlockchain Testnet',
+    featured: true,
+    order: 10,
+    category: 'web3',
+    audience: ['freelancers & creators', 'small businesses', 'lawyers & consultants', 'researchers', 'anyone who needs to prove a file existed'],
+    appUrl: 'https://proof.gembachain.io',
+    appLabel: 'Visit proof.gembachain.io',
+    githubUrl: null,
+    githubNote: 'Private repository',
+    tech: ['Solidity 0.8.39', 'OpenZeppelin 5', 'Foundry', 'Web Crypto (SHA-256)', 'Node.js', 'Express', 'ethers v6', 'SQLite', 'PDFKit'],
+    networks: [
+      { name: 'GembaBlockchain Testnet', chainId: 821207, ready: [] }
+    ],
+    contracts: [
+      { label: 'GembaProofRegistry', address: '0x51aB4b407674ed4d002Aa98dEB6C01143C5521Db', chain: 'GembaBlockchain Testnet', explorerUrl: 'https://testnet.gembascan.io/address/0x51aB4b407674ed4d002Aa98dEB6C01143C5521Db' }
+    ],
+    metrics: [
+      { value: 'Free', label: 'We pay the gas' },
+      { value: 'SHA-256', label: 'Hashed in your browser' },
+      { value: '0', label: 'Files uploaded' },
+      { value: 'PDF', label: 'BG + EN certificate with QR' }
+    ],
+    tags: ['Proof of existence', 'Timestamp', 'SHA-256', 'Certificate', 'Free', 'Testnet'],
+    partners: [
+      { name: 'GembaBlockchain', type: 'blockchain', url: 'https://gembachain.io' },
+      { name: 'GembaScan', type: 'explorer', url: 'https://gembascan.io' },
+      { name: 'OpenZeppelin', type: 'security' }
+    ],
+    certifications: [
+      { label: 'Write-once', result: 'A record can never be changed or deleted; the contract has no upgrade path' },
+      { label: 'Privacy', result: 'Only the SHA-256 fingerprint reaches the chain — the file never leaves your device' },
+      { label: 'Source code', result: 'GembaProofRegistry verified on GembaScan; 36 tests incl. fuzz and invariants' }
+    ],
+    caseStudy: { hasWhatWeAre: true, hasSecurity: true, hasArchitecture: true, hasUseCases: true, hasFeatures: true, hasProblem: true, hasSolution: true },
+    screenshots: [],
+    i18nKey: 'gembachainproof'
+  },
+  {
     slug: 'gembarecords',
     name: 'GEMBA RECORDS Radio',
     status: 'live',

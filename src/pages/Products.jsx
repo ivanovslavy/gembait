@@ -4,8 +4,7 @@ import { products } from '../data/products';
 import ProductCard from '../components/ProductCard';
 
 // Each GEMBA IT product links out to its own domain (brand brief 2026-12-05).
-// GEMBA RECORDS is not one of the software products, so it gets no outbound link here.
-const NO_OUTBOUND = new Set(['gembarecords']);
+// Since 2026-12-25 GEMBA RECORDS Radio links out too (owner) — every card has the same height and link row.
 
 export default function Products() {
   const { t, i18n } = useTranslation();
@@ -29,7 +28,7 @@ export default function Products() {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 animate-fade-up delay-200">
         {sorted.map(product => {
-          const site = product.appUrl && !NO_OUTBOUND.has(product.slug) ? product.appUrl : null;
+          const site = product.appUrl || null;
           return (
             <div key={product.slug} className="flex flex-col gap-2">
               <div className="flex-1 grid"><ProductCard product={product} lang={lang} /></div>
