@@ -240,7 +240,7 @@ const allProducts = [
     metrics: [
       { value: 'Free', label: 'We pay the gas' },
       { value: 'SHA-256', label: 'Hashed in your browser' },
-      { value: '0', label: 'Files uploaded' },
+      { value: '20/day', label: 'Free records per account' },
       { value: 'PDF', label: 'BG + EN certificate with QR' }
     ],
     tags: ['Proof of existence', 'Timestamp', 'SHA-256', 'Certificate', 'Free', 'Testnet'],
